@@ -222,6 +222,12 @@
     "oscar-naranjo-del-giudice": {
       "ocultar": [],
       "destacadas": [],
+      "corregir": {
+        "W3113665875": {
+          "revista": "Opción",
+          "url": "https://produccioncientificaluz.org/index.php/opcion/article/view/23990"
+        }
+      },
       "extras": [
         {
           "titulo": "Reconfiguring the Nightlife Service Ecosystem: Conditions for Safety, Inclusion, and Sustainability",
