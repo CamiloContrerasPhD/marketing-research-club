@@ -1,0 +1,430 @@
+{
+  "_instrucciones": "Site copy in US English. Same keys as es.json. Adapt, don't translate word for word: write it the way a US reader would. Keep {n}, {nombre}, {anio}… exactly as they are. After editing a text, run: npm run traducciones -- --vigente <key>",
+  "sitio": {
+    "facultad": "School of Management",
+    "area": "Marketing Department",
+    "ciudad": "Bogotá, Colombia",
+    "descripcion": "Undergraduate research group of the Marketing Department at the School of Management, Universidad de los Andes. A space for ongoing interaction and learning in marketing research.",
+    "descripcionCorta": "Undergraduate marketing research group — Universidad de los Andes. Ongoing interaction and learning.",
+    "saltar": "Skip to content"
+  },
+  "navegacion": {
+    "como-funciona": "How it works",
+    "areas": "Research areas",
+    "agenda": "Sessions",
+    "nosotros": "About us",
+    "profesores": "Faculty",
+    "area": "Marketing Department",
+    "unete": "Join"
+  },
+  "llamado": {
+    "corto": "Join",
+    "largo": "Join the Club"
+  },
+  "encabezado": {
+    "inicio": "Marketing Research Club — home",
+    "conoceFacultad": "Visit the School of Management",
+    "menuPrincipal": "Main",
+    "menuMovil": "Main menu",
+    "abrirMenu": "Open menu",
+    "cerrarMenu": "Close menu"
+  },
+  "idioma": {
+    "grupo": "Site language",
+    "es": "Español",
+    "en": "English",
+    "ver": "View this site in English",
+    "aviso": "View this site in English?",
+    "si": "Yes, English",
+    "no": "No, thanks",
+    "enOtroIdioma": "In Spanish"
+  },
+  "pie": {
+    "enlaces": "Footer links",
+    "lineaSecundaria": "Undergraduate research group, Marketing Department",
+    "cookies": "Cookie preferences"
+  },
+  "cookies": {
+    "dialogo": "Cookie consent",
+    "titulo": "We use analytics cookies",
+    "texto": "They tell us how many people visit the site and which sections they read. We don't turn them on without your permission, and we never use them for advertising. You can change your mind at any time.",
+    "legalAntes": "Data processing is governed by the",
+    "politica": "Personal Data Processing Policy",
+    "legalMedio": "of Universidad de los Andes (in Spanish). Learn about your rights to access, correct, and delete your data on the",
+    "portal": "personal data portal (in Spanish)",
+    "rechazar": "Decline",
+    "aceptar": "Accept"
+  },
+  "noEncontrada": {
+    "titulo": "Page not found",
+    "error": "Error 404",
+    "encabezadoAntes": "This page isn't",
+    "encabezadoResaltado": "on the map",
+    "texto": "The link may have changed. Head back to the home page or meet our faculty.",
+    "inicio": "Go to home page",
+    "profesores": "Faculty"
+  },
+  "profesores": {
+    "titulo": "Faculty",
+    "lema": "From paper to market",
+    "lemaResaltado": "market",
+    "tituloDirectorio": "They research, teach, and take part in the marketing conversation",
+    "descripcion": "The faculty behind the Marketing Research Club do research and bring that evidence into the public conversation: columns, press, radio, industry stages, and cultural spaces.",
+    "nombrePractica": "Outreach",
+    "descripcionPractica": "Where our faculty speak beyond academic journals, and what they talk about.",
+    "nombreCiencia": "Research",
+    "descripcionCiencia": "Publications, conference presentations, and research profiles.",
+    "quienesSon": "Meet the faculty",
+    "cifraPublicaciones": "Publications and presentations",
+    "cifraMedios": "Media outlets and venues since {anio}",
+    "barraAria": "Page sections",
+    "barraGrupo": "Faculty sections",
+    "barraExplora": "Explore the department:",
+    "barraToca": "tap a section",
+    "notaPerfiles": "profiles",
+    "notaApariciones": "appearances",
+    "notaPublicaciones": "publications",
+    "tituloMercado": "Columns, press, and public talks",
+    "filtraMercado": "Filter by type of outlet or by faculty member.",
+    "tituloCiencia": "Publications and presentations",
+    "verPerfil": "View profile"
+  },
+  "perfil": {
+    "temas": "Topics",
+    "lados": "Profile sections",
+    "cifraMedios": "Media outlets and venues",
+    "sinMedios": "No media appearances recorded yet.",
+    "otros": "Other faculty",
+    "anterior": "Previous",
+    "siguiente": "Next",
+    "retrato": "Portrait of {nombre}",
+    "web": "Website",
+    "perfilFacultad": "School of Management profile"
+  },
+  "pestanas": {
+    "pronto": "Soon",
+    "proximamente": "Coming soon",
+    "proximamenteTitulo": "{nombre}: coming soon"
+  },
+  "mercado": {
+    "cintillo": "Outreach",
+    "medios": "Outlets: {lista}",
+    "proporcion": "Share by type of outlet: {lista}",
+    "filtroTipo": "Filter by type of outlet",
+    "filtroProfesor": "Filter by faculty member",
+    "todo": "All",
+    "tema": "Topic:",
+    "quitarTema": "Clear topic filter",
+    "sinResultados": "No results match these filters.",
+    "verMas": "Show more ({n})",
+    "anio": "Year {anio}",
+    "enEspanol": "In Spanish"
+  },
+  "ciencia": {
+    "descripcionArea": "Articles, books, and conference presentations by the department's faculty. Filter by type, faculty member, topic, or year.",
+    "filtroTipo": "Filter by publication type",
+    "filtroProfesor": "Filter by faculty member",
+    "filtroTema": "Filter by topic",
+    "todo": "All",
+    "menosTemas": "Fewer topics",
+    "masTemas": "+{n} topics",
+    "unaPublicacion": "publication",
+    "variasPublicaciones": "publications",
+    "limpiar": "Clear all",
+    "quitarFiltro": "Remove filter",
+    "verMas": "Show more ({n})",
+    "pulso": "Publications per year: tap a year to filter",
+    "pulsoAnio": "{anio}: {n} publications",
+    "sinResultados": "No publications match these filters.",
+    "anio": "Year {anio}",
+    "y": "and",
+    "yMas": "and {n} more",
+    "publicaciones": "Publications",
+    "perfiles": "Research profiles",
+    "destacadas": "Featured",
+    "destacadasAria": "Featured publications",
+    "soloPerfiles": "Their publications are listed on the research profiles above.",
+    "accesoAbierto": "Open access",
+    "fuente": "Source: {fuente}, updated {fecha}. It's an open catalog and may not include every publication by {nombre}; their research profiles have the complete list.",
+    "tipos": {
+      "articulo": {
+        "etiqueta": "Articles",
+        "singular": "Article"
+      },
+      "libro": {
+        "etiqueta": "Books and chapters",
+        "singular": "Book or chapter"
+      },
+      "conferencia": {
+        "etiqueta": "Conference presentations",
+        "singular": "Conference presentation"
+      },
+      "editorial": {
+        "etiqueta": "Editorials and reviews",
+        "singular": "Editorial"
+      }
+    }
+  },
+  "comites": {
+    "antetitulo": "Editorial service",
+    "titulo": "Contributions to the field's journals",
+    "texto": "{n} faculty members serve on editorial boards and have edited special issues of international journals.",
+    "revistas": "journals",
+    "enQ1": "in Q1 (Scimago)",
+    "comites": "Editorial boards",
+    "comitesCorto": "Boards",
+    "especiales": "Special issues as guest editors",
+    "especialesCorto": "Special issues",
+    "tipoCargo": "Type of editorial role",
+    "numeroEspecial": "Special issue:",
+    "nota": "Q1–Q4: the journal's quartile in the Scimago Journal Rank, in the category closest to marketing. Q1 covers the top 25% of journals by impact in their category. Each role links to the page where it is listed."
+  },
+  "inicio": {
+    "desliza": {
+      "total": "{n} in all",
+      "accion": "Swipe"
+    },
+    "hero": {
+      "institucion": "School of Management · Universidad de los Andes",
+      "titulo": "Scientific Research",
+      "tituloPara": "for",
+      "tituloResaltado": "Marketing Decisions",
+      "texto": "The undergraduate research group of the Marketing Department. A space for ongoing interaction and learning, where students frame business questions with scientific rigor, measure them, and turn the evidence into strategy.",
+      "sesion": "Sign up for a session"
+    },
+    "cifras": {
+      "dominios": "Research areas",
+      "vias": "Tracks: academic and applied",
+      "expertos": "Guest experts",
+      "anios": "Years running"
+    },
+    "comoFunciona": {
+      "antetitulo": "How we work",
+      "titulo": "From question to result",
+      "texto": "The club teaches one shift: from “I think” to “the evidence shows.” Every project starts with a question and ends with something a third party can check. The craft you learn here is everything in between.",
+      "ejemploTitulo": "A question in action",
+      "ejemplo": "Online sales drop 15%. The useful question is what is causing it: the type of content, the campaign format, a generational shift. The answer comes from an A/B experiment that tests emotional against rational appeals on real platforms.",
+      "bloques": [
+        {
+          "titulo": "Two tracks, one method",
+          "texto": "The academic track produces new knowledge and delivers a 15- to 20-page paper plus a poster. The applied track solves a specific business problem and delivers an executive report and a seven-minute pitch."
+        },
+        {
+          "titulo": "Three pillars",
+          "texto": "Objectivity, to separate facts from opinions. Systematic work, through orderly, documented processes. Reproducibility, so someone else can verify what we claim. They apply equally to both tracks."
+        },
+        {
+          "titulo": "What we work with",
+          "texto": "Statistics and programming, survey design, qualitative analysis of interviews and focus groups, AI-assisted research, academic databases, and experiments with the Engineering and Economics schools."
+        }
+      ],
+      "roles": "Members rotate roles every semester: reading coordinator, community manager, industry liaison, and events coordinator."
+    },
+    "dominios": {
+      "antetitulo": "What the field is made of",
+      "titulo": "RESEARCH AREAS",
+      "textoAntes": "Seven areas where the club does research. Each project is anchored in",
+      "textoResaltado": "one or two",
+      "textoDespues": "of them.",
+      "etiqueta": "Area",
+      "items": [
+        {
+          "nombre": "Consumer behavior",
+          "texto": "How people perceive, decide, and act. Consumer psychology, behavioral economics, and neuromarketing."
+        },
+        {
+          "nombre": "Sensory marketing",
+          "texto": "The role of the senses in the brand experience and at the moment of purchase."
+        },
+        {
+          "nombre": "Luxury and branding",
+          "texto": "Managing symbolic value, exclusivity, and the meaning a brand sustains over time."
+        },
+        {
+          "nombre": "Strategy and management",
+          "texto": "Positioning, segmentation, and pricing. What an organization decides, and what follows from it."
+        },
+        {
+          "nombre": "Digital marketing and data",
+          "texto": "Digital environments, attribution, personalization, and performance measurement in online channels."
+        },
+        {
+          "nombre": "Macromarketing and social marketing",
+          "texto": "How marketing relates to society and ethics. Responsible consumption, sustainability, and cultural contexts."
+        },
+        {
+          "nombre": "Marketing and artificial intelligence",
+          "texto": "Prediction, automated decision-making, and generated content, and their effects on the market."
+        }
+      ]
+    },
+    "metodos": {
+      "antetitulo": "How questions get answered",
+      "titulo": "METHODS",
+      "texto": "What you study and how you study it are two different choices. The question decides the method.",
+      "etiqueta": "Method",
+      "items": [
+        {
+          "nombre": "Experiments",
+          "texto": "Experimental designs and biometric measures to infer how people perceive, feel, and decide."
+        },
+        {
+          "nombre": "Statistical modeling",
+          "texto": "Formal models and econometrics on observational or panel data, to estimate effects and forecast."
+        },
+        {
+          "nombre": "Qualitative methods",
+          "texto": "Interviews, ethnography, and discourse analysis to understand meanings and consumption practices."
+        },
+        {
+          "nombre": "Data science",
+          "texto": "Data mining, machine learning, and natural language processing on large datasets."
+        }
+      ]
+    },
+    "agenda": {
+      "antetitulo": "{anio} sessions",
+      "titulo": "Sessions",
+      "textoAntes": "The calendar is updated as guests and projects are confirmed. We meet on",
+      "horario": "{dia}, {horario}",
+      "semana": "Week {n}",
+      "verDetalles": "See details",
+      "modalidad": {
+        "presencial": "In person",
+        "virtual": "Online",
+        "hibrido": "Hybrid"
+      }
+    },
+    "fases": {
+      "antetitulo": "Program structure",
+      "titulo": "Four learning phases",
+      "sesiones": "{n} sessions"
+    },
+    "nosotros": {
+      "antetitulo": "About us",
+      "titulo": "Building sound judgment",
+      "parrafo1": "The Marketing Research Club is a community devoted to studying and applying scientific research in marketing. We bring together students, faculty, and professionals who want to understand consumer behavior, generate relevant knowledge, and promote evidence-based decisions.",
+      "parrafo2": "We see research as a tool for reading markets, reducing uncertainty, and building better strategies, well beyond an isolated academic exercise.",
+      "valores": [
+        {
+          "titulo": "Critical thinking",
+          "texto": "We question before we accept."
+        },
+        {
+          "titulo": "Academic rigor",
+          "texto": "Sound methodology as the foundation."
+        },
+        {
+          "titulo": "Applied research",
+          "texto": "From the paper to the real problem."
+        },
+        {
+          "titulo": "Cutting edge",
+          "texto": "A discipline that keeps evolving."
+        }
+      ],
+      "imagenAlt": "Research group members working as a team",
+      "verRanking": "See ranking"
+    },
+    "area": {
+      "antetitulo": "Academic department",
+      "titulo": "Marketing Department",
+      "parrafo1": "The Marketing Department of the School of Management at Universidad de los Andes contributes to the sustainable development of organizations and to social well-being by creating, sharing, and transferring knowledge.",
+      "parrafo2": "It leads the Master's in Marketing and the Specialization in Market Intelligence, both benchmark programs in Colombia, along with undergraduate courses, research groups, and support for doctoral students.",
+      "imagenAlt": "Marketing Department, School of Management",
+      "visitar": "Visit the Marketing Department",
+      "conoceFacultad": "About the School"
+    },
+    "tambien": {
+      "antetitulo": "Also at the School",
+      "titulo": "More marketing opportunities",
+      "tituloSegundaLinea": "at the School of Management",
+      "texto": "The research group is one of several ways in. These are the neighboring spaces where marketing comes to life.",
+      "maccLogoAlt": "Marketing and Creativity Club logo",
+      "maccEtiqueta": "Student organization · MACC",
+      "maccTexto": "MACC is a marketing-focused group founded and run by undergraduate Business Administration students at Universidad de los Andes.",
+      "maccResaltado": "Where the research group investigates, MACC puts it into practice",
+      "maccInscripciones": "Open to the entire Uniandes community. Applications open at the start of each semester.",
+      "maccTemas": [
+        "Case studies",
+        "Industry talks",
+        "Networking",
+        "Consulting"
+      ],
+      "maccConocer": "Discover MACC"
+    },
+    "llevas": {
+      "antetitulo": "By the end of the semester",
+      "titulo": "WHAT YOU TAKE AWAY",
+      "certificacion": "Certification goes to members who keep at least 90% attendance, stay current on their reading portfolio, and complete all deliverables.",
+      "items": [
+        {
+          "titulo": "An academic paper",
+          "detalle": "15 to 20 pages in journal format: theoretical framework, methodology, results, and discussion.",
+          "sirve": "Résumé · co-authorship · grad school"
+        },
+        {
+          "titulo": "An executive pitch",
+          "detalle": "Seven minutes: problem diagnosis, insights, recommendations, and a visualization of impact.",
+          "sirve": "Portfolio · job interviews"
+        },
+        {
+          "titulo": "A poster and its defense",
+          "detalle": "An academic presentation of the project, defended orally before peers.",
+          "sirve": "Conferences · student research meetings"
+        },
+        {
+          "titulo": "A professional network",
+          "detalle": "Direct contact with research faculty, industry experts, and partner organizations.",
+          "sirve": "References · internships · projects"
+        }
+      ]
+    },
+    "aliados": {
+      "antetitulo": "Partners",
+      "titulo": "INDUSTRY WITHIN REACH",
+      "texto": "Market research firms and industry associations the Research Club works with."
+    },
+    "unete": {
+      "titulo": "Join the community",
+      "texto": "Ongoing training, networking, and applied research projects. Open to students from every major.",
+      "club": "Join the club",
+      "sesion": "Sign up for a session"
+    },
+    "detalle": {
+      "semana": "Week {n} of the program",
+      "inscribirme": "Sign up for this session"
+    },
+    "inscripcion": {
+      "titulo": "Sign up for a session",
+      "descripcion": "Choose the session you'd like to attend",
+      "exito": "Sign-up sent!",
+      "exitoTexto": "We'll get back to you with the details.",
+      "nombre": "Full name *",
+      "nombreEjemplo": "Your name",
+      "correo": "Email *",
+      "correoEjemplo": "you@uniandes.edu.co",
+      "sesion": "Session *",
+      "eligeSesion": "Choose a session",
+      "opcion": "Week {n}: {titulo} — {fecha}",
+      "enviando": "Sending…",
+      "confirmar": "Confirm sign-up",
+      "error": "We couldn't send your sign-up. Please try again or email the research group."
+    },
+    "correo": {
+      "asunto": "Session sign-up — {sesion}",
+      "porConfirmar": "session to be confirmed",
+      "sesion": "Week {n}: {titulo}",
+      "intro": "New sign-up for a Marketing Research Club session:",
+      "nombre": "Name",
+      "correo": "Email",
+      "etiquetaSesion": "Session",
+      "fecha": "Date",
+      "hora": "Time",
+      "noEspecificada": "Not specified"
+    },
+    "teaser": {
+      "boton": "Meet the faculty"
+    }
+  }
+}

@@ -423,3 +423,292 @@ body {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Motion general (todo el sitio)
+   Lo activa src/lib/movimiento.ts → activarMovimiento(), que pone la clase
+   .mov en <html>. Las entradas animan las propiedades `translate`, `scale`
+   y `rotate` (no `transform`), así no pisan los efectos al pasar el mouse.
+   ========================================================================== */
+
+@keyframes mrcAparecer {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+@keyframes mrcRegla {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes mrcCortina {
+  from {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0 round 1rem);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 1rem);
+  }
+}
+@keyframes mrcIsoEntra {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    rotate: -14deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes mrcFlotar {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -14px;
+  }
+}
+@keyframes mrcPagina {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+[data-orden='1'] { --i: 1; }
+[data-orden='2'] { --i: 2; }
+[data-orden='3'] { --i: 3; }
+[data-orden='4'] { --i: 4; }
+[data-orden='5'] { --i: 5; }
+[data-orden='6'] { --i: 6; }
+[data-orden='7'] { --i: 7; }
+[data-orden='8'] { --i: 8; }
+
+.mov [data-aparecer]:not([data-aparecer='hijos']):not([data-aparecer='regla']):not([data-aparecer='titulo']),
+.mov [data-aparecer='hijos'] > * {
+  opacity: 0;
+}
+.mov [data-aparecer='regla'] {
+  scale: 0 1;
+  transform-origin: left;
+}
+.mov [data-aparecer].is-visible:not([data-aparecer='hijos']):not([data-aparecer='regla']):not([data-aparecer='imagen']):not([data-aparecer='iso']):not([data-aparecer='titulo']) {
+  animation: mrcAparecer 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 90ms) both;
+}
+.mov [data-aparecer='hijos'].is-visible > * {
+  animation: mrcAparecer 0.75s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 80ms + 60ms) both;
+}
+.mov [data-aparecer='regla'].is-visible {
+  animation: mrcRegla 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i, 0) * 90ms + 120ms) both;
+}
+.mov [data-aparecer='imagen'].is-visible {
+  animation: mrcCortina 1.1s cubic-bezier(0.77, 0, 0.18, 1) calc(var(--i, 0) * 90ms) both;
+}
+.mov [data-aparecer='iso'].is-visible {
+  animation: mrcIsoEntra 1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 90ms) both;
+}
+
+/* El isotipo grande del héroe flota muy lento. */
+.mov .mrc-flotar {
+  animation: mrcFlotar 9s ease-in-out infinite;
+}
+
+/* Cambio de página: entrada corta del contenido. */
+.mov .mrc-pagina {
+  animation: mrcPagina 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Menú del celular: las opciones entran en cascada al abrirlo. */
+.mov #menu-movil[data-abierto] .mrc-menu-item {
+  animation: mrcAparecer 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 45ms + 60ms) both;
+}
+
+/* Barra de lectura bajo el encabezado. */
+.mrc-avance {
+  transform-origin: left;
+  transition: opacity 0.3s ease;
+}
+
+/* Carruseles del celular: la tarjeta centrada se ve plena y las de los
+   bordes se achican un poco mientras se desliza. Solo donde el navegador
+   sabe atar una animación al desplazamiento; en los demás, quietas. */
+@supports (animation-timeline: view()) {
+  @media (max-width: 767px) {
+    .mov .mrc-carrusel-vivo > * {
+      animation: mrcFoco linear both;
+      animation-timeline: view(inline);
+    }
+    .mov .mrc-carrusel-vivo.is-visible > * {
+      animation:
+        mrcAparecer 0.75s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 80ms + 60ms) both,
+        mrcFoco linear both;
+      animation-timeline: auto, view(inline);
+    }
+  }
+}
+@keyframes mrcFoco {
+  0% {
+    scale: 0.9;
+  }
+  30%,
+  70% {
+    scale: 1;
+  }
+  100% {
+    scale: 0.9;
+  }
+}
+
+/* ---- Capa 2: tipografía cinética, isotipo que se arma, luz y profundidad ---- */
+
+/* Títulos de sección: cada palabra sube desde su máscara al entrar en pantalla. */
+.mrc-palabra-espera {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.mrc-palabra-espera > span {
+  animation: none;
+  transform: none;
+}
+.mov [data-aparecer] .mrc-palabra-espera > span {
+  transform: translateY(110%);
+}
+.mov [data-aparecer].is-visible .mrc-palabra-espera > span {
+  animation: mrcSubir 0.85s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 85ms + 80ms) forwards;
+}
+
+/* Isotipo que se arma: las tres caras llegan de direcciones distintas y encajan. */
+.mrc-cara {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mov [data-aparecer] .mrc-cara {
+  opacity: 0;
+}
+.mov [data-aparecer].is-visible .mrc-cara-1 {
+  animation: mrcCara1 1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 80ms + 250ms) both;
+}
+.mov [data-aparecer].is-visible .mrc-cara-2 {
+  animation: mrcCara2 1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 80ms + 380ms) both;
+}
+.mov [data-aparecer].is-visible .mrc-cara-3 {
+  animation: mrcCara3 1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 80ms + 510ms) both;
+}
+@keyframes mrcCara1 {
+  from { opacity: 0; translate: -90px -60px; }
+  to { opacity: 1; translate: none; }
+}
+@keyframes mrcCara2 {
+  from { opacity: 0; translate: 90px -70px; }
+  to { opacity: 1; translate: none; }
+}
+@keyframes mrcCara3 {
+  from { opacity: 0; translate: 0 110px; }
+  to { opacity: 1; translate: none; }
+}
+
+/* Barras de color de las tarjetas: se trazan cuando la tarjeta entra. */
+.mov [data-aparecer] .mrc-barra {
+  scale: 0 1;
+  transform-origin: left;
+}
+.mov [data-aparecer].is-visible .mrc-barra {
+  animation: mrcRegla 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i, 0) * 80ms + 300ms) both;
+}
+
+/* Números grandes de fondo (01, 02, 03): se deslizan desde la derecha. */
+.mov [data-aparecer] .mrc-numero-fantasma {
+  opacity: 0;
+}
+.mov [data-aparecer].is-visible .mrc-numero-fantasma {
+  animation: mrcNumero 1.2s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 80ms + 200ms) both;
+}
+@keyframes mrcNumero {
+  from { opacity: 0; translate: 60px 0; }
+  to { opacity: 1; translate: none; }
+}
+
+/* Fotos de la agenda: entran con un zoom que se asienta. */
+.mov [data-aparecer].is-visible .mrc-zoom-entra {
+  animation: mrcZoomEntra 1.4s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 80ms) both;
+}
+@keyframes mrcZoomEntra {
+  from { scale: 1.2; }
+  to { scale: 1; }
+}
+
+/* Héroe al bajar: el texto sube y se desvanece; el fondo se queda atrás. */
+.mov .mrc-heroe-contenido {
+  translate: 0 calc(var(--p, 0) * -90px);
+  opacity: calc(1 - var(--p, 0) * 0.9);
+}
+.mov .mrc-heroe-fondo {
+  translate: 0 calc(var(--p, 0) * 140px);
+}
+
+/* Luz que sigue al puntero en las tarjetas oscuras (solo con mouse). */
+@media (hover: hover) and (pointer: fine) {
+  .mrc-foco::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--mrc-yellow) 16%, transparent),
+      transparent 60%
+    );
+  }
+  .mrc-foco:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mov [data-aparecer],
+  .mov .mrc-palabra-espera > span,
+  .mov .mrc-cara,
+  .mov .mrc-barra,
+  .mov .mrc-numero-fantasma,
+  .mov .mrc-zoom-entra,
+  .mov .mrc-heroe-contenido,
+  .mov .mrc-heroe-fondo {
+    animation: none !important;
+    opacity: 1 !important;
+    scale: none !important;
+    translate: none !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mov [data-aparecer],
+  .mov [data-aparecer] > *,
+  .mrc-flotar,
+  .mrc-pagina,
+  .mrc-menu-item {
+    animation: none !important;
+    opacity: 1 !important;
+    scale: none !important;
+    translate: none !important;
+  }
+}

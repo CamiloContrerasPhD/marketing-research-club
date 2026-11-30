@@ -12,6 +12,7 @@ import {
 import { useEnVista, useProgresoScroll } from '@/lib/movimiento';
 import { ChipCategoria, ChipFiltro, IconoCategoria, Retrato } from './piezas';
 import { acento } from './estilos';
+import { llenar, useT } from '@/lib/idioma';
 
 const POR_PAGINA = 12;
 
@@ -37,6 +38,8 @@ export function LineaDeTiempo({
   const [prof, setProf] = useState('');
   const [limite, setLimite] = useState(POR_PAGINA);
   const [lineaRef, progreso] = useProgresoScroll<HTMLDivElement>();
+  const tr = useT();
+  const { t } = tr;
 
   const filtradas = useMemo(
     () =>
@@ -59,7 +62,7 @@ export function LineaDeTiempo({
     return [...grupos.entries()];
   }, [visibles]);
 
-  const categoriasPresentes = CATEGORIAS.filter((c) => apariciones.some((a) => a.categoria === c.id));
+  const categoriasPresentes = CATEGORIAS.filter((c) => apariciones.some((a) => a.categoria === c.id)).map(tr.categoria);
   const clave = `${cat}|${prof}|${tema}`;
   const temaActivo = tema ? buscarTema(tema) : undefined;
 
@@ -75,10 +78,10 @@ export function LineaDeTiempo({
         <div
           className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
           role="group"
-          aria-label="Filtrar por tipo de espacio"
+          aria-label={t.mercado.filtroTipo}
         >
           <ChipFiltro activo={!cat} onClick={() => cambiar(() => setCat(''))}>
-            Todo
+            {t.mercado.todo}
           </ChipFiltro>
           {categoriasPresentes.map((c) => (
             <ChipFiltro key={c.id} activo={cat === c.id} onClick={() => cambiar(() => setCat(cat === c.id ? '' : c.id))}>
@@ -92,7 +95,7 @@ export function LineaDeTiempo({
           <div
             className="-mx-5 flex items-center gap-2 overflow-x-auto px-5 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
             role="group"
-            aria-label="Filtrar por profesor"
+            aria-label={t.mercado.filtroProfesor}
           >
             {PROFESORES.map((p) => (
               <button
@@ -115,14 +118,14 @@ export function LineaDeTiempo({
 
         {temaActivo && (
           <p className="flex items-center gap-2 text-sm text-mrc-gray">
-            Tema:
+            {t.mercado.tema}
             <button
               type="button"
               onClick={() => alCambiarTema?.('')}
               className="inline-flex items-center gap-1.5 rounded-full bg-mrc-yellow px-3 py-1 text-xs font-bold uppercase tracking-wide text-mrc-blue-deep transition-colors hover:bg-mrc-yellow-deep"
             >
               {temaActivo.etiqueta}
-              <X className="h-3.5 w-3.5" aria-label="Quitar filtro de tema" />
+              <X className="h-3.5 w-3.5" aria-label={t.mercado.quitarTema} />
             </button>
           </p>
         )}
@@ -137,7 +140,7 @@ export function LineaDeTiempo({
         />
 
         {filtradas.length === 0 && (
-          <p className="pl-8 text-mrc-gray sm:pl-36">No hay resultados con estos filtros.</p>
+          <p className="pl-8 text-mrc-gray sm:pl-36">{t.mercado.sinResultados}</p>
         )}
 
         <div key={clave} className="space-y-12">
@@ -154,7 +157,7 @@ export function LineaDeTiempo({
             onClick={() => setLimite((l) => l + POR_PAGINA)}
             className="btn-reveal inline-flex items-center gap-2 rounded-xl border-2 border-mrc-blue px-6 py-3 text-sm font-bold uppercase tracking-wide text-mrc-blue transition-colors hover:bg-mrc-blue hover:text-white"
           >
-            Ver más ({filtradas.length - limite})
+            {llenar(t.mercado.verMas, { n: filtradas.length - limite })}
           </button>
         </div>
       )}
@@ -174,8 +177,9 @@ function GrupoAnio({
   desfase: number;
 }) {
   const [ref, visible] = useEnVista<HTMLElement>();
+  const { t } = useT();
   return (
-    <section ref={ref} className={`relative ${visible ? 'is-visible' : ''}`} aria-label={`Año ${anio}`}>
+    <section ref={ref} className={`relative ${visible ? 'is-visible' : ''}`} aria-label={llenar(t.mercado.anio, { anio })}>
       <h3
         className="mrc-revelar mb-4 pl-8 text-3xl font-black tabular-nums tracking-tight text-mrc-blue/15 sm:absolute sm:left-0 sm:top-0 sm:mb-0 sm:w-24 sm:pl-0 sm:text-right sm:text-5xl sm:text-mrc-blue/20"
         style={{ '--i': desfase } as CSSProperties}
@@ -192,7 +196,8 @@ function GrupoAnio({
 }
 
 function Item({ a, i, conProfesor }: { a: Aparicion; i: number; conProfesor: boolean }) {
-  const cat = buscarCategoria(a.categoria)!;
+  const tr = useT();
+  const cat = tr.categoria(buscarCategoria(a.categoria)!);
   const prof = buscarProfesor(a.profesor)!;
   const color = acento(cat.acento);
   const Contenedor = a.url ? 'a' : 'div';
@@ -215,7 +220,13 @@ function Item({ a, i, conProfesor }: { a: Aparicion; i: number; conProfesor: boo
           />
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <ChipCategoria categoria={cat} />
-            <span className="text-xs font-bold uppercase tracking-[0.14em] text-mrc-gray">{fechaLegible(a)}</span>
+            <span className="text-xs font-bold uppercase tracking-[0.14em] text-mrc-gray">{tr.texto(fechaLegible(a, tr.locale))}</span>
+            {/* En inglés, se avisa que la pieza enlazada está en español. */}
+            {tr.t.mercado.enEspanol && (
+              <span className="rounded-full border border-mrc-blue/15 px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-mrc-gray">
+                {tr.t.mercado.enEspanol}
+              </span>
+            )}
           </div>
 
           <p className="mt-3 text-[0.72rem] font-bold uppercase tracking-[0.14em] text-mrc-blue">

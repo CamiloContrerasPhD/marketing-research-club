@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, BookOpenCheck, Layers } from 'lucide-react';
 import { Enlace } from '@/components/Enlace';
+import { llenar, useT } from '@/lib/idioma';
 import { Retrato } from '@/components/al-mercado/piezas';
 import {
   EDITORES,
@@ -19,7 +20,8 @@ const ESTILO_CUARTIL: Record<string, string> = {
  * cuartil en Scimago para que el lector vea su nivel sin adjetivos.
  */
 export function ComitesEditoriales() {
-  if (REVISTAS_EDITORIALES.length === 0) return null;
+  const { t } = useT();
+  const T = t.comites;
   const comites = REVISTAS_EDITORIALES.filter((r) => r.tipo === 'comite');
   const especiales = REVISTAS_EDITORIALES.filter((r) => r.tipo === 'especial');
   const enQ1 = REVISTAS_EDITORIALES.filter((r) => r.sjr?.cuartil === 'Q1').length;
@@ -27,33 +29,33 @@ export function ComitesEditoriales() {
     comites.length > 0 ? 'comite' : 'especial',
   );
   const grupos = [
-    { id: 'comite' as const, titulo: 'Comités editoriales', corto: 'Comités', Icono: BookOpenCheck, revistas: comites },
+    { id: 'comite' as const, titulo: T.comites, corto: T.comitesCorto, Icono: BookOpenCheck, revistas: comites },
     {
       id: 'especial' as const,
-      titulo: 'Números especiales como editores invitados',
-      corto: 'Números especiales',
+      titulo: T.especiales,
+      corto: T.especialesCorto,
       Icono: Layers,
       revistas: especiales,
     },
   ].filter((g) => g.revistas.length > 0);
+  if (REVISTAS_EDITORIALES.length === 0) return null;
 
   return (
     <section className="relative overflow-hidden bg-mrc-blue-deep py-12 text-white sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-yellow">
-          Trabajo editorial
+          {T.antetitulo}
         </p>
         <h2 className="mt-3 text-[2rem] font-black leading-tight tracking-tight sm:text-4xl">
-          Aportes a las revistas del campo
+          {T.titulo}
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-white/75 sm:mt-5 sm:text-lg">
-          {EDITORES.length} profesores del Área forman parte de comités editoriales y han
-          editado números especiales en revistas internacionales.
+          {llenar(T.texto, { n: EDITORES.length })}
         </p>
 
         <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2 sm:mt-8 sm:gap-x-10">
-          <Dato valor={REVISTAS_EDITORIALES.length} etiqueta="revistas" />
-          <Dato valor={enQ1} etiqueta="en Q1 (Scimago)" />
+          <Dato valor={REVISTAS_EDITORIALES.length} etiqueta={T.revistas} />
+          <Dato valor={enQ1} etiqueta={T.enQ1} />
         </dl>
 
         {/* Escritorio: los dos grupos en tarjetas */}
@@ -68,7 +70,7 @@ export function ComitesEditoriales() {
           {grupos.length > 1 && (
             <div
               role="tablist"
-              aria-label="Tipo de cargo editorial"
+              aria-label={T.tipoCargo}
               className="grid grid-cols-2 gap-1 rounded-xl bg-white/10 p-1"
             >
               {grupos.map((g) => {
@@ -103,9 +105,7 @@ export function ComitesEditoriales() {
         </div>
 
         <p className="mt-6 max-w-3xl text-xs leading-relaxed text-white/55 sm:mt-10">
-          Q1 a Q4: cuartil de la revista en Scimago Journal Rank, en la categoría más cercana
-          a mercadeo. Q1 reúne al 25 % de revistas con mayor impacto de su categoría. Cada
-          cargo enlaza a la página donde consta.
+          {T.nota}
         </p>
       </div>
     </section>
@@ -147,6 +147,7 @@ function Grupo({
 }
 
 function Tarjeta({ r }: { r: RevistaEditorial }) {
+  const tr = useT();
   return (
     <li className="flex flex-col rounded-2xl bg-white p-5 text-mrc-ink shadow-[0_18px_40px_-18px_rgba(0,0,0,0.5)]">
       <div className="flex items-center justify-between gap-3">
@@ -169,7 +170,7 @@ function Tarjeta({ r }: { r: RevistaEditorial }) {
       <h4 className="mt-3 text-lg font-black leading-snug text-mrc-blue-deep">{r.revista}</h4>
       {r.numero && (
         <p className="mt-1 text-sm leading-snug text-mrc-gray">
-          Número especial: <span className="italic">{r.numero}</span>
+          {tr.t.comites.numeroEspecial} <span className="italic">{r.numero}</span>
           {r.anio ? ` (${r.anio})` : ''}
         </p>
       )}
@@ -197,7 +198,7 @@ function Tarjeta({ r }: { r: RevistaEditorial }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-0.5 text-xs font-semibold text-mrc-orange-deep hover:underline"
               >
-                {c.rol}
+                {tr.texto(c.rol)}
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
@@ -210,6 +211,7 @@ function Tarjeta({ r }: { r: RevistaEditorial }) {
 
 /** Lista compacta para pantallas pequeñas: una fila por revista, sin carrusel. */
 function ListaMovil({ revistas }: { revistas: RevistaEditorial[] }) {
+  const tr = useT();
   return (
     <ul className="mt-3 divide-y divide-mrc-blue-mist/70 rounded-2xl bg-white px-4 text-mrc-ink">
       {revistas.map((r) => (
@@ -263,7 +265,7 @@ function ListaMovil({ revistas }: { revistas: RevistaEditorial[] }) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-0.5 text-xs font-semibold text-mrc-orange-deep"
                   >
-                    {c.rol}
+                    {tr.texto(c.rol)}
                     <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                   </a>
                 </div>

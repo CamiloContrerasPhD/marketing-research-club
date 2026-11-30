@@ -4,10 +4,12 @@ import { aparicionesDe, tema, type Profesor } from '@/data/al-mercado';
 import { Enlace } from '@/components/Enlace';
 import { SITIO } from '@/config/sitio';
 import { Huella, Retrato } from './piezas';
+import { useT } from '@/lib/idioma';
 
 /** Tarjeta del directorio: retrato, temas y huella "Al mercado". */
 export function TarjetaProfesor({ profesor, i = 0 }: { profesor: Profesor; i?: number }) {
   const lista = aparicionesDe(profesor.slug);
+  const tr = useT();
 
   return (
     <li className="mrc-revelar" style={{ '--i': i } as CSSProperties}>
@@ -22,12 +24,12 @@ export function TarjetaProfesor({ profesor, i = 0 }: { profesor: Profesor; i?: n
               {profesor.nombre}
             </h3>
             <p className="mt-1.5 text-xs font-bold uppercase leading-snug tracking-[0.12em] text-mrc-gray">
-              {profesor.cargo}
+              {tr.cargo(profesor)}
             </p>
           </div>
         </div>
 
-        <p className="mt-5 text-[0.95rem] leading-relaxed text-mrc-ink/80">{profesor.frase}</p>
+        <p className="mt-5 text-[0.95rem] leading-relaxed text-mrc-ink/80">{tr.frase(profesor)}</p>
 
         <ul className="mt-4 flex flex-wrap gap-1.5">
           {profesor.temas.map((t) => (
@@ -47,7 +49,7 @@ export function TarjetaProfesor({ profesor, i = 0 }: { profesor: Profesor; i?: n
             </>
           )}
           <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-mrc-blue transition-colors group-hover:text-mrc-orange">
-            Ver perfil
+            {tr.t.profesores.verPerfil}
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
           </span>
         </div>

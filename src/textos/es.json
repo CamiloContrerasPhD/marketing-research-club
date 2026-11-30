@@ -1,0 +1,430 @@
+{
+  "_instrucciones": "Textos del sitio en español. Es el molde: en.json debe tener exactamente las mismas claves. Al cambiar un texto aquí, la compilación avisa qué traducción quedó desactualizada (ver scripts/traducciones.mjs). {n}, {nombre}, {anio}… son espacios que el sitio llena; se conservan tal cual en la traducción.",
+  "sitio": {
+    "facultad": "Facultad de Administración",
+    "area": "Área de Mercadeo",
+    "ciudad": "Bogotá, Colombia",
+    "descripcion": "Semillero de investigación del Área de Mercadeo de la Facultad de Administración de la Universidad de los Andes. Un espacio de interacción y aprendizaje continuos en investigación de mercados.",
+    "descripcionCorta": "Semillero de investigación en marketing — Universidad de los Andes. Interacción y aprendizaje continuos.",
+    "saltar": "Saltar al contenido"
+  },
+  "navegacion": {
+    "como-funciona": "Cómo funciona",
+    "areas": "Dominios",
+    "agenda": "Agenda",
+    "nosotros": "Nosotros",
+    "profesores": "Profesores",
+    "area": "Área de Mercadeo",
+    "unete": "Únete"
+  },
+  "llamado": {
+    "corto": "Únete",
+    "largo": "Únete al Club"
+  },
+  "encabezado": {
+    "inicio": "Marketing Research Club — inicio",
+    "conoceFacultad": "Conoce la Facultad de Administración",
+    "menuPrincipal": "Principal",
+    "menuMovil": "Principal móvil",
+    "abrirMenu": "Abrir menú",
+    "cerrarMenu": "Cerrar menú"
+  },
+  "idioma": {
+    "grupo": "Idioma del sitio",
+    "es": "Español",
+    "en": "English",
+    "ver": "Ver este sitio en español",
+    "aviso": "¿Prefieres ver este sitio en español?",
+    "si": "Sí, en español",
+    "no": "No, gracias",
+    "enOtroIdioma": ""
+  },
+  "pie": {
+    "enlaces": "Enlaces del pie",
+    "lineaSecundaria": "Semillero del Área de Mercadeo",
+    "cookies": "Preferencias de cookies"
+  },
+  "cookies": {
+    "dialogo": "Consentimiento de cookies",
+    "titulo": "Usamos cookies de analítica",
+    "texto": "Nos sirven para saber cuánta gente visita el sitio y qué secciones consulta. No las activamos sin tu permiso y no las usamos para publicidad. Puedes cambiar de opinión cuando quieras.",
+    "legalAntes": "El tratamiento se rige por la",
+    "politica": "Política de Tratamiento de Datos Personales",
+    "legalMedio": "de la Universidad de los Andes. Conoce tus derechos de consulta, rectificación y supresión en el",
+    "portal": "portal de datos personales",
+    "rechazar": "Rechazar",
+    "aceptar": "Aceptar"
+  },
+  "noEncontrada": {
+    "titulo": "Página no encontrada",
+    "error": "Error 404",
+    "encabezadoAntes": "Esta página no está",
+    "encabezadoResaltado": "en el mapa",
+    "texto": "Puede que el enlace haya cambiado. Vuelve al inicio o conoce a los profesores.",
+    "inicio": "Ir al inicio",
+    "profesores": "Profesores"
+  },
+  "profesores": {
+    "titulo": "Profesores",
+    "lema": "Del paper al mercado",
+    "lemaResaltado": "mercado",
+    "tituloDirectorio": "Investigan, enseñan y hablan al mercadeo",
+    "descripcion": "Quienes enseñan en el Marketing Research Club investigan y, además, llevan esa evidencia a la conversación pública: columnas, prensa, radio, escenarios de la industria y espacios culturales.",
+    "nombrePractica": "Al mercado",
+    "descripcionPractica": "Dónde y de qué hablan nuestros profesores fuera de las revistas académicas.",
+    "nombreCiencia": "Ciencia",
+    "descripcionCiencia": "Publicaciones, conferencias y perfiles científicos.",
+    "quienesSon": "Quiénes son",
+    "cifraPublicaciones": "Publicaciones y conferencias",
+    "cifraMedios": "Medios y escenarios desde {anio}",
+    "barraAria": "Secciones de la página",
+    "barraGrupo": "Secciones de profesores",
+    "barraExplora": "Explora el Área:",
+    "barraToca": "toca una sección",
+    "notaPerfiles": "perfiles",
+    "notaApariciones": "apariciones",
+    "notaPublicaciones": "publicaciones",
+    "tituloMercado": "Columnas, prensa y escenarios",
+    "filtraMercado": "Filtra por tipo de espacio o por profesor.",
+    "tituloCiencia": "Publicaciones y conferencias",
+    "verPerfil": "Ver perfil"
+  },
+  "perfil": {
+    "temas": "Temas",
+    "lados": "Lados del perfil",
+    "cifraMedios": "Medios y escenarios",
+    "sinMedios": "Aún no hay medios registrados.",
+    "otros": "Otros profesores",
+    "anterior": "Anterior",
+    "siguiente": "Siguiente",
+    "retrato": "Retrato de {nombre}",
+    "web": "Sitio web",
+    "perfilFacultad": "Perfil en la Facultad"
+  },
+  "pestanas": {
+    "pronto": "Pronto",
+    "proximamente": "Próximamente",
+    "proximamenteTitulo": "{nombre}: próximamente"
+  },
+  "mercado": {
+    "cintillo": "Al mercado",
+    "medios": "Medios: {lista}",
+    "proporcion": "Proporción por tipo de espacio: {lista}",
+    "filtroTipo": "Filtrar por tipo de espacio",
+    "filtroProfesor": "Filtrar por profesor",
+    "todo": "Todo",
+    "tema": "Tema:",
+    "quitarTema": "Quitar filtro de tema",
+    "sinResultados": "No hay resultados con estos filtros.",
+    "verMas": "Ver más ({n})",
+    "anio": "Año {anio}",
+    "enEspanol": ""
+  },
+  "ciencia": {
+    "descripcionArea": "Artículos, libros y presentaciones en congresos de los profesores del Área. Filtra por tipo, profesor, tema o año.",
+    "filtroTipo": "Filtrar por tipo de publicación",
+    "filtroProfesor": "Filtrar por profesor",
+    "filtroTema": "Filtrar por tema",
+    "todo": "Todo",
+    "menosTemas": "Menos temas",
+    "masTemas": "+{n} temas",
+    "unaPublicacion": "publicación",
+    "variasPublicaciones": "publicaciones",
+    "limpiar": "Limpiar",
+    "quitarFiltro": "Quitar filtro",
+    "verMas": "Ver más ({n})",
+    "pulso": "Publicaciones por año: toca un año para filtrar",
+    "pulsoAnio": "{anio}: {n} publicaciones",
+    "sinResultados": "No hay publicaciones con estos filtros.",
+    "anio": "Año {anio}",
+    "y": "y",
+    "yMas": "y {n} más",
+    "publicaciones": "Publicaciones",
+    "perfiles": "Perfiles científicos",
+    "destacadas": "Destacadas",
+    "destacadasAria": "Publicaciones destacadas",
+    "soloPerfiles": "Sus publicaciones aparecen en los perfiles científicos de arriba.",
+    "accesoAbierto": "Acceso abierto",
+    "fuente": "Fuente: {fuente}, actualizado el {fecha}. Es un catálogo abierto y puede no incluir todas las publicaciones de {nombre}; sus perfiles científicos tienen la lista completa.",
+    "tipos": {
+      "articulo": {
+        "etiqueta": "Artículos",
+        "singular": "Artículo"
+      },
+      "libro": {
+        "etiqueta": "Libros y capítulos",
+        "singular": "Libro o capítulo"
+      },
+      "conferencia": {
+        "etiqueta": "Conferencias",
+        "singular": "Conferencia"
+      },
+      "editorial": {
+        "etiqueta": "Editoriales y reseñas",
+        "singular": "Editorial"
+      }
+    }
+  },
+  "comites": {
+    "antetitulo": "Trabajo editorial",
+    "titulo": "Aportes a las revistas del campo",
+    "texto": "{n} profesores del Área forman parte de comités editoriales y han editado números especiales en revistas internacionales.",
+    "revistas": "revistas",
+    "enQ1": "en Q1 (Scimago)",
+    "comites": "Comités editoriales",
+    "comitesCorto": "Comités",
+    "especiales": "Números especiales como editores invitados",
+    "especialesCorto": "Números especiales",
+    "tipoCargo": "Tipo de cargo editorial",
+    "numeroEspecial": "Número especial:",
+    "nota": "Q1 a Q4: cuartil de la revista en Scimago Journal Rank, en la categoría más cercana a mercadeo. Q1 reúne al 25 % de revistas con mayor impacto de su categoría. Cada cargo enlaza a la página donde consta."
+  },
+  "inicio": {
+    "desliza": {
+      "total": "{n} en total",
+      "accion": "Desliza"
+    },
+    "hero": {
+      "institucion": "Facultad de Administración · Universidad de los Andes",
+      "titulo": "Investigación Científica",
+      "tituloPara": "para",
+      "tituloResaltado": "Decisiones en Marketing",
+      "texto": "Semillero de investigación del Área de Mercadeo. Un espacio de interacción y aprendizaje continuos para plantear preguntas de negocio con rigor científico, medirlas y traducir la evidencia en estrategia.",
+      "sesion": "Inscríbete a una sesión"
+    },
+    "cifras": {
+      "dominios": "Dominios de investigación",
+      "vias": "Vías: académica y aplicada",
+      "expertos": "Expertos invitados",
+      "anios": "Años de trayectoria"
+    },
+    "comoFunciona": {
+      "antetitulo": "Cómo trabajamos",
+      "titulo": "De la pregunta al resultado",
+      "texto": "El club enseña un tránsito: de «yo creo» a «la evidencia muestra». Todo proyecto arranca con una pregunta y termina en algo que un tercero puede revisar. Entre esos dos puntos está el oficio que se aprende aquí.",
+      "ejemploTitulo": "Una pregunta en acción",
+      "ejemplo": "Las ventas en línea caen 15%. La pregunta útil no es qué hacer, sino qué lo está causando: el tipo de contenido, el formato de la campaña, un cambio generacional. La respuesta se busca con un experimento A/B que enfrenta estímulos emocionales contra racionales, en plataformas reales.",
+      "bloques": [
+        {
+          "titulo": "Dos vías, un método",
+          "texto": "La vía académica genera conocimiento nuevo y entrega un paper de 15 a 20 páginas más un póster. La aplicada resuelve un problema concreto de negocio y entrega un informe ejecutivo y un pitch de siete minutos."
+        },
+        {
+          "titulo": "Tres pilares",
+          "texto": "Objetividad para separar los hechos de las opiniones. Sistematicidad en procesos ordenados y documentados. Reproducibilidad, para que alguien más pueda verificar lo que afirmamos. Rigen ambas vías por igual."
+        },
+        {
+          "titulo": "Con qué se trabaja",
+          "texto": "Estadística y programación, diseño de encuestas, análisis cualitativo de entrevistas y grupos focales, investigación asistida por IA, bases de datos académicas, y experimentos junto a Ingeniería y Economía."
+        }
+      ],
+      "roles": "Los roles rotan entre los miembros cada semestre: coordinación de lectura, community manager, enlace con empresas y coordinación de eventos."
+    },
+    "dominios": {
+      "antetitulo": "De qué está hecho el campo",
+      "titulo": "DOMINIOS",
+      "textoAntes": "Siete frentes donde el club investiga. Cada proyecto se ancla en",
+      "textoResaltado": "uno o dos",
+      "textoDespues": "de ellos.",
+      "etiqueta": "Dominio",
+      "items": [
+        {
+          "nombre": "Comportamiento del consumidor",
+          "texto": "Cómo perciben, deciden y actúan las personas. Psicología del consumo, economía conductual y neuromarketing."
+        },
+        {
+          "nombre": "Marketing sensorial",
+          "texto": "El papel de los sentidos en la experiencia de marca y en el momento de la decisión de compra."
+        },
+        {
+          "nombre": "Lujo y branding",
+          "texto": "Gestión del valor simbólico, la exclusividad y el significado que una marca sostiene en el tiempo."
+        },
+        {
+          "nombre": "Estrategia y gestión",
+          "texto": "Posicionamiento, segmentación y pricing. Qué decide una organización y con qué consecuencias."
+        },
+        {
+          "nombre": "Marketing digital y datos",
+          "texto": "Entornos digitales, atribución, personalización y medición del desempeño en canales en línea."
+        },
+        {
+          "nombre": "Macromarketing y marketing social",
+          "texto": "La relación entre marketing, sociedad y ética. Consumo responsable, sostenibilidad y realidades culturales."
+        },
+        {
+          "nombre": "Marketing e inteligencia artificial",
+          "texto": "Predicción, automatización de decisiones y contenido generado, y sus efectos sobre el mercado."
+        }
+      ]
+    },
+    "metodos": {
+      "antetitulo": "Con qué se responde",
+      "titulo": "MÉTODOS",
+      "texto": "Una cosa es qué se estudia y otra cómo. El método se elige según la pregunta, no al revés.",
+      "etiqueta": "Método",
+      "items": [
+        {
+          "nombre": "Experimentación",
+          "texto": "Diseños experimentales y medidas biométricas para inferir procesos de percepción, emoción y decisión."
+        },
+        {
+          "nombre": "Modelado estadístico",
+          "texto": "Modelos formales y econometría sobre datos observacionales o de panel, para estimar efectos y pronosticar."
+        },
+        {
+          "nombre": "Métodos cualitativos",
+          "texto": "Entrevistas, etnografía y análisis de discurso para entender significados y prácticas de consumo."
+        },
+        {
+          "nombre": "Ciencia de datos",
+          "texto": "Minería de datos, aprendizaje automático y procesamiento de lenguaje natural sobre grandes volúmenes."
+        }
+      ]
+    },
+    "agenda": {
+      "antetitulo": "Sesiones {anio}",
+      "titulo": "Agenda",
+      "textoAntes": "El calendario se ajusta a medida que se confirman invitados y proyectos. Los encuentros son los",
+      "horario": "{dia} de {horario}",
+      "semana": "Semana {n}",
+      "verDetalles": "Ver detalles",
+      "modalidad": {
+        "presencial": "Presencial",
+        "virtual": "Virtual",
+        "hibrido": "Híbrido"
+      }
+    },
+    "fases": {
+      "antetitulo": "Estructura del programa",
+      "titulo": "Cuatro fases de aprendizaje",
+      "sesiones": "{n} sesiones"
+    },
+    "nosotros": {
+      "antetitulo": "Sobre nosotros",
+      "titulo": "Arquitectura del criterio",
+      "parrafo1": "El Marketing Research Club es una comunidad dedicada al estudio y la aplicación de la investigación científica en mercadeo. Reunimos estudiantes, profesores y profesionales interesados en comprender el comportamiento del consumidor, generar conocimiento relevante y promover decisiones fundamentadas en evidencia.",
+      "parrafo2": "Entendemos la investigación no como un ejercicio académico aislado, sino como una herramienta para interpretar mercados, reducir incertidumbre y construir mejores estrategias.",
+      "valores": [
+        {
+          "titulo": "Pensamiento crítico",
+          "texto": "Cuestionamos antes de aceptar."
+        },
+        {
+          "titulo": "Rigor académico",
+          "texto": "Metodología sólida como fundamento."
+        },
+        {
+          "titulo": "Investigación aplicada",
+          "texto": "Del paper al problema real."
+        },
+        {
+          "titulo": "Vanguardia",
+          "texto": "Una disciplina en evolución constante."
+        }
+      ],
+      "imagenAlt": "Miembros del semillero trabajando en equipo",
+      "verRanking": "Ver ranking"
+    },
+    "area": {
+      "antetitulo": "Área académica",
+      "titulo": "Área de Mercadeo",
+      "parrafo1": "El Área de Mercadeo de la Facultad de Administración de la Universidad de los Andes contribuye al desarrollo sostenible de las organizaciones y al bienestar social mediante la generación, divulgación y transferencia de conocimiento.",
+      "parrafo2": "Lidera la maestría en mercadeo y la especialización en inteligencia de mercados, referencia en Colombia, además de cursos de pregrado, semilleros de investigación y acompañamiento a estudiantes doctorales.",
+      "imagenAlt": "Área de Mercadeo de la Facultad de Administración",
+      "visitar": "Visitar Área de Mercadeo",
+      "conoceFacultad": "Conoce la Facultad"
+    },
+    "tambien": {
+      "antetitulo": "También en la Facultad",
+      "titulo": "Otras cosas que debes conocer",
+      "tituloSegundaLinea": "de marketing en la Facultad",
+      "texto": "El semillero no es la única puerta de entrada. Estos son los espacios vecinos donde el mercadeo también se vive.",
+      "maccLogoAlt": "Logo del Marketing and Creativity Club",
+      "maccEtiqueta": "Grupo estudiantil · MACC",
+      "maccTexto": "El MACC es un grupo enfocado en mercadeo, fundado y gestionado por estudiantes del pregrado en Administración en la Universidad de los Andes.",
+      "maccResaltado": "Donde el semillero investiga, el MACC ejercita",
+      "maccInscripciones": "Abierto a toda la comunidad uniandina. Las inscripciones se abren al comienzo de cada semestre.",
+      "maccTemas": [
+        "Estudios de caso",
+        "Conferencias con la industria",
+        "Networking",
+        "Consultoría"
+      ],
+      "maccConocer": "Conocer el MACC"
+    },
+    "llevas": {
+      "antetitulo": "Al terminar el semestre",
+      "titulo": "QUÉ TE LLEVAS",
+      "certificacion": "La certificación se otorga a quienes sostienen asistencia mínima del 90%, mantienen al día el portafolio de lecturas y completan los entregables.",
+      "items": [
+        {
+          "titulo": "Un paper académico",
+          "detalle": "De 15 a 20 páginas en formato journal: marco teórico, metodología, resultados y discusión.",
+          "sirve": "Hoja de vida · coautoría · posgrado"
+        },
+        {
+          "titulo": "Un pitch ejecutivo",
+          "detalle": "Siete minutos: diagnóstico del problema, insights, recomendaciones y visualización de impacto.",
+          "sirve": "Portafolio · entrevistas"
+        },
+        {
+          "titulo": "Un póster con defensa",
+          "detalle": "Presentación académica del proyecto y su sustentación oral ante pares.",
+          "sirve": "Congresos · encuentros de semilleros"
+        },
+        {
+          "titulo": "Una red de trabajo",
+          "detalle": "Contacto directo con profesores investigadores, expertos del mercado y organizaciones aliadas.",
+          "sirve": "Referencias · prácticas · proyectos"
+        }
+      ]
+    },
+    "aliados": {
+      "antetitulo": "Aliados",
+      "titulo": "LA INDUSTRIA, CERCA",
+      "texto": "Firmas de investigación de mercados e instituciones del gremio con las que el Research Club mantiene relación."
+    },
+    "unete": {
+      "titulo": "Únete a la comunidad",
+      "texto": "Formación continua, networking y proyectos de investigación aplicada. Abierto a estudiantes de todas las carreras.",
+      "club": "Inscribirme al club",
+      "sesion": "Inscribirme a una sesión"
+    },
+    "detalle": {
+      "semana": "Semana {n} del programa",
+      "inscribirme": "Inscribirme a esta sesión"
+    },
+    "inscripcion": {
+      "titulo": "Inscríbete a una sesión",
+      "descripcion": "Selecciona la sesión a la que deseas asistir",
+      "exito": "¡Inscripción enviada!",
+      "exitoTexto": "Te contactaremos con los detalles.",
+      "nombre": "Nombre completo *",
+      "nombreEjemplo": "Tu nombre",
+      "correo": "Correo electrónico *",
+      "correoEjemplo": "tu@uniandes.edu.co",
+      "sesion": "Sesión *",
+      "eligeSesion": "Elige una sesión",
+      "opcion": "Semana {n}: {titulo} — {fecha}",
+      "enviando": "Enviando…",
+      "confirmar": "Confirmar inscripción",
+      "error": "No pudimos enviar tu inscripción. Intenta de nuevo o escríbenos al correo del semillero."
+    },
+    "correo": {
+      "asunto": "Inscripción a sesión — {sesion}",
+      "porConfirmar": "sesión por confirmar",
+      "sesion": "Semana {n}: {titulo}",
+      "intro": "Nueva inscripción a una sesión del Marketing Research Club:",
+      "nombre": "Nombre",
+      "correo": "Correo",
+      "etiquetaSesion": "Sesión",
+      "fecha": "Fecha",
+      "hora": "Hora",
+      "noEspecificada": "No especificada"
+    },
+    "teaser": {
+      "boton": "Conoce a los profesores"
+    }
+  }
+}

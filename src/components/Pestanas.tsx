@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
+import { llenar, useT } from '@/lib/idioma';
 
 export interface Pestana<T extends string> {
   id: T;
@@ -27,6 +28,7 @@ export function Pestanas<T extends string>({
   alCambiar: (id: T) => void;
   etiqueta: string;
 }) {
+  const { t } = useT();
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
   const [barra, setBarra] = useState({ x: 0, w: 0 });
 
@@ -61,7 +63,7 @@ export function Pestanas<T extends string>({
               aria-controls={`panel-${id}`}
               aria-disabled={pronto || undefined}
               disabled={pronto}
-              title={pronto ? `${nombre}: próximamente` : desc}
+              title={pronto ? llenar(t.pestanas.proximamenteTitulo, { nombre }) : desc}
               onClick={() => alCambiar(id)}
               className={`group flex items-center gap-2 whitespace-nowrap py-4 pr-1 text-left transition-colors sm:gap-2.5 sm:py-5 sm:pr-2 ${
                 sel ? 'text-mrc-blue-deep' : pronto ? 'cursor-not-allowed text-mrc-gray/60' : 'text-mrc-gray hover:text-mrc-blue'
@@ -71,8 +73,8 @@ export function Pestanas<T extends string>({
               <span className="text-[0.8rem] font-black uppercase tracking-wide sm:text-lg">{nombre}</span>
               {pronto && (
                 <span className="rounded-full bg-mrc-paper-alt px-2 py-0.5 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-mrc-blue/70">
-                  <span className="sm:hidden">Pronto</span>
-                  <span className="hidden sm:inline">Próximamente</span>
+                  <span className="sm:hidden">{t.pestanas.pronto}</span>
+                  <span className="hidden sm:inline">{t.pestanas.proximamente}</span>
                 </span>
               )}
             </button>

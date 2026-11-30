@@ -164,11 +164,24 @@ export function medios(lista: Aparicion[]) {
 
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
-/** "2026-10-24" → "24 oct 2026"; "2026-10" → "oct 2026"; "2026" → "2026". */
-export function fechaLegible(a: Pick<Aparicion, 'fecha' | 'fechaTexto'>) {
+/**
+ * "2026-10-24" → "24 oct 2026"; "2026-10" → "oct 2026"; "2026" → "2026".
+ * En inglés (locale "en-US"): "Oct 24, 2026" y "Oct 2026". fechaTexto se
+ * traduce afuera (ver useT().texto), porque es texto libre del CSV.
+ */
+export function fechaLegible(a: Pick<Aparicion, 'fecha' | 'fechaTexto'>, locale = 'es-CO') {
   if (a.fechaTexto) return a.fechaTexto;
   const [anio, mes, dia] = a.fecha.split('-');
   if (!mes) return anio;
+  if (locale.startsWith('en')) {
+    const fecha = new Date(Date.UTC(Number(anio), Number(mes) - 1, Number(dia || 1)));
+    return fecha.toLocaleDateString('en-US', {
+      timeZone: 'UTC',
+      month: 'short',
+      year: 'numeric',
+      ...(dia ? { day: 'numeric' } : {}),
+    });
+  }
   const m = MESES[Number(mes) - 1];
   return dia ? `${Number(dia)} ${m} ${anio}` : `${m} ${anio}`;
 }

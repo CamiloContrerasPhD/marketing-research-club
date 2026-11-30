@@ -14,6 +14,7 @@ import { useEnVista, useProgresoScroll } from '@/lib/movimiento';
 import { ChipFiltro, Retrato } from '@/components/al-mercado/piezas';
 import { acento } from '@/components/al-mercado/estilos';
 import { Autores, ChipTipo } from './PanelCiencia';
+import { llenar, useT } from '@/lib/idioma';
 
 const POR_PAGINA = 6;
 /** Temas visibles antes de "más temas": primero van los compartidos. */
@@ -57,6 +58,7 @@ function Fila({ etiqueta, children }: { etiqueta: string; children: ReactNode })
  * y, pegada a ellos, la lista por año, sin repetir las obras en conjunto.
  */
 export function CienciaArea() {
+  const { t: tx } = useT();
   const [tipo, setTipo] = useState<TipoPublicacion | ''>('');
   const [anio, setAnio] = useState(0);
   const [temaSel, setTemaSel] = useState('');
@@ -106,25 +108,24 @@ export function CienciaArea() {
   return (
     <div>
       <p className="max-w-2xl text-base leading-relaxed text-mrc-gray sm:text-lg">
-        Artículos, libros y presentaciones en congresos de los profesores del Área. Filtra
-        por tipo, profesor, tema o año.
+        {tx.ciencia.descripcionArea}
       </p>
 
       {/* Filtros */}
       <div className="mt-8 flex flex-col gap-3">
-        <Fila etiqueta="Filtrar por tipo de publicación">
+        <Fila etiqueta={tx.ciencia.filtroTipo}>
           <ChipFiltro activo={!tipo} onClick={() => cambiar(() => setTipo(''))}>
-            Todo
+            {tx.ciencia.todo}
           </ChipFiltro>
           {tiposPresentes.map((t) => (
             <ChipFiltro key={t.id} activo={tipo === t.id} onClick={() => cambiar(() => setTipo(tipo === t.id ? '' : t.id))}>
               <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: acento(t.acento).pleno }} />
-              {t.etiqueta}
+              {tx.ciencia.tipos[t.id].etiqueta}
             </ChipFiltro>
           ))}
         </Fila>
 
-        <Fila etiqueta="Filtrar por profesor">
+        <Fila etiqueta={tx.ciencia.filtroProfesor}>
           {CON_CIENCIA.map((p) => {
             const activo = profs.includes(p.slug);
             return (
@@ -146,7 +147,7 @@ export function CienciaArea() {
           })}
         </Fila>
 
-        <Fila etiqueta="Filtrar por tema">
+        <Fila etiqueta={tx.ciencia.filtroTema}>
           {(todosTemas ? MAPA_TEMAS : MAPA_TEMAS.slice(0, TEMAS_INICIALES).concat(MAPA_TEMAS.filter((x, i) => i >= TEMAS_INICIALES && x.tema.id === temaSel))).map(({ tema, profesores }) => {
             const sel = temaSel === tema.id;
             return (
@@ -180,7 +181,7 @@ export function CienciaArea() {
               aria-expanded={todosTemas}
               className="shrink-0 rounded-full px-3 py-1.5 text-xs font-bold text-mrc-blue underline-offset-4 transition-colors hover:text-mrc-orange hover:underline"
             >
-              {todosTemas ? 'Menos temas' : `+${MAPA_TEMAS.length - TEMAS_INICIALES} temas`}
+              {todosTemas ? tx.ciencia.menosTemas : llenar(tx.ciencia.masTemas, { n: MAPA_TEMAS.length - TEMAS_INICIALES })}
             </button>
           )}
         </Fila>
@@ -191,13 +192,13 @@ export function CienciaArea() {
       {/* Resultado */}
       <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">
-          {filtradas.length} {filtradas.length === 1 ? 'publicación' : 'publicaciones'}
+          {filtradas.length} {filtradas.length === 1 ? tx.ciencia.unaPublicacion : tx.ciencia.variasPublicaciones}
         </p>
         {temaActivo && <Quitar onClick={() => elegirTema(temaActivo.id)}>{temaActivo.etiqueta}</Quitar>}
         {!temaActivo && profs.length === 1 && (
           <Quitar onClick={() => elegirProfesor(profs[0])}>{buscarProfesor(profs[0])?.nombre}</Quitar>
         )}
-        {tipo && <Quitar onClick={() => cambiar(() => setTipo(''))}>{tipoPublicacion(tipo).etiqueta}</Quitar>}
+        {tipo && <Quitar onClick={() => cambiar(() => setTipo(''))}>{tx.ciencia.tipos[tipo].etiqueta}</Quitar>}
         {anio > 0 && <Quitar onClick={() => cambiar(() => setAnio(0))}>{anio}</Quitar>}
         {hayFiltros && (
           <button
@@ -205,7 +206,7 @@ export function CienciaArea() {
             onClick={limpiar}
             className="text-xs font-bold uppercase tracking-wide text-mrc-gray underline-offset-4 transition-colors hover:text-mrc-orange hover:underline"
           >
-            Limpiar
+            {tx.ciencia.limpiar}
           </button>
         )}
       </div>
@@ -219,7 +220,7 @@ export function CienciaArea() {
             onClick={() => setLimite((l) => l + POR_PAGINA * 2)}
             className="btn-reveal inline-flex items-center gap-2 rounded-xl border-2 border-mrc-blue px-6 py-3 text-sm font-bold uppercase tracking-wide text-mrc-blue transition-colors hover:bg-mrc-blue hover:text-white"
           >
-            Ver más ({filtradas.length - limite})
+            {llenar(tx.ciencia.verMas, { n: filtradas.length - limite })}
           </button>
         </div>
       )}
@@ -229,6 +230,7 @@ export function CienciaArea() {
 
 /** Píldora de filtro activo que se quita con un toque. */
 function Quitar({ onClick, children }: { onClick: () => void; children: ReactNode }) {
+  const { t: tx } = useT();
   return (
     <button
       type="button"
@@ -236,7 +238,7 @@ function Quitar({ onClick, children }: { onClick: () => void; children: ReactNod
       className="inline-flex items-center gap-1.5 rounded-full bg-mrc-yellow px-3 py-1 text-xs font-bold uppercase tracking-wide text-mrc-blue-deep transition-colors hover:bg-mrc-yellow-deep"
     >
       {children}
-      <X className="h-3.5 w-3.5" aria-label="Quitar filtro" />
+      <X className="h-3.5 w-3.5" aria-label={tx.ciencia.quitarFiltro} />
     </button>
   );
 }
@@ -257,6 +259,7 @@ function Pulso({
   alElegir: (anio: number) => void;
 }) {
   const [ref, visible] = useEnVista<HTMLDivElement>();
+  const { t: tx } = useT();
   const fin = Math.max(...OBRAS.map((o) => o.anio));
   const inicio = Math.max(Math.min(...OBRAS.map((o) => o.anio)), fin - ANIOS_PULSO + 1);
   const anios = Array.from({ length: fin - inicio + 1 }, (_, i) => inicio + i);
@@ -272,7 +275,7 @@ function Pulso({
   const ALTO = 90;
 
   return (
-    <div ref={ref} className="mt-8" role="group" aria-label="Publicaciones por año: toca un año para filtrar">
+    <div ref={ref} className="mt-8" role="group" aria-label={tx.ciencia.pulso}>
       <div className="flex items-end gap-1 sm:gap-2">
         {columnas.map((c, i) => {
           const sel = anio === c.anio;
@@ -284,7 +287,7 @@ function Pulso({
               disabled={!c.total}
               onClick={() => alElegir(sel ? 0 : c.anio)}
               aria-pressed={sel}
-              aria-label={`${c.anio}: ${c.total} publicaciones`}
+              aria-label={llenar(tx.ciencia.pulsoAnio, { anio: c.anio, n: c.total })}
               className="group flex min-w-0 flex-1 flex-col items-center disabled:cursor-default"
             >
               <span className="relative flex w-full items-end" style={{ height: ALTO + 18 }}>
@@ -339,6 +342,7 @@ function Pulso({
 /** Lista por año, con los profesores de cada obra. */
 function Lista({ obras, limite, clave }: { obras: PublicacionArea[]; limite: number; clave: string }) {
   const [lineaRef, progreso] = useProgresoScroll<HTMLDivElement>();
+  const { t: tx } = useT();
   const porAnio = useMemo(() => {
     const grupos = new Map<number, PublicacionArea[]>();
     obras.slice(0, limite).forEach((o) => grupos.set(o.anio, [...(grupos.get(o.anio) ?? []), o]));
@@ -352,7 +356,7 @@ function Lista({ obras, limite, clave }: { obras: PublicacionArea[]; limite: num
         className="mrc-linea-progreso absolute bottom-0 left-[0.4rem] top-1 w-[3px] rounded-full bg-gradient-to-b from-mrc-blue to-mrc-blue-light sm:left-[7.4rem]"
         style={{ transform: `scaleY(${progreso})` }}
       />
-      {obras.length === 0 && <p className="pl-8 text-mrc-gray sm:pl-36">No hay publicaciones con estos filtros.</p>}
+      {obras.length === 0 && <p className="pl-8 text-mrc-gray sm:pl-36">{tx.ciencia.sinResultados}</p>}
       <div key={clave} className="space-y-12">
         {porAnio.map(([anio, lista]) => (
           <GrupoAnio key={anio} anio={anio} lista={lista} />
@@ -364,8 +368,9 @@ function Lista({ obras, limite, clave }: { obras: PublicacionArea[]; limite: num
 
 function GrupoAnio({ anio, lista }: { anio: number; lista: PublicacionArea[] }) {
   const [ref, visible] = useEnVista<HTMLElement>();
+  const { t: tx } = useT();
   return (
-    <section ref={ref} className={`relative ${visible ? 'is-visible' : ''}`} aria-label={`Año ${anio}`}>
+    <section ref={ref} className={`relative ${visible ? 'is-visible' : ''}`} aria-label={llenar(tx.ciencia.anio, { anio })}>
       <h4 className="mrc-revelar mb-4 pl-8 text-3xl font-black tabular-nums tracking-tight text-mrc-blue/15 sm:absolute sm:left-0 sm:top-0 sm:mb-0 sm:w-24 sm:pl-0 sm:text-right sm:text-5xl sm:text-mrc-blue/20">
         {anio}
       </h4>
@@ -400,7 +405,7 @@ function GrupoAnio({ anio, lista }: { anio: number; lista: PublicacionArea[] }) 
                       ))}
                     </span>
                     <span className="text-xs font-bold text-mrc-blue-deep">
-                      {profesores.map((p) => p.nombre.split(' ')[0]).join(' y ')}
+                      {profesores.map((p) => p.nombre.split(' ')[0]).join(` ${tx.ciencia.y} `)}
                     </span>
                   </span>
                 </span>

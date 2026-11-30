@@ -13,6 +13,7 @@ import {
   type Publicacion,
   type TipoPublicacion,
 } from '@/data/ciencia';
+import { llenar, useT } from '@/lib/idioma';
 import { useEnVista, useProgresoScroll } from '@/lib/movimiento';
 import { ChipFiltro, Cifra } from '@/components/al-mercado/piezas';
 import { acento } from '@/components/al-mercado/estilos';
@@ -33,8 +34,12 @@ const PERFILES: Record<string, string> = {
 };
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-const fechaLarga = (iso: string) => {
+/** "2026-11-30" → "30 de noviembre de 2026" o, en inglés, "November 30, 2026". */
+const fechaLarga = (iso: string, locale: string) => {
   const [a, m, d] = iso.split('-').map(Number);
+  if (locale.startsWith('en')) {
+    return new Date(Date.UTC(a, m - 1, d)).toLocaleDateString('en-US', { timeZone: 'UTC', dateStyle: 'long' });
+  }
   return `${d} de ${MESES[m - 1]} de ${a}`;
 };
 
@@ -44,6 +49,7 @@ const fechaLarga = (iso: string) => {
  * firma, aunque la fuente lo traiga de otra forma ("Camilo R. Contreras").
  */
 export function Autores({ autores, profesores }: { autores: string[]; profesores: Profesor[] }) {
+  const { t } = useT();
   const quien = (a: string) => profesores.find((p) => firmaDe(a, p));
   const visibles = autores.slice(0, 4);
   const resto = autores.length - visibles.length;
@@ -51,7 +57,7 @@ export function Autores({ autores, profesores }: { autores: string[]; profesores
     <span>
       {visibles.map((a, i) => (
         <span key={`${a}-${i}`}>
-          {i > 0 && (i === visibles.length - 1 && !resto ? ' y ' : ', ')}
+          {i > 0 && (i === visibles.length - 1 && !resto ? ` ${t.ciencia.y} ` : ', ')}
           {quien(a) ? (
             <span className="font-bold text-mrc-blue-deep">{nombreCita(quien(a)!)}</span>
           ) : (
@@ -59,7 +65,7 @@ export function Autores({ autores, profesores }: { autores: string[]; profesores
           )}
         </span>
       ))}
-      {resto > 0 && ` y ${resto} más`}
+      {resto > 0 && ` ${llenar(t.ciencia.yMas, { n: resto })}`}
     </span>
   );
 }
@@ -67,12 +73,13 @@ export function Autores({ autores, profesores }: { autores: string[]; profesores
 export function ChipTipo({ tipo }: { tipo: TipoPublicacion }) {
   const t = tipoPublicacion(tipo);
   const c = acento(t.acento);
+  const { t: tx } = useT();
   return (
     <span
       className="inline-flex items-center rounded-full px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.14em]"
       style={{ color: c.tinta, backgroundColor: c.suave }}
     >
-      {t.singular}
+      {tx.ciencia.tipos[tipo].singular}
     </span>
   );
 }
@@ -80,6 +87,7 @@ export function ChipTipo({ tipo }: { tipo: TipoPublicacion }) {
 /** Lado Ciencia del perfil: perfiles, destacadas y publicaciones por año. */
 export function PanelCiencia({ profesor }: { profesor: Profesor }) {
   const { publicaciones, destacadas, perfiles } = useMemo(() => cienciaDe(profesor), [profesor]);
+  const { t: tx, locale } = useT();
   const [tipo, setTipo] = useState<TipoPublicacion | ''>('');
   const [limite, setLimite] = useState(POR_PAGINA);
   const [refDestacadas, destacadasVisibles] = useEnVista<HTMLUListElement>();
@@ -99,12 +107,12 @@ export function PanelCiencia({ profesor }: { profesor: Profesor }) {
       {/* Cifra general y perfiles científicos */}
       <div className="grid gap-10 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-16">
         {publicaciones.length > 0 && (
-          <Cifra valor={publicaciones.length} etiqueta="Publicaciones" oscuro={false} />
+          <Cifra valor={publicaciones.length} etiqueta={tx.ciencia.publicaciones} oscuro={false} />
         )}
         {listaPerfiles.length > 0 && (
           <div>
             <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-mrc-gray">
-              Perfiles científicos
+              {tx.ciencia.perfiles}
             </p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {listaPerfiles.map(([clave, url]) => (
@@ -127,8 +135,8 @@ export function PanelCiencia({ profesor }: { profesor: Profesor }) {
 
       {/* Destacadas */}
       {destacadas.length > 0 && (
-        <section className="mt-14" aria-label="Publicaciones destacadas">
-          <h3 className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">Destacadas</h3>
+        <section className="mt-14" aria-label={tx.ciencia.destacadasAria}>
+          <h3 className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">{tx.ciencia.destacadas}</h3>
           <ul
             ref={refDestacadas}
             className={`mt-5 grid gap-5 md:grid-cols-3 ${destacadasVisibles ? 'is-visible' : ''}`}
@@ -157,16 +165,16 @@ export function PanelCiencia({ profesor }: { profesor: Profesor }) {
 
       {/* Todas, por año */}
       {publicaciones.length > 0 && (
-        <section className="mt-16" aria-label="Publicaciones">
-          <h3 className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">Publicaciones</h3>
+        <section className="mt-16" aria-label={tx.ciencia.publicaciones}>
+          <h3 className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">{tx.ciencia.publicaciones}</h3>
           {tiposPresentes.length > 1 && (
             <div
               className="-mx-5 mt-5 flex gap-2 overflow-x-auto px-5 pb-1 no-scrollbar sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
               role="group"
-              aria-label="Filtrar por tipo de publicación"
+              aria-label={tx.ciencia.filtroTipo}
             >
               <ChipFiltro activo={!tipo} onClick={() => { setTipo(''); setLimite(POR_PAGINA); }}>
-                Todo
+                {tx.ciencia.todo}
               </ChipFiltro>
               {tiposPresentes.map((t) => (
                 <ChipFiltro
@@ -174,7 +182,7 @@ export function PanelCiencia({ profesor }: { profesor: Profesor }) {
                   activo={tipo === t.id}
                   onClick={() => { setTipo(tipo === t.id ? '' : t.id); setLimite(POR_PAGINA); }}
                 >
-                  {t.etiqueta}
+                  {tx.ciencia.tipos[t.id].etiqueta}
                 </ChipFiltro>
               ))}
             </div>
@@ -200,22 +208,24 @@ export function PanelCiencia({ profesor }: { profesor: Profesor }) {
                 onClick={() => setLimite((l) => l + POR_PAGINA)}
                 className="btn-reveal inline-flex items-center gap-2 rounded-xl border-2 border-mrc-blue px-6 py-3 text-sm font-bold uppercase tracking-wide text-mrc-blue transition-colors hover:bg-mrc-blue hover:text-white"
               >
-                Ver más ({filtradas.length - limite})
+                {llenar(tx.ciencia.verMas, { n: filtradas.length - limite })}
               </button>
             </div>
           )}
 
           <p className="mt-12 max-w-2xl text-xs leading-relaxed text-mrc-gray">
-            Fuente: {CIENCIA_FUENTE}, actualizado el {fechaLarga(CIENCIA_ACTUALIZADO)}. Es un
-            catálogo abierto y puede no incluir todas las publicaciones de {profesor.nombre.split(' ')[0]};
-            sus perfiles científicos tienen la lista completa.
+            {llenar(tx.ciencia.fuente, {
+              fuente: CIENCIA_FUENTE,
+              fecha: fechaLarga(CIENCIA_ACTUALIZADO, locale),
+              nombre: profesor.nombre.split(' ')[0],
+            })}
           </p>
         </section>
       )}
 
       {publicaciones.length === 0 && (
         <p className="mt-10 text-mrc-gray">
-          Sus publicaciones aparecen en los perfiles científicos de arriba.
+          {tx.ciencia.soloPerfiles}
         </p>
       )}
     </div>
@@ -224,8 +234,9 @@ export function PanelCiencia({ profesor }: { profesor: Profesor }) {
 
 function GrupoAnio({ anio, lista, profesor }: { anio: number; lista: Publicacion[]; profesor: Profesor }) {
   const [ref, visible] = useEnVista<HTMLElement>();
+  const { t: tx } = useT();
   return (
-    <section ref={ref} className={`relative ${visible ? 'is-visible' : ''}`} aria-label={`Año ${anio}`}>
+    <section ref={ref} className={`relative ${visible ? 'is-visible' : ''}`} aria-label={llenar(tx.ciencia.anio, { anio })}>
       <h4 className="mrc-revelar mb-4 pl-8 text-3xl font-black tabular-nums tracking-tight text-mrc-blue/15 sm:absolute sm:left-0 sm:top-0 sm:mb-0 sm:w-24 sm:pl-0 sm:text-right sm:text-5xl sm:text-mrc-blue/20">
         {anio}
       </h4>
@@ -252,7 +263,7 @@ function GrupoAnio({ anio, lista, profesor }: { anio: number; lista: Publicacion
                   <ChipTipo tipo={p.tipo} />
                   {p.abierto && (
                     <span className="inline-flex items-center gap-1 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-mrc-orange-deep">
-                      <LockOpen className="h-3 w-3" /> Acceso abierto
+                      <LockOpen className="h-3 w-3" /> {tx.ciencia.accesoAbierto}
                     </span>
                   )}
                 </span>

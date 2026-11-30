@@ -17,6 +17,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { Isotipo } from '@/components/brand/Isotipo';
+import { llenar, useT } from '@/lib/idioma';
 import {
   conteoPorCategoria,
   iniciales,
@@ -57,6 +58,7 @@ export function IconoCategoria({ categoria, className }: { categoria: Categoria;
 /** Etiqueta de categoría con icono. */
 export function ChipCategoria({ categoria, oscuro = false }: { categoria: Categoria; oscuro?: boolean }) {
   const c = acento(categoria.acento);
+  const tr = useT();
   const estilo: CSSProperties = oscuro
     ? { color: AMARILLOS.includes(categoria.acento) ? c.pleno : 'white', backgroundColor: 'rgb(255 255 255 / 0.08)' }
     : { color: c.tinta, backgroundColor: c.suave };
@@ -66,7 +68,7 @@ export function ChipCategoria({ categoria, oscuro = false }: { categoria: Catego
       style={estilo}
     >
       <IconoCategoria categoria={categoria} className="h-3.5 w-3.5" />
-      {categoria.singular}
+      {tr.categoria(categoria).singular}
     </span>
   );
 }
@@ -92,6 +94,7 @@ export function Retrato({
   marco?: boolean;
 }) {
   const [fallo, setFallo] = useState(false);
+  const { t } = useT();
   const src = profesor.foto
     ? /^https?:/.test(profesor.foto)
       ? profesor.foto
@@ -104,7 +107,7 @@ export function Retrato({
         {src && !fallo ? (
           <img
             src={src}
-            alt={`Retrato de ${profesor.nombre}`}
+            alt={llenar(t.perfil.retrato, { nombre: profesor.nombre })}
             loading={prioridad ? 'eager' : 'lazy'}
             decoding="async"
             onError={() => setFallo(true)}
@@ -171,13 +174,14 @@ export function Cifra({
  */
 export function Cintillo({
   apariciones,
-  etiqueta = 'Al mercado',
+  etiqueta,
   tono = 'azul',
 }: {
   apariciones: Aparicion[];
   etiqueta?: string;
   tono?: 'azul' | 'claro';
 }) {
+  const { t } = useT();
   const lista = medios(apariciones);
   if (!lista.length) return null;
   const azul = tono === 'azul';
@@ -212,12 +216,12 @@ export function Cintillo({
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mrc-orange opacity-60 motion-reduce:hidden" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-mrc-orange" />
         </span>
-        {etiqueta}
+        {etiqueta ?? t.mercado.cintillo}
       </p>
       <div
         className="mrc-cintillo min-w-0 flex-1 py-3"
         tabIndex={0}
-        aria-label={`Medios: ${lista.map((m) => `${m.nombre}, ${m.total}`).join('; ')}`}
+        aria-label={llenar(t.mercado.medios, { lista: lista.map((m) => `${m.nombre}, ${m.total}`).join('; ') })}
       >
         <ul
           className="mrc-cintillo-pista"
@@ -253,7 +257,8 @@ export function Huella({
   alto?: string;
 }) {
   const [ref, visible] = useEnVista<HTMLDivElement>();
-  const conteo = conteoPorCategoria(apariciones);
+  const tr = useT();
+  const conteo = conteoPorCategoria(apariciones).map((x) => ({ ...x, categoria: tr.categoria(x.categoria) }));
   const total = apariciones.length || 1;
 
   return (
@@ -261,7 +266,7 @@ export function Huella({
       <div
         className={`flex w-full gap-[3px] overflow-hidden rounded-full ${alto} ${oscuro ? 'bg-white/10' : 'bg-mrc-paper-alt'}`}
         role="img"
-        aria-label={`Proporción por tipo de espacio: ${conteo.map((x) => x.categoria.etiqueta).join(', ')}`}
+        aria-label={llenar(tr.t.mercado.proporcion, { lista: conteo.map((x) => x.categoria.etiqueta).join(', ') })}
       >
         {conteo.map((x, i) => (
           <span

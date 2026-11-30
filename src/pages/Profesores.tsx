@@ -20,6 +20,7 @@ import { ComitesEditoriales } from "@/components/ComitesEditoriales";
 import { APARICIONES, PROFESORES, medios } from "@/data/al-mercado";
 import { prefiereMenosMovimiento, useEnVista } from "@/lib/movimiento";
 import { useMetaPagina } from "@/lib/rutas";
+import { llenar, useT } from "@/lib/idioma";
 
 type Vista = "directorio" | "mercado" | "ciencia";
 
@@ -29,7 +30,9 @@ type Vista = "directorio" | "mercado" | "ciencia";
  * muestra dónde se está y salta entre las tres partes.
  */
 export default function Profesores() {
-  const P = SITIO.profesores;
+  const { t } = useT();
+  const P = t.profesores;
+  const desde = SITIO.profesores.desde;
   useMetaPagina(P.titulo, `${P.lema}. ${P.descripcion}`);
   const [refGrilla, grillaVisible] = useEnVista<HTMLUListElement>();
   const alMercado = SITIO.secciones.alMercado === "activo";
@@ -80,7 +83,7 @@ export default function Profesores() {
         pie={alMercado ? <Cintillo apariciones={APARICIONES} /> : undefined}
       >
         <p className="animate-fade-in text-[0.7rem] font-bold uppercase tracking-[0.28em] text-mrc-yellow sm:text-xs">
-          {P.titulo} · {SITIO.area}
+          {P.titulo} · {t.sitio.area}
         </p>
         <TitularCinetico
           palabras={P.lema.split(" ")}
@@ -96,13 +99,13 @@ export default function Profesores() {
             {ciencia && (
               <Cifra
                 valor={TOTAL_PUBLICACIONES_AREA}
-                etiqueta="Publicaciones y conferencias"
+                etiqueta={P.cifraPublicaciones}
               />
             )}
             {alMercado && (
               <Cifra
                 valor={medios(APARICIONES).length}
-                etiqueta={`Medios y escenarios desde ${P.desde.slice(0, 4)}`}
+                etiqueta={llenar(P.cifraMedios, { anio: desde.slice(0, 4) })}
                 i={1}
               />
             )}
@@ -114,7 +117,7 @@ export default function Profesores() {
       {hayPestanas && (
         <nav
           ref={refBarra}
-          aria-label="Secciones de la página"
+          aria-label={P.barraAria}
           className="pointer-events-none sticky top-[63px] z-[90] -mb-[118px] px-3 pt-4 sm:top-[68px] sm:-mb-[126px] sm:px-6"
         >
           <BarraSecciones
@@ -125,7 +128,7 @@ export default function Profesores() {
                 id: "directorio",
                 nombre: P.titulo,
                 cifra: PROFESORES.length,
-                nota: "perfiles",
+                nota: P.notaPerfiles,
                 Icono: Users,
               },
               ...(alMercado
@@ -134,7 +137,7 @@ export default function Profesores() {
                       id: "mercado" as const,
                       nombre: P.nombrePractica,
                       cifra: APARICIONES.length,
-                      nota: "apariciones",
+                      nota: P.notaApariciones,
                       Icono: Megaphone,
                     },
                   ]
@@ -145,7 +148,7 @@ export default function Profesores() {
                       id: "ciencia" as const,
                       nombre: P.nombreCiencia,
                       cifra: TOTAL_PUBLICACIONES_AREA,
-                      nota: "publicaciones",
+                      nota: P.notaPublicaciones,
                       Icono: FlaskConical,
                     },
                   ]
@@ -162,7 +165,7 @@ export default function Profesores() {
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">
-            Quiénes son
+            {P.quienesSon}
           </p>
           <h2 className="mt-3 text-[2rem] font-black leading-tight tracking-tight text-mrc-blue-deep sm:text-4xl">
             {P.tituloDirectorio}
@@ -197,11 +200,10 @@ export default function Profesores() {
               >
                 <EncabezadoPanel
                   antetitulo={P.nombrePractica}
-                  titulo="Columnas, prensa y escenarios"
+                  titulo={P.tituloMercado}
                 />
                 <p className="mt-6 max-w-2xl text-base leading-relaxed text-mrc-gray sm:text-lg">
-                  {P.descripcionPractica} Filtra por tipo de espacio o por
-                  profesor.
+                  {P.descripcionPractica} {P.filtraMercado}
                 </p>
                 <div className="mt-8 max-w-2xl">
                   <Huella apariciones={APARICIONES} />
@@ -219,7 +221,7 @@ export default function Profesores() {
               >
                 <EncabezadoPanel
                   antetitulo={P.nombreCiencia}
-                  titulo="Publicaciones y conferencias"
+                  titulo={P.tituloCiencia}
                 />
                 <div className="mt-6">
                   <CienciaArea />
@@ -275,6 +277,7 @@ function BarraSecciones({
   actual: Vista;
   alCambiar: (id: Vista) => void;
 }) {
+  const { t } = useT();
   const indice = Math.max(
     0,
     secciones.findIndex((s) => s.id === actual),
@@ -287,13 +290,13 @@ function BarraSecciones({
           aria-hidden="true"
         />
         <span>
-          Explora el Área:{" "}
-          <span className="text-mrc-orange">toca una sección</span>
+          {t.profesores.barraExplora}{" "}
+          <span className="text-mrc-orange">{t.profesores.barraToca}</span>
         </span>
       </p>
       <div
         role="tablist"
-        aria-label="Secciones de profesores"
+        aria-label={t.profesores.barraGrupo}
         className="relative grid rounded-xl bg-mrc-paper-alt p-1"
         style={{
           gridTemplateColumns: `repeat(${secciones.length}, minmax(0, 1fr))`,

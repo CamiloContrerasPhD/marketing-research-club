@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import {
   ArrowRight,
   Brain,
@@ -38,6 +38,8 @@ import {
 import { TeaserProfesores } from '@/components/al-mercado/TeaserProfesores';
 import { SITIO } from '@/config/sitio';
 import { recurso, useMetaPagina } from '@/lib/rutas';
+import { useT } from '@/lib/idioma';
+import { useConteo, useEnVista, useHeroeAlScroll } from '@/lib/movimiento';
 import { Isotipo } from '@/components/brand/Isotipo';
 import {
   AREA_URL,
@@ -62,20 +64,21 @@ import {
  * la siguiente, que invita a deslizar. Desde md vuelven a ser retícula.
  */
 const CARRUSEL =
-  '-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-6 pt-2 no-scrollbar sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:gap-6 md:overflow-visible md:px-0 md:pb-0 md:pt-0';
+  'mrc-carrusel-vivo -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-6 pt-2 no-scrollbar sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:gap-6 md:overflow-visible md:px-0 md:pb-0 md:pt-0';
 const CARRUSEL_ITEM = 'w-[84%] shrink-0 snap-start sm:w-[58%] md:w-auto';
 
 /** Pista de deslizamiento: solo en móvil, junto al contador de tarjetas. */
 function Desliza({ total, oscuro = false }: { total: number; oscuro?: boolean }) {
+  const { t, llenar } = useT();
   return (
     <p
       className={`mb-3 flex items-center justify-between text-[0.68rem] font-bold uppercase tracking-[0.18em] md:hidden ${
         oscuro ? 'text-white/55' : 'text-mrc-blue/60'
       }`}
     >
-      <span>{total} en total</span>
+      <span>{llenar(t.inicio.desliza.total, { n: total })}</span>
       <span className="flex items-center gap-1.5">
-        Desliza <ArrowRight className="h-3.5 w-3.5 animate-pulse" />
+        {t.inicio.desliza.accion} <ArrowRight className="h-3.5 w-3.5 animate-pulse" />
       </span>
     </p>
   );
@@ -88,6 +91,31 @@ const TYPE_STYLES: Record<SessionType, string> = {
   Híbrido: 'bg-mrc-yellow/15 text-mrc-yellow-deep border-mrc-yellow/35',
 };
 
+/** Clave del texto de cada modalidad en es.json / en.json. */
+const MODALIDAD: Record<SessionType, 'virtual' | 'presencial' | 'hibrido'> = {
+  Virtual: 'virtual',
+  Presencial: 'presencial',
+  Híbrido: 'hibrido',
+};
+
+/** Iconos y colores de las tarjetas; sus textos están en es.json / en.json, en el mismo orden. */
+const DOMINIOS = [
+  { icono: Brain, fondo: 'bg-mrc-blue' },
+  { icono: Waves, fondo: 'bg-mrc-orange' },
+  { icono: Gem, fondo: 'bg-mrc-blue-deep' },
+  { icono: Target, fondo: 'bg-mrc-blue-light' },
+  { icono: LineChart, fondo: 'bg-mrc-blue-deep' },
+  { icono: Globe, fondo: 'bg-mrc-orange' },
+  { icono: Cpu, fondo: 'bg-mrc-blue' },
+];
+const METODOS = [FlaskConical, Sigma, MessagesSquare, Database];
+const ENTREGABLES = [
+  { icono: FileText, fondo: 'bg-mrc-blue', iso: 'blanco' as const },
+  { icono: Presentation, fondo: 'bg-mrc-orange', iso: 'blanco' as const },
+  { icono: ClipboardList, fondo: 'bg-mrc-blue-deep', iso: 'blanco' as const },
+  { icono: Users, fondo: 'bg-mrc-yellow', iso: 'principal' as const },
+];
+
 const PHASE_ACCENT: Record<string, { bar: string; icon: string }> = {
   blue: { bar: 'bg-mrc-blue', icon: 'text-mrc-blue-light' },
   'blue-light': { bar: 'bg-mrc-blue-light', icon: 'text-mrc-blue-light' },
@@ -97,6 +125,12 @@ const PHASE_ACCENT: Record<string, { bar: string; icon: string }> = {
 
 export default function Inicio() {
   useMetaPagina();
+  const tr = useT();
+  const { llenar } = tr;
+  const T = tr.t.inicio;
+  const dia = tr.texto(PROGRAMA.dia);
+  const heroe = useHeroeAlScroll();
+  const horario = tr.texto(PROGRAMA.horario);
   const [selectedEvent, setSelectedEvent] = useState<ProgramEvent | null>(null);
   const [sessionDialogOpen, setSessionDialogOpen] = useState(false);
   const [sessionForm, setSessionForm] = useState({ nombre: '', email: '', sesion: '' });
@@ -116,17 +150,20 @@ export default function Inicio() {
       // los datos de cada estudiante llegaban a un buzón fuera de nuestro control.
       // Hasta que exista el formulario propio en Microsoft Forms, la inscripción
       // se compone como un correo dirigido al buzón del semillero.
-      const asunto = `Inscripción a sesión — ${
-        selected ? `Semana ${selected.week}: ${selected.title}` : 'sesión por confirmar'
-      }`;
+      // El correo sale en el idioma de la página: es el que escribe el visitante.
+      const C = T.correo;
+      const sesion = selected
+        ? llenar(C.sesion, { n: selected.week, titulo: tr.texto(selected.title) })
+        : null;
+      const asunto = llenar(C.asunto, { sesion: sesion ?? C.porConfirmar });
       const cuerpo = [
-        'Nueva inscripción a una sesión del Marketing Research Club:',
+        C.intro,
         '',
-        `Nombre: ${sessionForm.nombre}`,
-        `Correo: ${sessionForm.email}`,
-        `Sesión: ${selected ? `Semana ${selected.week} — ${selected.title}` : 'No especificada'}`,
-        `Fecha: ${selected?.date ?? 'N/A'}`,
-        `Hora: ${selected?.time ?? 'N/A'}`,
+        `${C.nombre}: ${sessionForm.nombre}`,
+        `${C.correo}: ${sessionForm.email}`,
+        `${C.etiquetaSesion}: ${sesion ?? C.noEspecificada}`,
+        `${C.fecha}: ${selected ? tr.texto(selected.date) : 'N/A'}`,
+        `${C.hora}: ${selected ? tr.texto(selected.time) : 'N/A'}`,
       ].join('\n');
 
       window.location.href = `mailto:${EMAIL_RECIPIENT}?subject=${encodeURIComponent(
@@ -140,9 +177,7 @@ export default function Inicio() {
         setSessionForm({ nombre: '', email: '', sesion: '' });
       }, 2200);
     } catch {
-      setSessionError(
-        'No pudimos enviar tu inscripción. Intenta de nuevo o escríbenos al correo del semillero.',
-      );
+      setSessionError(T.inscripcion.error);
     } finally {
       setSessionSubmitting(false);
     }
@@ -155,49 +190,59 @@ export default function Inicio() {
     <>
 
       {/* ================= HERO — azul de marca dominante ================= */}
-      <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-mrc-blue-deep">
+      <section ref={heroe} className="relative flex min-h-[100svh] items-center overflow-hidden bg-mrc-blue-deep">
         <div className="absolute inset-0 bg-[radial-gradient(120%_100%_at_15%_0%,var(--mrc-blue-light)_0%,var(--mrc-blue)_42%,var(--mrc-blue-deep)_100%)]" />
-        <div className="mrc-iso-grid absolute inset-0 opacity-35" />
+        <div className="mrc-iso-grid mrc-iso-deriva absolute inset-0 opacity-35" />
         {/* Fondo limpio (observación de la Facultad): un solo acento tenue y el
             isotipo apenas perceptible, para que el contenido tenga el protagonismo. */}
         <div className="pointer-events-none absolute -left-20 bottom-10 h-64 w-64 rounded-full bg-mrc-yellow/10 blur-[110px]" />
+        <div className="mrc-heroe-fondo pointer-events-none absolute inset-0">
         <Isotipo
           variant="blanco"
-          className="pointer-events-none absolute -right-16 bottom-0 h-[40%] w-auto opacity-[0.035] sm:h-[55%] lg:-right-10 lg:h-[78%] lg:opacity-[0.04]"
+          className="mrc-flotar pointer-events-none absolute -right-16 bottom-0 h-[40%] w-auto opacity-[0.035] sm:h-[55%] lg:-right-10 lg:h-[78%] lg:opacity-[0.04]"
         />
+        </div>
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-20 pt-32 sm:px-6 lg:pt-36">
-          <div className="max-w-3xl animate-fade-in-up">
-            <p className="mb-5 text-[0.7rem] font-bold uppercase tracking-[0.28em] text-mrc-yellow sm:text-xs">
+          <div className="mrc-heroe-contenido max-w-3xl">
+            <p data-aparecer className="mb-5 text-[0.7rem] font-bold uppercase tracking-[0.28em] text-mrc-yellow sm:text-xs">
               <a
                 href={FACULTAD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline-offset-4 transition-colors hover:text-white hover:underline"
               >
-                Facultad de Administración · Universidad de los Andes
+                {T.hero.institucion}
               </a>
             </p>
             <h1 className="text-[2.6rem] font-black leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-7xl">
-              Investigación Científica
+              {/* Titular cinético: cada palabra sube desde su máscara y al final
+                  se pinta el subrayado amarillo bajo "Decisiones en Marketing". */}
+              <Palabras texto={T.hero.titulo} desde={0} />
               <br />
-              para <span className="mrc-highlight text-white">Decisiones en Marketing</span>
+              <Palabras texto={T.hero.tituloPara} desde={palabras(T.hero.titulo)} />{' '}
+              <span
+                className="mrc-subrayado-vivo text-white"
+                style={{ animationDelay: `${(palabras(T.hero.titulo) + palabras(T.hero.tituloPara) + palabras(T.hero.tituloResaltado)) * 110 + 500}ms` }}
+              >
+                <Palabras
+                  texto={T.hero.tituloResaltado}
+                  desde={palabras(T.hero.titulo) + palabras(T.hero.tituloPara)}
+                />
+              </span>
             </h1>
-            <p className="mt-6 max-w-xl text-base font-medium text-white/75 sm:text-xl">
-              Semillero de investigación del Área de Mercadeo. 
-              Un espacio de interacción
-              y aprendizaje continuos para plantear preguntas de negocio con rigor
-              científico, medirlas y traducir la evidencia en estrategia.
+            <p data-aparecer data-orden="5" className="mt-6 max-w-xl text-base font-medium text-white/75 sm:text-xl">
+              {T.hero.texto}
             </p>
 
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <div data-aparecer data-orden="6" className="mt-10 flex flex-col gap-3 sm:flex-row">
               <a
                 href={CLUB_FORM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-reveal inline-flex items-center justify-center gap-2 rounded-xl bg-mrc-yellow px-8 py-4 text-base font-bold uppercase tracking-wide text-mrc-blue-deep transition-colors hover:bg-mrc-yellow-deep"
               >
-                Únete al Club
+                {tr.t.llamado.largo}
                 <ExternalLink className="h-5 w-5" />
               </a>
               <button
@@ -206,12 +251,14 @@ export default function Inicio() {
                 className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/40 px-8 py-4 text-base font-bold uppercase tracking-wide text-white transition-colors hover:border-white hover:bg-white hover:text-mrc-blue-deep"
               >
                 <Video className="h-5 w-5" />
-                Inscríbete a una sesión
+                {T.hero.sesion}
               </button>
             </div>
 
             {/* Cápsula de ranking: credencial visible sin competir con el titular */}
             <a
+              data-aparecer
+              data-orden="7"
               href={QS_RANKING_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -225,23 +272,23 @@ export default function Inicio() {
                       {r.puesto}
                     </span>
                     <span className="text-[0.65rem] font-bold uppercase tracking-wide text-white/70 sm:text-xs">
-                      {r.donde}
+                      {tr.texto(r.donde)}
                     </span>
                   </span>
                 </span>
               ))}
               <span className="col-span-3 flex items-center justify-center gap-1.5 border-t border-mrc-yellow/20 pt-3 text-[0.7rem] sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0 font-bold uppercase tracking-wide text-white/50 transition-colors group-hover:text-mrc-yellow">
-                {RANKING.fuente}
+                {tr.texto(RANKING.fuente)}
                 <ExternalLink className="h-3 w-3" />
               </span>
             </a>
 
-            <p className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-white/60">
+            <p data-aparecer data-orden="8" className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-white/60">
               <span className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-mrc-yellow" /> {PROGRAMA.dia}, {PROGRAMA.horario}
+                <Calendar className="h-4 w-4 text-mrc-yellow" /> {dia}, {horario}
               </span>
               <span className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-mrc-yellow" /> Bogotá · presencial y virtual
+                <MapPin className="h-4 w-4 text-mrc-yellow" /> {tr.texto(PROGRAMA.lugar)}
               </span>
             </p>
           </div>
@@ -251,19 +298,15 @@ export default function Inicio() {
       {/* ================= CIFRAS — claro ================= */}
       <section className="border-b border-mrc-blue/10 bg-white py-14">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+          <div data-aparecer="hijos" className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {[
-              { number: '7', label: 'Dominios de investigación' },
-              { number: '2', label: 'Vías: académica y aplicada' },
-              { number: '12+', label: 'Expertos invitados' },
-              { number: '8+', label: 'Años de trayectoria' },
+              { number: '7', label: T.cifras.dominios },
+              { number: '2', label: T.cifras.vias },
+              { number: '12+', label: T.cifras.expertos },
+              { number: '8+', label: T.cifras.anios },
             ].map((stat, index) => (
-              <div
-                key={stat.label}
-                className="animate-fade-in text-center"
-                style={{ animationDelay: `${index * 0.08}s` }}
-              >
-                <p className="text-4xl font-black text-mrc-blue md:text-5xl">{stat.number}</p>
+              <div key={stat.label} className="text-center">
+                <Cifra valor={stat.number} retraso={index * 120} />
                 <p className="mt-2 text-sm font-semibold text-mrc-gray">{stat.label}</p>
               </div>
             ))}
@@ -276,69 +319,45 @@ export default function Inicio() {
         id="como-funciona"
         className="relative overflow-hidden bg-mrc-blue-deep py-16 sm:py-24"
       >
-        <div className="mrc-iso-grid absolute inset-0 opacity-60" />
+        <div className="mrc-iso-grid mrc-iso-deriva absolute inset-0 opacity-60" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
           <div className="mb-10 max-w-3xl sm:mb-14">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-yellow">
-              Cómo trabajamos
+            <p data-aparecer className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-yellow">
+              {T.comoFunciona.antetitulo}
             </p>
-            <h2 className="mt-3 text-[2rem] sm:text-4xl font-black leading-tight tracking-tight text-white md:text-5xl">
-              De la pregunta al resultado
+            <h2 data-aparecer="titulo" data-orden="1" className="mt-3 text-[2rem] sm:text-4xl font-black leading-tight tracking-tight text-white md:text-5xl">
+              <Cinetico texto={T.comoFunciona.titulo} />
             </h2>
-            <div className="mrc-rule mt-5" />
-            <p className="mt-6 text-base sm:text-lg leading-relaxed text-white/75">
-              El club enseña un tránsito: de «yo creo» a «la evidencia muestra». Todo
-              proyecto arranca con una pregunta y termina en algo que un tercero puede
-              revisar. Entre esos dos puntos está el oficio que se aprende aquí.
+            <div data-aparecer="regla" data-orden="2" className="mrc-rule mt-5" />
+            <p data-aparecer data-orden="3" className="mt-6 text-base sm:text-lg leading-relaxed text-white/75">
+              {T.comoFunciona.texto}
             </p>
           </div>
 
           {/* Ejemplo concreto, destacado */}
-          <div className="relative mb-12 overflow-hidden rounded-2xl border border-mrc-yellow/25 bg-mrc-yellow/[0.07] p-6 pl-8 sm:p-8 sm:pl-10">
+          <div data-aparecer data-orden="3" className="relative mb-12 overflow-hidden rounded-2xl border border-mrc-yellow/25 bg-mrc-yellow/[0.07] p-6 pl-8 sm:p-8 sm:pl-10">
             <span className="absolute inset-y-0 left-0 w-1.5 bg-mrc-yellow" />
             <Isotipo
               variant="blanco"
               className="pointer-events-none absolute -bottom-6 right-2 h-28 w-auto opacity-[0.06] sm:-bottom-8 sm:right-4 sm:h-40"
             />
             <p className="relative text-xs font-bold uppercase tracking-[0.2em] text-mrc-yellow">
-              Una pregunta en acción
+              {T.comoFunciona.ejemploTitulo}
             </p>
             <p className="relative mt-4 max-w-3xl text-base sm:text-lg leading-relaxed text-white/85">
-              Las ventas en línea caen 15%. La pregunta útil no es qué hacer, sino qué lo
-              está causando: el tipo de contenido, el formato de la campaña, un cambio
-              generacional. La respuesta se busca con un experimento A/B que enfrenta
-              estímulos emocionales contra racionales, en plataformas reales.
+              {T.comoFunciona.ejemplo}
             </p>
           </div>
 
           <Desliza total={3} oscuro />
-          <div className={`${CARRUSEL} md:grid-cols-3`}>
-            {[
-              {
-                n: '01',
-                titulo: 'Dos vías, un método',
-                texto:
-                  'La vía académica genera conocimiento nuevo y entrega un paper de 15 a 20 páginas más un póster. La aplicada resuelve un problema concreto de negocio y entrega un informe ejecutivo y un pitch de siete minutos.',
-              },
-              {
-                n: '02',
-                titulo: 'Tres pilares',
-                texto:
-                  'Objetividad para separar los hechos de las opiniones. Sistematicidad en procesos ordenados y documentados. Reproducibilidad, para que alguien más pueda verificar lo que afirmamos. Rigen ambas vías por igual.',
-              },
-              {
-                n: '03',
-                titulo: 'Con qué se trabaja',
-                texto:
-                  'Estadística y programación, diseño de encuestas, análisis cualitativo de entrevistas y grupos focales, investigación asistida por IA, bases de datos académicas, y experimentos junto a Ingeniería y Economía.',
-              },
-            ].map((b) => (
+          <div data-aparecer="hijos" className={`${CARRUSEL} md:grid-cols-3`}>
+            {T.comoFunciona.bloques.map((bloque, i) => ({ ...bloque, n: String(i + 1).padStart(2, '0') })).map((b) => (
               <div
                 key={b.n}
-                className={`${CARRUSEL_ITEM} hover-lift group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-sm transition-colors hover:border-mrc-yellow/40`}
+                className={`${CARRUSEL_ITEM} mrc-foco hover-lift group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-sm transition-colors hover:border-mrc-yellow/40`}
               >
-                <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-mrc-yellow to-transparent" />
-                <span className="pointer-events-none absolute -right-3 -top-6 text-[7rem] font-black leading-none text-white/[0.05] transition-colors group-hover:text-mrc-yellow/10">
+                <span className="mrc-barra absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-mrc-yellow to-transparent" />
+                <span className="mrc-numero-fantasma pointer-events-none absolute -right-3 -top-6 text-[7rem] font-black leading-none text-white/[0.05] transition-colors group-hover:text-mrc-yellow/10">
                   {b.n}
                 </span>
                 <p className="relative text-sm font-black tracking-[0.2em] text-mrc-yellow">
@@ -350,9 +369,8 @@ export default function Inicio() {
             ))}
           </div>
 
-          <p className="mt-10 max-w-2xl text-sm leading-relaxed text-white/55">
-            Los roles rotan entre los miembros cada semestre: coordinación de lectura,
-            community manager, enlace con empresas y coordinación de eventos.
+          <p data-aparecer className="mt-10 max-w-2xl text-sm leading-relaxed text-white/55">
+            {T.comoFunciona.roles}
           </p>
         </div>
       </section>
@@ -361,30 +379,23 @@ export default function Inicio() {
       <section id="areas" className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="mb-10 max-w-2xl sm:mb-14">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">
-              De qué está hecho el campo
+            <p data-aparecer className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">
+              {T.dominios.antetitulo}
             </p>
-            <h2 className="mt-3 text-[2rem] sm:text-4xl font-black tracking-tight text-mrc-blue-deep md:text-6xl">
-              DOMINIOS
+            <h2 data-aparecer="titulo" data-orden="1" className="mt-3 text-[2rem] sm:text-4xl font-black tracking-tight text-mrc-blue-deep md:text-6xl">
+              <Cinetico texto={T.dominios.titulo} />
             </h2>
-            <div className="mrc-rule mt-5" />
-            <p className="mt-6 text-base sm:text-lg text-mrc-gray">
-              Siete frentes donde el club investiga. Cada proyecto se ancla en{' '}
-              <strong className="font-bold text-mrc-blue">uno o dos</strong> de ellos.
+            <div data-aparecer="regla" data-orden="2" className="mrc-rule mt-5" />
+            <p data-aparecer data-orden="3" className="mt-6 text-base sm:text-lg text-mrc-gray">
+              {T.dominios.textoAntes}{' '}
+              <strong className="font-bold text-mrc-blue">{T.dominios.textoResaltado}</strong>{' '}
+              {T.dominios.textoDespues}
             </p>
           </div>
 
           <Desliza total={7} />
-          <div className={`${CARRUSEL} md:grid-cols-2 xl:grid-cols-3`}>
-            {[
-              { icono: Brain, nombre: 'Comportamiento del consumidor', texto: 'Cómo perciben, deciden y actúan las personas. Psicología del consumo, economía conductual y neuromarketing.', fondo: 'bg-mrc-blue' },
-              { icono: Waves, nombre: 'Marketing sensorial', texto: 'El papel de los sentidos en la experiencia de marca y en el momento de la decisión de compra.', fondo: 'bg-mrc-orange' },
-              { icono: Gem, nombre: 'Lujo y branding', texto: 'Gestión del valor simbólico, la exclusividad y el significado que una marca sostiene en el tiempo.', fondo: 'bg-mrc-blue-deep' },
-              { icono: Target, nombre: 'Estrategia y gestión', texto: 'Posicionamiento, segmentación y pricing. Qué decide una organización y con qué consecuencias.', fondo: 'bg-mrc-blue-light' },
-              { icono: LineChart, nombre: 'Marketing digital y datos', texto: 'Entornos digitales, atribución, personalización y medición del desempeño en canales en línea.', fondo: 'bg-mrc-blue-deep' },
-              { icono: Globe, nombre: 'Macromarketing y marketing social', texto: 'La relación entre marketing, sociedad y ética. Consumo responsable, sostenibilidad y realidades culturales.', fondo: 'bg-mrc-orange' },
-              { icono: Cpu, nombre: 'Marketing e inteligencia artificial', texto: 'Predicción, automatización de decisiones y contenido generado, y sus efectos sobre el mercado.', fondo: 'bg-mrc-blue' },
-            ].map((d, i) => {
+          <div data-aparecer="hijos" className={`${CARRUSEL} md:grid-cols-2 xl:grid-cols-3`}>
+            {T.dominios.items.map((d, i) => ({ ...d, ...DOMINIOS[i] })).map((d, i) => {
               const ancho = i === 6; // la última cierra la fila a lo ancho
               return (
               <div
@@ -401,11 +412,12 @@ export default function Inicio() {
                 >
                   <div className="mrc-iso-grid absolute inset-0 opacity-80" />
                   <Isotipo
+                    armado
                     variant="blanco"
                     className="pointer-events-none absolute -bottom-6 -right-4 h-36 w-auto opacity-[0.16] transition-transform duration-500 group-hover:scale-110"
                   />
                   <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[0.62rem] font-black uppercase tracking-wider text-mrc-blue-deep">
-                    Dominio {String(i + 1).padStart(2, '0')}
+                    {T.dominios.etiqueta} {String(i + 1).padStart(2, '0')}
                   </span>
                   <d.icono className="absolute bottom-4 left-4 h-9 w-9 text-white" />
                 </div>
@@ -425,42 +437,37 @@ export default function Inicio() {
 
       {/* ============ MÉTODOS — azul profundo ============ */}
       <section className="relative overflow-hidden bg-mrc-blue-deep py-16 sm:py-24">
-        <div className="mrc-iso-grid absolute inset-0 opacity-60" />
+        <div className="mrc-iso-grid mrc-iso-deriva absolute inset-0 opacity-60" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
           <div className="mb-10 max-w-2xl sm:mb-14">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-yellow">
-              Con qué se responde
+            <p data-aparecer className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-yellow">
+              {T.metodos.antetitulo}
             </p>
-            <h2 className="mt-3 text-[2rem] sm:text-4xl font-black tracking-tight text-white md:text-6xl">
-              MÉTODOS
+            <h2 data-aparecer="titulo" data-orden="1" className="mt-3 text-[2rem] sm:text-4xl font-black tracking-tight text-white md:text-6xl">
+              <Cinetico texto={T.metodos.titulo} />
             </h2>
-            <div className="mrc-rule mt-5" />
-            <p className="mt-6 text-base sm:text-lg text-white/70">
-              Una cosa es qué se estudia y otra cómo. El método se elige según la pregunta,
-              no al revés.
+            <div data-aparecer="regla" data-orden="2" className="mrc-rule mt-5" />
+            <p data-aparecer data-orden="3" className="mt-6 text-base sm:text-lg text-white/70">
+              {T.metodos.texto}
             </p>
           </div>
 
           <Desliza total={4} oscuro />
-          <div className={`${CARRUSEL} md:grid-cols-2 xl:grid-cols-4`}>
-            {[
-              { icono: FlaskConical, nombre: 'Experimentación', texto: 'Diseños experimentales y medidas biométricas para inferir procesos de percepción, emoción y decisión.' },
-              { icono: Sigma, nombre: 'Modelado estadístico', texto: 'Modelos formales y econometría sobre datos observacionales o de panel, para estimar efectos y pronosticar.' },
-              { icono: MessagesSquare, nombre: 'Métodos cualitativos', texto: 'Entrevistas, etnografía y análisis de discurso para entender significados y prácticas de consumo.' },
-              { icono: Database, nombre: 'Ciencia de datos', texto: 'Minería de datos, aprendizaje automático y procesamiento de lenguaje natural sobre grandes volúmenes.' },
-            ].map((m, i) => (
+          <div data-aparecer="hijos" className={`${CARRUSEL} md:grid-cols-2 xl:grid-cols-4`}>
+            {T.metodos.items.map((m, i) => ({ ...m, icono: METODOS[i] })).map((m, i) => (
               <div
                 key={m.nombre}
-                className={`${CARRUSEL_ITEM} hover-lift group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur-sm transition-colors hover:border-mrc-yellow/50`}
+                className={`${CARRUSEL_ITEM} mrc-foco hover-lift group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur-sm transition-colors hover:border-mrc-yellow/50`}
               >
                 <div className="relative h-28 overflow-hidden bg-mrc-yellow">
                   <div className="mrc-iso-grid absolute inset-0 opacity-70" />
                   <Isotipo
+                    armado
                     variant="principal"
                     className="pointer-events-none absolute -bottom-5 -right-3 h-32 w-auto opacity-[0.18] transition-transform duration-500 group-hover:scale-110"
                   />
                   <span className="absolute left-4 top-4 text-[0.62rem] font-black uppercase tracking-wider text-mrc-blue-deep/70">
-                    Método {String(i + 1).padStart(2, '0')}
+                    {T.metodos.etiqueta} {String(i + 1).padStart(2, '0')}
                   </span>
                   <m.icono className="absolute bottom-4 left-4 h-8 w-8 text-mrc-blue-deep" />
                 </div>
@@ -479,24 +486,24 @@ export default function Inicio() {
       <section id="agenda" className="bg-mrc-paper-alt py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="mb-10 max-w-2xl sm:mb-12">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">
-              Sesiones {PROGRAMA.anio}
+            <p data-aparecer className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">
+              {llenar(T.agenda.antetitulo, { anio: PROGRAMA.anio })}
             </p>
-            <h2 className="mt-3 text-[2rem] sm:text-4xl font-black tracking-tight text-mrc-blue-deep md:text-5xl">
-              Agenda
+            <h2 data-aparecer="titulo" data-orden="1" className="mt-3 text-[2rem] sm:text-4xl font-black tracking-tight text-mrc-blue-deep md:text-5xl">
+              <Cinetico texto={T.agenda.titulo} />
             </h2>
-            <div className="mrc-rule mt-5" />
-            <p className="mt-6 text-base sm:text-lg text-mrc-gray">
-              El calendario se ajusta a medida que se confirman invitados y proyectos. Los
-              encuentros son los{' '}
+            <div data-aparecer="regla" data-orden="2" className="mrc-rule mt-5" />
+            <p data-aparecer data-orden="3" className="mt-6 text-base sm:text-lg text-mrc-gray">
+              {T.agenda.textoAntes}{' '}
               <strong className="font-bold text-mrc-blue">
-                {PROGRAMA.dia.toLowerCase()} de {PROGRAMA.horario}
+                {/* En español el día va en minúscula dentro de la frase ("los lunes"). */}
+                {llenar(T.agenda.horario, { dia: tr.idioma === 'es' ? dia.toLowerCase() : dia, horario })}
               </strong>.
             </p>
           </div>
 
           <Desliza total={allEvents.length} />
-          <div className={`${CARRUSEL} md:grid-cols-2 xl:grid-cols-3`}>
+          <div data-aparecer="hijos" className={`${CARRUSEL} md:grid-cols-2 xl:grid-cols-3`}>
             {allEvents.map((event) => (
               <button
                 key={event.id}
@@ -509,16 +516,16 @@ export default function Inicio() {
                     src={event.image}
                     alt=""
                     loading="lazy"
-                    className="h-full w-full object-cover"
+                    className="mrc-zoom-entra h-full w-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-mrc-blue-deep/45 to-transparent" />
                   <span className="absolute left-3 top-3 rounded-full bg-mrc-blue px-3 py-1 text-[0.68rem] font-black uppercase tracking-wide text-white">
-                    Semana {event.week}
+                    {llenar(T.agenda.semana, { n: event.week })}
                   </span>
                   <span
                     className={`absolute right-3 top-3 rounded-full border bg-white px-3 py-1 text-[0.62rem] font-bold uppercase tracking-wide ${TYPE_STYLES[event.type]}`}
                   >
-                    {event.type}
+                    {T.agenda.modalidad[MODALIDAD[event.type]]}
                   </span>
                 </div>
 
@@ -526,31 +533,31 @@ export default function Inicio() {
                   <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-mrc-gray">
                     <span className="flex items-center gap-1.5 font-medium">
                       <Calendar className="h-3.5 w-3.5 text-mrc-blue" />
-                      {event.date}
+                      {tr.texto(event.date)}
                     </span>
                     <span className="flex items-center gap-1.5 font-medium">
                       <Clock className="h-3.5 w-3.5 text-mrc-blue" />
-                      {event.time}
+                      {tr.texto(event.time)}
                     </span>
                     {event.room && (
                       <span className="flex items-center gap-1.5 font-medium">
                         <MapPin className="h-3.5 w-3.5 text-mrc-blue" />
-                        {event.room}
+                        {tr.texto(event.room)}
                       </span>
                     )}
                   </div>
 
                   <h3 className="line-clamp-2 text-lg font-bold leading-tight text-mrc-blue-deep transition-colors group-hover:text-mrc-blue">
-                    {event.title}
+                    {tr.texto(event.title)}
                   </h3>
 
                   <div className="mt-3 flex items-center gap-2 text-sm">
                     <User className="h-4 w-4 shrink-0 text-mrc-blue-light" />
-                    <span className="font-medium text-mrc-gray">{event.speaker}</span>
+                    <span className="font-medium text-mrc-gray">{tr.texto(event.speaker)}</span>
                   </div>
 
                   <span className="mt-4 flex items-center gap-2 border-t border-mrc-blue/10 pt-4 text-sm font-bold text-mrc-blue transition-opacity md:opacity-0 md:group-hover:opacity-100">
-                    Ver detalles
+                    {T.agenda.verDetalles}
                     <ArrowRight className="h-4 w-4" />
                   </span>
                 </div>
@@ -562,32 +569,32 @@ export default function Inicio() {
 
       {/* ================= FASES — azul profundo ================= */}
       <section id="fases" className="relative overflow-hidden bg-mrc-blue-deep py-16 sm:py-24">
-        <div className="mrc-iso-grid absolute inset-0 opacity-60" />
+        <div className="mrc-iso-grid mrc-iso-deriva absolute inset-0 opacity-60" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
           <div className="mb-10 max-w-2xl sm:mb-12">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-yellow">
-              Estructura del programa
+            <p data-aparecer className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-yellow">
+              {T.fases.antetitulo}
             </p>
-            <h2 className="mt-3 text-[2rem] sm:text-4xl font-black tracking-tight text-white md:text-5xl">
-              Cuatro fases de aprendizaje
+            <h2 data-aparecer="titulo" data-orden="1" className="mt-3 text-[2rem] sm:text-4xl font-black tracking-tight text-white md:text-5xl">
+              <Cinetico texto={T.fases.titulo} />
             </h2>
-            <div className="mrc-rule mt-5" />
+            <div data-aparecer="regla" data-orden="2" className="mrc-rule mt-5" />
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+          <div data-aparecer="hijos" className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
             {phases.map((phase) => {
               const accent = PHASE_ACCENT[phase.accent];
               return (
                 <div
                   key={phase.name}
-                  className="hover-lift relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-sm sm:p-6"
+                  className="mrc-foco hover-lift relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-sm sm:p-6"
                 >
-                  <span className={`absolute inset-x-0 top-0 h-1 ${accent.bar}`} />
+                  <span className={`mrc-barra absolute inset-x-0 top-0 h-1 ${accent.bar}`} />
                   <phase.icon className={`mb-4 h-7 w-7 sm:mb-5 sm:h-8 sm:w-8 ${accent.icon}`} />
-                  <h3 className="text-lg font-black text-white sm:text-xl">{phase.name}</h3>
-                  <p className="mt-1 text-sm font-medium text-white/65">{phase.subtitle}</p>
+                  <h3 className="text-lg font-black text-white sm:text-xl">{tr.texto(phase.name)}</h3>
+                  <p className="mt-1 text-sm font-medium text-white/65">{tr.texto(phase.subtitle)}</p>
                   <span className="mt-5 inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/70">
-                    {phase.events.length} sesiones
+                    {llenar(T.fases.sesiones, { n: phase.events.length })}
                   </span>
                 </div>
               );
@@ -601,33 +608,22 @@ export default function Inicio() {
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="grid items-center gap-12 sm:gap-14 lg:grid-cols-2 lg:gap-16">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">
-                Sobre nosotros
+              <p data-aparecer className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">
+                {T.nosotros.antetitulo}
               </p>
-              <h2 className="mt-3 text-[2rem] sm:text-4xl font-black leading-tight tracking-tight text-mrc-blue-deep md:text-5xl">
-                Arquitectura del criterio
+              <h2 data-aparecer="titulo" data-orden="1" className="mt-3 text-[2rem] sm:text-4xl font-black leading-tight tracking-tight text-mrc-blue-deep md:text-5xl">
+                <Cinetico texto={T.nosotros.titulo} />
               </h2>
-              <div className="mrc-rule mt-5" />
-              <p className="mt-6 text-base sm:text-lg leading-relaxed text-mrc-gray">
-                El Marketing Research Club es una comunidad dedicada al estudio y la
-                aplicación de la investigación científica en mercadeo. Reunimos estudiantes,
-                profesores y profesionales interesados en comprender el comportamiento del
-                consumidor, generar conocimiento relevante y promover decisiones
-                fundamentadas en evidencia.
+              <div data-aparecer="regla" data-orden="2" className="mrc-rule mt-5" />
+              <p data-aparecer data-orden="3" className="mt-6 text-base sm:text-lg leading-relaxed text-mrc-gray">
+                {T.nosotros.parrafo1}
               </p>
-              <p className="mt-4 text-base sm:text-lg leading-relaxed text-mrc-gray">
-                Entendemos la investigación no como un ejercicio académico aislado, sino
-                como una herramienta para interpretar mercados, reducir incertidumbre y
-                construir mejores estrategias.
+              <p data-aparecer data-orden="4" className="mt-4 text-base sm:text-lg leading-relaxed text-mrc-gray">
+                {T.nosotros.parrafo2}
               </p>
 
-              <div className="mt-8 grid grid-cols-2 gap-3">
-                {[
-                  ['Pensamiento crítico', 'Cuestionamos antes de aceptar.'],
-                  ['Rigor académico', 'Metodología sólida como fundamento.'],
-                  ['Investigación aplicada', 'Del paper al problema real.'],
-                  ['Vanguardia', 'Una disciplina en evolución constante.'],
-                ].map(([title, copy]) => (
+              <div data-aparecer="hijos" className="mt-8 grid grid-cols-2 gap-3">
+                {T.nosotros.valores.map(({ titulo: title, texto: copy }) => (
                   <div
                     key={title}
                     className="rounded-xl border border-mrc-blue/10 bg-mrc-paper-alt p-3 sm:p-4"
@@ -640,15 +636,17 @@ export default function Inicio() {
             </div>
 
             <div className="relative">
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl">
+              <div data-aparecer="imagen" className="aspect-[4/3] overflow-hidden rounded-2xl">
                 <img
                   src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000&q=80"
-                  alt="Miembros del semillero trabajando en equipo"
+                  alt={T.nosotros.imagenAlt}
                   loading="lazy"
                   className="hover-zoom h-full w-full object-cover"
                 />
               </div>
               <a
+                data-aparecer
+                data-orden="6"
                 href={QS_RANKING_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -658,12 +656,12 @@ export default function Inicio() {
                   {RANKING.posiciones[0].puesto}
                 </p>
                 <p className="mt-1 text-xs font-bold uppercase leading-tight tracking-wide text-mrc-blue-deep/75">
-                  {RANKING.posiciones[0].donde}
+                  {tr.texto(RANKING.posiciones[0].donde)}
                   <br />
-                  {RANKING.fuente}
+                  {tr.texto(RANKING.fuente)}
                 </p>
                 <span className="mt-2 inline-flex items-center gap-1 text-[0.65rem] font-bold uppercase tracking-wide text-mrc-blue-deep/60 group-hover:text-mrc-blue-deep">
-                  Ver ranking
+                  {T.nosotros.verRanking}
                   <ExternalLink className="h-3 w-3" />
                 </span>
               </a>
@@ -674,19 +672,21 @@ export default function Inicio() {
 
       {/* ================= ÁREA DE MERCADEO — azul profundo ================= */}
       <section id="area" className="relative overflow-hidden bg-mrc-blue-deep py-16 sm:py-24">
-        <div className="mrc-iso-grid absolute inset-0 opacity-60" />
+        <div className="mrc-iso-grid mrc-iso-deriva absolute inset-0 opacity-60" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
           <div className="grid items-center gap-12 sm:gap-14 lg:grid-cols-2 lg:gap-16">
             <div className="relative order-2 lg:order-1">
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl">
+              <div data-aparecer="imagen" className="aspect-[4/3] overflow-hidden rounded-2xl">
                 <img
                   src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=1000&q=80"
-                  alt="Área de Mercadeo de la Facultad de Administración"
+                  alt={T.area.imagenAlt}
                   loading="lazy"
                   className="hover-zoom h-full w-full object-cover"
                 />
               </div>
               <a
+                data-aparecer
+                data-orden="6"
                 href={QS_RANKING_URL}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -696,57 +696,52 @@ export default function Inicio() {
                   {RANKING.posiciones[2].puesto}
                 </p>
                 <p className="mt-1 text-xs font-bold uppercase leading-tight tracking-wide text-white/65">
-                  {RANKING.posiciones[2].donde}
+                  {tr.texto(RANKING.posiciones[2].donde)}
                   <br />
-                  {RANKING.fuente}
+                  {tr.texto(RANKING.fuente)}
                 </p>
                 <span className="mt-2 inline-flex items-center gap-1 text-[0.65rem] font-bold uppercase tracking-wide text-white/45 group-hover:text-mrc-yellow">
-                  Ver ranking
+                  {T.nosotros.verRanking}
                   <ExternalLink className="h-3 w-3" />
                 </span>
               </a>
             </div>
 
             <div className="order-1 lg:order-2">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-yellow">
-                Área académica
+              <p data-aparecer className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-yellow">
+                {T.area.antetitulo}
               </p>
-              <h2 className="mt-3 text-[2rem] sm:text-4xl font-black leading-tight tracking-tight text-white md:text-5xl">
-                Área de Mercadeo
+              <h2 data-aparecer="titulo" data-orden="1" className="mt-3 text-[2rem] sm:text-4xl font-black leading-tight tracking-tight text-white md:text-5xl">
+                <Cinetico texto={T.area.titulo} />
               </h2>
-              <div className="mrc-rule mt-5" />
-              <p className="mt-6 text-base sm:text-lg leading-relaxed text-white/75">
-                El Área de Mercadeo de la Facultad de Administración de la Universidad de
-                los Andes contribuye al desarrollo sostenible de las organizaciones y al
-                bienestar social mediante la generación, divulgación y transferencia de
-                conocimiento.
+              <div data-aparecer="regla" data-orden="2" className="mrc-rule mt-5" />
+              <p data-aparecer data-orden="3" className="mt-6 text-base sm:text-lg leading-relaxed text-white/75">
+                {T.area.parrafo1}
               </p>
-              <p className="mt-4 text-base sm:text-lg leading-relaxed text-white/75">
-                Lidera la maestría en mercadeo y la especialización en inteligencia de
-                mercados, referencia en Colombia, además de cursos de pregrado, semilleros
-                de investigación y acompañamiento a estudiantes doctorales.
+              <p data-aparecer data-orden="4" className="mt-4 text-base sm:text-lg leading-relaxed text-white/75">
+                {T.area.parrafo2}
               </p>
 
-              <div className="mt-8 grid max-w-sm grid-cols-2 gap-4">
+              <div data-aparecer="hijos" className="mt-8 grid max-w-sm grid-cols-2 gap-4">
                 {RANKING.posiciones.slice(0, 2).map((r) => (
                   <div
                     key={r.donde}
                     className="rounded-xl border border-white/10 bg-white/[0.06] p-4 text-center"
                   >
                     <p className="text-2xl font-black text-mrc-yellow">{r.puesto}</p>
-                    <p className="text-xs font-medium text-white/60">{r.donde}</p>
+                    <p className="text-xs font-medium text-white/60">{tr.texto(r.donde)}</p>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div data-aparecer data-orden="5" className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a
                   href={AREA_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-mrc-yellow px-6 py-3.5 text-sm font-bold uppercase tracking-wide text-mrc-blue-deep transition-colors hover:bg-mrc-yellow-deep"
                 >
-                  Visitar Área de Mercadeo
+                  {T.area.visitar}
                   <ExternalLink className="h-4 w-4" />
                 </a>
                 <a
@@ -755,7 +750,7 @@ export default function Inicio() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/25 px-6 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:border-white hover:bg-white hover:text-mrc-blue-deep"
                 >
-                  Conoce la Facultad
+                  {T.area.conoceFacultad}
                   <ExternalLink className="h-4 w-4" />
                 </a>
               </div>
@@ -769,30 +764,29 @@ export default function Inicio() {
         id="tambien-en-la-facultad"
         className="relative overflow-hidden bg-mrc-blue-ink py-16 sm:py-20"
       >
-        <div className="mrc-iso-grid absolute inset-0 opacity-40" />
+        <div className="mrc-iso-grid mrc-iso-deriva absolute inset-0 opacity-40" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-yellow">
-                También en la Facultad
+              <p data-aparecer className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-yellow">
+                {T.tambien.antetitulo}
               </p>
-              <h3 className="mt-3 text-2xl font-black leading-tight tracking-tight text-white sm:text-3xl">
-                Otras cosas que debes conocer
-                <br className="hidden sm:block" /> de marketing en la Facultad
+              <h3 data-aparecer data-orden="1" className="mt-3 text-2xl font-black leading-tight tracking-tight text-white sm:text-3xl">
+                {T.tambien.titulo}
+                <br className="hidden sm:block" /> {T.tambien.tituloSegundaLinea}
               </h3>
             </div>
-            <p className="max-w-sm text-sm leading-relaxed text-white/55">
-              El semillero no es la única puerta de entrada. Estos son los espacios
-              vecinos donde el mercadeo también se vive.
+            <p data-aparecer data-orden="2" className="max-w-sm text-sm leading-relaxed text-white/55">
+              {T.tambien.texto}
             </p>
           </div>
 
           {/* Tarjeta MACC: el rosa de su marca entra como acento, no como ruido. */}
-          <article className="mt-10 overflow-hidden rounded-2xl bg-white shadow-brand sm:grid sm:grid-cols-[14rem_1fr]">
+          <article data-aparecer data-orden="3" className="mt-10 overflow-hidden rounded-2xl bg-white shadow-brand sm:grid sm:grid-cols-[14rem_1fr]">
             <div className="flex items-center justify-center bg-[#ef4164] py-10 sm:py-0">
               <img
                 src={recurso("brand/macc.png")}
-                alt="Logo del Marketing and Creativity Club"
+                alt={T.tambien.maccLogoAlt}
                 loading="lazy"
                 className="h-28 w-28 sm:h-32 sm:w-32"
               />
@@ -800,24 +794,21 @@ export default function Inicio() {
 
             <div className="p-7 sm:p-9">
               <p className="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-mrc-gray">
-                Grupo estudiantil · MACC
+                {T.tambien.maccEtiqueta}
               </p>
               <h4 className="mt-2 text-2xl font-black leading-tight tracking-tight text-mrc-blue-deep sm:text-3xl">
                 Marketing and Creativity Club
               </h4>
-              <div className="mrc-rule mt-5" />
-              <p className="mt-6 text-base leading-relaxed text-mrc-gray">
-                El MACC es un grupo enfocado en mercadeo, fundado 
-                y gestionado por estudiantes del pregrado en Administración en la Universidad de los Andes. 
-                <strong> Donde el semillero investiga, el MACC ejercita</strong>.
+              <div data-aparecer="regla" data-orden="2" className="mrc-rule mt-5" />
+              <p data-aparecer data-orden="3" className="mt-6 text-base leading-relaxed text-mrc-gray">
+                {T.tambien.maccTexto} <strong>{T.tambien.maccResaltado}</strong>.
               </p>
               <p className="mt-3 text-base leading-relaxed text-mrc-gray">
-                Abierto a toda la comunidad uniandina. Las
-                inscripciones se abren al comienzo de cada semestre.
+                {T.tambien.maccInscripciones}
               </p>
 
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {['Estudios de caso', 'Conferencias con la industria', 'Networking', 'Consultoría'].map(
+              <ul data-aparecer="hijos" className="mt-6 flex flex-wrap gap-2">
+                {T.tambien.maccTemas.map(
                   (item) => (
                     <li
                       key={item}
@@ -837,7 +828,7 @@ export default function Inicio() {
                   className="btn-reveal inline-flex items-center justify-center gap-2 rounded-xl bg-[#ef4164] px-6 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-[#d62f4f]"
                 >
                   <Linkedin className="h-4 w-4" />
-                  Conocer el MACC
+                  {T.tambien.maccConocer}
                 </a>
                 <a
                   href={MACC.instagram}
@@ -862,62 +853,28 @@ export default function Inicio() {
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="mb-10 grid items-end gap-6 sm:mb-14 sm:gap-8 lg:grid-cols-[1.2fr_1fr]">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">
-                Al terminar el semestre
+              <p data-aparecer className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">
+                {T.llevas.antetitulo}
               </p>
-              <h2 className="mt-3 text-[2rem] sm:text-4xl font-black leading-tight tracking-tight text-mrc-blue-deep md:text-5xl">
-                QUÉ TE LLEVAS
+              <h2 data-aparecer="titulo" data-orden="1" className="mt-3 text-[2rem] sm:text-4xl font-black leading-tight tracking-tight text-mrc-blue-deep md:text-5xl">
+                <Cinetico texto={T.llevas.titulo} />
               </h2>
-              <div className="mrc-rule mt-5" />
+              <div data-aparecer="regla" data-orden="2" className="mrc-rule mt-5" />
             </div>
-            <div className="relative rounded-2xl bg-mrc-blue-deep p-6 lg:mb-1">
+            <div data-aparecer data-orden="3" className="relative rounded-2xl bg-mrc-blue-deep p-6 lg:mb-1">
               <Isotipo
                 variant="blanco"
                 className="pointer-events-none absolute -bottom-3 right-3 h-24 w-auto opacity-[0.08]"
               />
               <p className="relative text-sm leading-relaxed text-white/75">
-                La certificación se otorga a quienes sostienen asistencia mínima del 90%,
-                mantienen al día el portafolio de lecturas y completan los entregables.
+                {T.llevas.certificacion}
               </p>
             </div>
           </div>
 
           <Desliza total={4} />
-          <div className={`${CARRUSEL} md:grid-cols-2 lg:grid-cols-4`}>
-            {[
-              {
-                icono: FileText,
-                titulo: 'Un paper académico',
-                detalle: 'De 15 a 20 páginas en formato journal: marco teórico, metodología, resultados y discusión.',
-                sirve: 'Hoja de vida · coautoría · posgrado',
-                fondo: 'bg-mrc-blue',
-                iso: 'blanco' as const,
-              },
-              {
-                icono: Presentation,
-                titulo: 'Un pitch ejecutivo',
-                detalle: 'Siete minutos: diagnóstico del problema, insights, recomendaciones y visualización de impacto.',
-                sirve: 'Portafolio · entrevistas',
-                fondo: 'bg-mrc-orange',
-                iso: 'blanco' as const,
-              },
-              {
-                icono: ClipboardList,
-                titulo: 'Un póster con defensa',
-                detalle: 'Presentación académica del proyecto y su sustentación oral ante pares.',
-                sirve: 'Congresos · encuentros de semilleros',
-                fondo: 'bg-mrc-blue-deep',
-                iso: 'blanco' as const,
-              },
-              {
-                icono: Users,
-                titulo: 'Una red de trabajo',
-                detalle: 'Contacto directo con profesores investigadores, expertos del mercado y organizaciones aliadas.',
-                sirve: 'Referencias · prácticas · proyectos',
-                fondo: 'bg-mrc-yellow',
-                iso: 'principal' as const,
-              },
-            ].map((e, i) => (
+          <div data-aparecer="hijos" className={`${CARRUSEL} md:grid-cols-2 lg:grid-cols-4`}>
+            {T.llevas.items.map((e, i) => ({ ...e, ...ENTREGABLES[i] })).map((e, i) => (
               <div
                 key={e.titulo}
                 className={`${CARRUSEL_ITEM} hover-lift group flex flex-col overflow-hidden rounded-2xl border border-mrc-blue/10 bg-white shadow-sm transition-colors hover:border-mrc-blue/30`}
@@ -925,6 +882,7 @@ export default function Inicio() {
                 <div className={`relative h-28 overflow-hidden ${e.fondo}`}>
                   <div className="mrc-iso-grid absolute inset-0 opacity-80" />
                   <Isotipo
+                    armado
                     variant={e.iso}
                     className="pointer-events-none absolute -bottom-5 -right-3 h-32 w-auto opacity-[0.16] transition-transform duration-500 group-hover:scale-110"
                   />
@@ -962,21 +920,20 @@ export default function Inicio() {
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="grid items-end gap-6 lg:grid-cols-[1.1fr_1fr]">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">
-                Aliados
+              <p data-aparecer className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">
+                {T.aliados.antetitulo}
               </p>
-              <h2 className="mt-3 text-[2rem] sm:text-4xl font-black leading-tight tracking-tight text-mrc-blue-deep md:text-5xl">
-                LA INDUSTRIA, CERCA
+              <h2 data-aparecer="titulo" data-orden="1" className="mt-3 text-[2rem] sm:text-4xl font-black leading-tight tracking-tight text-mrc-blue-deep md:text-5xl">
+                <Cinetico texto={T.aliados.titulo} />
               </h2>
-              <div className="mrc-rule mt-5" />
+              <div data-aparecer="regla" data-orden="2" className="mrc-rule mt-5" />
             </div>
-            <p className="text-base leading-relaxed text-mrc-gray lg:mb-1">
-              Firmas de investigación de mercados e instituciones del gremio con las que
-              el Research Club mantiene relación.
+            <p data-aparecer data-orden="3" className="text-base leading-relaxed text-mrc-gray lg:mb-1">
+              {T.aliados.texto}
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-px sm:mt-14 overflow-hidden rounded-2xl border border-mrc-blue/10 bg-mrc-blue/10 sm:grid-cols-3 lg:grid-cols-5">
+          <div data-aparecer="hijos" className="mt-10 grid grid-cols-2 gap-px sm:mt-14 overflow-hidden rounded-2xl border border-mrc-blue/10 bg-mrc-blue/10 sm:grid-cols-3 lg:grid-cols-5">
             {ALIADOS.map((aliado) => (
               <div
                 key={aliado.archivo}
@@ -993,22 +950,23 @@ export default function Inicio() {
       {/* ================= CTA FINAL — amarillo de acento ================= */}
       <section id="unete" className="bg-mrc-yellow py-16 sm:py-24">
         <div className="mx-auto max-w-4xl px-5 text-center sm:px-6">
-          <Isotipo variant="principal" className="mx-auto h-14 w-auto" />
-          <h2 className="mt-8 text-[2rem] sm:text-4xl font-black leading-tight tracking-tight text-mrc-blue-deep md:text-5xl">
-            Únete a la comunidad
+          <div data-aparecer="iso">
+            <Isotipo armado variant="principal" className="mx-auto h-14 w-auto overflow-visible" />
+          </div>
+          <h2 data-aparecer="titulo" data-orden="1" className="mt-8 text-[2rem] sm:text-4xl font-black leading-tight tracking-tight text-mrc-blue-deep md:text-5xl">
+            <Cinetico texto={T.unete.titulo} />
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base sm:text-lg font-medium text-mrc-blue-deep/75">
-            Formación continua, networking y proyectos de investigación aplicada.
-            Abierto a estudiantes de todas las carreras.
+          <p data-aparecer data-orden="2" className="mx-auto mt-5 max-w-2xl text-base sm:text-lg font-medium text-mrc-blue-deep/75">
+            {T.unete.texto}
           </p>
-          <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <div data-aparecer data-orden="3" className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
             <a
               href={CLUB_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-reveal inline-flex items-center justify-center gap-2 rounded-xl bg-mrc-blue-deep px-8 py-4 text-base font-bold uppercase tracking-wide text-white transition-colors hover:bg-mrc-blue"
             >
-              Inscribirme al club
+              {T.unete.club}
               <ExternalLink className="h-5 w-5" />
             </a>
             <button
@@ -1017,7 +975,7 @@ export default function Inicio() {
               className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-mrc-blue-deep px-8 py-4 text-base font-bold uppercase tracking-wide text-mrc-blue-deep transition-colors hover:bg-mrc-blue-deep hover:text-mrc-yellow"
             >
               <Video className="h-5 w-5" />
-              Inscribirme a una sesión
+              {T.unete.sesion}
             </button>
           </div>
         </div>
@@ -1029,10 +987,10 @@ export default function Inicio() {
         <DialogContent className="max-h-[90svh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border-mrc-blue/15 bg-white text-mrc-ink">
           <DialogHeader>
             <DialogTitle className="text-2xl font-black text-mrc-blue-deep">
-              {selectedEvent?.title}
+              {selectedEvent && tr.texto(selectedEvent.title)}
             </DialogTitle>
             <DialogDescription className="text-mrc-gray">
-              Semana {selectedEvent?.week} del programa
+              {selectedEvent && llenar(T.detalle.semana, { n: selectedEvent.week })}
             </DialogDescription>
           </DialogHeader>
 
@@ -1047,30 +1005,30 @@ export default function Inicio() {
                 <span
                   className={`absolute right-3 top-3 rounded-full border bg-white px-3 py-1 text-[0.62rem] font-bold uppercase tracking-wide ${TYPE_STYLES[selectedEvent.type]}`}
                 >
-                  {selectedEvent.type}
+                  {T.agenda.modalidad[MODALIDAD[selectedEvent.type]]}
                 </span>
               )}
             </div>
 
-            <p className="text-mrc-gray">{selectedEvent?.description}</p>
+            <p className="text-mrc-gray">{selectedEvent && tr.texto(selectedEvent.description)}</p>
 
             <div className="space-y-3 rounded-xl bg-mrc-paper-alt p-4 text-sm">
               <div className="flex items-center gap-3 text-mrc-ink">
                 <Calendar className="h-4 w-4 text-mrc-blue" />
-                <span className="font-medium">{selectedEvent?.date}</span>
+                <span className="font-medium">{selectedEvent && tr.texto(selectedEvent.date)}</span>
               </div>
               <div className="flex items-center gap-3 text-mrc-ink">
                 <Clock className="h-4 w-4 text-mrc-blue" />
-                <span className="font-medium">{selectedEvent?.time}</span>
+                <span className="font-medium">{selectedEvent && tr.texto(selectedEvent.time)}</span>
               </div>
               <div className="flex items-center gap-3 text-mrc-ink">
                 <User className="h-4 w-4 text-mrc-blue" />
-                <span className="font-medium">{selectedEvent?.speaker}</span>
+                <span className="font-medium">{selectedEvent && tr.texto(selectedEvent.speaker)}</span>
               </div>
               {selectedEvent?.room && (
                 <div className="flex items-center gap-3 text-mrc-ink">
                   <MapPin className="h-4 w-4 text-mrc-blue" />
-                  <span className="font-medium">{selectedEvent.room}</span>
+                  <span className="font-medium">{tr.texto(selectedEvent.room)}</span>
                 </div>
               )}
             </div>
@@ -1085,7 +1043,7 @@ export default function Inicio() {
               }}
               className="w-full bg-mrc-blue py-6 text-base font-bold text-white hover:bg-mrc-blue-deep"
             >
-              Inscribirme a esta sesión
+              {T.detalle.inscribirme}
             </Button>
           </div>
         </DialogContent>
@@ -1096,18 +1054,18 @@ export default function Inicio() {
         <DialogContent className="max-h-[90svh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border-mrc-blue/15 bg-white text-mrc-ink">
           <DialogHeader>
             <DialogTitle className="text-2xl font-black text-mrc-blue-deep">
-              Inscríbete a una sesión
+              {T.inscripcion.titulo}
             </DialogTitle>
             <DialogDescription className="text-mrc-gray">
-              Selecciona la sesión a la que deseas asistir
+              {T.inscripcion.descripcion}
             </DialogDescription>
           </DialogHeader>
 
           {sessionSuccess ? (
             <div className="py-8 text-center">
               <CheckCircle className="mx-auto mb-4 h-16 w-16 text-mrc-blue" />
-              <h3 className="text-xl font-bold text-mrc-blue-deep">¡Inscripción enviada!</h3>
-              <p className="mt-1 text-mrc-gray">Te contactaremos con los detalles.</p>
+              <h3 className="text-xl font-bold text-mrc-blue-deep">{T.inscripcion.exito}</h3>
+              <p className="mt-1 text-mrc-gray">{T.inscripcion.exitoTexto}</p>
             </div>
           ) : (
             <form className="space-y-4" onSubmit={handleSessionSubmit}>
@@ -1116,7 +1074,7 @@ export default function Inicio() {
                   htmlFor="nombre"
                   className="mb-1 block text-sm font-semibold text-mrc-ink"
                 >
-                  Nombre completo *
+                  {T.inscripcion.nombre}
                 </label>
                 <input
                   id="nombre"
@@ -1125,7 +1083,7 @@ export default function Inicio() {
                   value={sessionForm.nombre}
                   onChange={(e) => setSessionForm({ ...sessionForm, nombre: e.target.value })}
                   className={inputClass}
-                  placeholder="Tu nombre"
+                  placeholder={T.inscripcion.nombreEjemplo}
                 />
               </div>
               <div>
@@ -1133,7 +1091,7 @@ export default function Inicio() {
                   htmlFor="correo"
                   className="mb-1 block text-sm font-semibold text-mrc-ink"
                 >
-                  Correo electrónico *
+                  {T.inscripcion.correo}
                 </label>
                 <input
                   id="correo"
@@ -1142,7 +1100,7 @@ export default function Inicio() {
                   value={sessionForm.email}
                   onChange={(e) => setSessionForm({ ...sessionForm, email: e.target.value })}
                   className={inputClass}
-                  placeholder="tu@uniandes.edu.co"
+                  placeholder={T.inscripcion.correoEjemplo}
                 />
               </div>
               <div>
@@ -1150,7 +1108,7 @@ export default function Inicio() {
                   htmlFor="sesion"
                   className="mb-1 block text-sm font-semibold text-mrc-ink"
                 >
-                  Sesión *
+                  {T.inscripcion.sesion}
                 </label>
                 <select
                   id="sesion"
@@ -1159,10 +1117,14 @@ export default function Inicio() {
                   onChange={(e) => setSessionForm({ ...sessionForm, sesion: e.target.value })}
                   className={inputClass}
                 >
-                  <option value="">Elige una sesión</option>
+                  <option value="">{T.inscripcion.eligeSesion}</option>
                   {allEvents.map((event) => (
                     <option key={event.id} value={event.id}>
-                      Semana {event.week}: {event.title} — {event.date}
+                      {llenar(T.inscripcion.opcion, {
+                        n: event.week,
+                        titulo: tr.texto(event.title),
+                        fecha: tr.texto(event.date),
+                      })}
                     </option>
                   ))}
                 </select>
@@ -1181,7 +1143,7 @@ export default function Inicio() {
               >
                 <span className="flex items-center gap-2">
                   <Send className="h-4 w-4" />
-                  {sessionSubmitting ? 'Enviando…' : 'Confirmar inscripción'}
+                  {sessionSubmitting ? T.inscripcion.enviando : T.inscripcion.confirmar}
                 </span>
               </Button>
             </form>
@@ -1212,5 +1174,62 @@ function LogoAliado({ src, nombre }: { src: string; nombre: string }) {
       style={alto ? { height: alto } : undefined}
       className={`${alto ? '' : 'h-10'} w-auto max-w-full object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0`}
     />
+  );
+}
+
+/** Número de palabras de un texto (para encadenar el titular cinético). */
+const palabras = (texto: string) => texto.trim().split(/\s+/).filter(Boolean).length;
+
+/** Cada palabra sube desde una máscara, en cadena desde la posición `desde`. */
+function Palabras({ texto, desde }: { texto: string; desde: number }) {
+  const lista = texto.trim().split(/\s+/).filter(Boolean);
+  return (
+    <>
+      {lista.map((p, i) => (
+        <span key={`${p}-${i}`}>
+          {i > 0 && ' '}
+          <span className="mrc-palabra">
+            <span style={{ '--i': desde + i } as CSSProperties}>{p}</span>
+          </span>
+        </span>
+      ))}
+    </>
+  );
+}
+
+/** Cifra que cuenta desde cero cuando entra en pantalla ("12+" conserva el +). */
+function Cifra({ valor, retraso }: { valor: string; retraso: number }) {
+  const [ref, visible] = useEnVista<HTMLParagraphElement>();
+  const numero = parseInt(valor, 10);
+  const sufijo = valor.replace(/^\d+/, '');
+  const [listo, setListo] = useState(false);
+  useEffect(() => {
+    if (!visible) return;
+    const t = window.setTimeout(() => setListo(true), retraso);
+    return () => window.clearTimeout(t);
+  }, [visible, retraso]);
+  const actual = useConteo(numero, listo, 1300);
+  return (
+    <p ref={ref} className="text-4xl font-black tabular-nums text-mrc-blue md:text-5xl">
+      {actual}
+      {sufijo}
+    </p>
+  );
+}
+
+/** Título de sección: cada palabra sube desde su máscara cuando el título entra en pantalla. */
+function Cinetico({ texto }: { texto: string }) {
+  const lista = texto.trim().split(/\s+/).filter(Boolean);
+  return (
+    <>
+      {lista.map((p, i) => (
+        <span key={`${p}-${i}`}>
+          {i > 0 && ' '}
+          <span className="mrc-palabra mrc-palabra-espera">
+            <span style={{ '--i': i } as CSSProperties}>{p}</span>
+          </span>
+        </span>
+      ))}
+    </>
   );
 }

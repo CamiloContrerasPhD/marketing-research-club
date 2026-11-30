@@ -8,6 +8,7 @@ import { ICONOS_ENLACE } from '@/components/al-mercado/estilos';
 import { PROFESORES, aparicionesDe, medios, profesor as buscar, tema as buscarTema } from '@/data/al-mercado';
 import { Enlace } from '@/components/Enlace';
 import { useMetaPagina } from '@/lib/rutas';
+import { useT } from '@/lib/idioma';
 import NoEncontrada from '@/pages/NoEncontrada';
 import { PanelCiencia } from '@/components/ciencia/PanelCiencia';
 import { tieneCiencia } from '@/data/ciencia';
@@ -18,7 +19,9 @@ type Pestana = 'mercado' | 'ciencia';
 /** /profesores/<slug> — perfil con sus dos lados: Al mercado y Ciencia. */
 export default function PerfilProfesor({ slug }: { slug: string }) {
   const p = buscar(slug);
-  useMetaPagina(p?.nombre, p ? `${p.cargo}. ${p.frase}` : undefined);
+  const tr = useT();
+  const { t } = tr;
+  useMetaPagina(p?.nombre, p ? `${tr.cargo(p)}. ${tr.frase(p)}` : undefined);
   const [pestana, setPestana] = useState<Pestana>('mercado');
   const [tema, setTema] = useState('');
   const panelRef = useRef<HTMLDivElement>(null);
@@ -26,7 +29,7 @@ export default function PerfilProfesor({ slug }: { slug: string }) {
   if (!p) return <NoEncontrada />;
 
   const S = SITIO.secciones;
-  const P = SITIO.profesores;
+  const P = t.profesores;
   // Sin publicaciones ni perfiles científicos, la pestaña Ciencia no aparece.
   const estadoCiencia = S.ciencia === 'activo' && !tieneCiencia(p) ? 'oculto' : S.ciencia;
   const lista = aparicionesDe(p.slug);
@@ -58,7 +61,7 @@ export default function PerfilProfesor({ slug }: { slug: string }) {
           </div>
           <div className="min-w-0 flex-1">
             <p className="animate-fade-in text-[0.7rem] font-bold uppercase tracking-[0.24em] text-mrc-yellow sm:text-xs">
-              {p.cargo}
+              {tr.cargo(p)}
             </p>
             <h1 className="mt-3 text-[2.4rem] font-black leading-[0.98] tracking-tight text-white sm:text-6xl">
               {p.nombre.split(' ').map((w, i) => (
@@ -70,13 +73,13 @@ export default function PerfilProfesor({ slug }: { slug: string }) {
               ))}
             </h1>
             <p className="animate-fade-in-up mt-4 max-w-2xl text-base font-medium text-white/75 [animation-delay:0.35s] sm:text-lg">
-              {p.frase}
+              {tr.frase(p)}
             </p>
           </div>
         </div>
 
         {/* Temas: el puente entre Al mercado y Ciencia */}
-        <div className="animate-fade-in-up mt-8 flex flex-wrap gap-2 [animation-delay:0.5s]" role="group" aria-label="Temas">
+        <div className="animate-fade-in-up mt-8 flex flex-wrap gap-2 [animation-delay:0.5s]" role="group" aria-label={t.perfil.temas}>
           {p.temas.map((t) => {
             const activo = tema === t;
             return (
@@ -103,17 +106,18 @@ export default function PerfilProfesor({ slug }: { slug: string }) {
               const info = ICONOS_ENLACE[clave];
               if (!info) return null;
               const Icono = info.icono;
+              const nombre = clave === 'web' ? t.perfil.web : clave === 'facultad' ? t.perfil.perfilFacultad : info.nombre;
               return (
                 <li key={clave}>
                   <a
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    title={info.nombre}
+                    title={nombre}
                     className="inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 px-3 text-xs font-semibold text-white/75 transition-colors hover:border-white hover:bg-white hover:text-mrc-blue-deep"
                   >
                     <Icono className="h-4 w-4" />
-                    <span className="hidden sm:inline">{info.nombre}</span>
+                    <span className="hidden sm:inline">{nombre}</span>
                   </a>
                 </li>
               );
@@ -125,7 +129,7 @@ export default function PerfilProfesor({ slug }: { slug: string }) {
       {/* Pestañas */}
       <div ref={panelRef} className="scroll-mt-20 border-b border-mrc-blue/10 bg-white">
         <Pestanas
-          etiqueta="Lados del perfil"
+          etiqueta={t.perfil.lados}
           actual={pestana}
           alCambiar={setPestana}
           pestanas={[
@@ -142,7 +146,7 @@ export default function PerfilProfesor({ slug }: { slug: string }) {
               {lista.length ? (
                 <>
                   <div className="grid gap-10 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-16">
-                    <Cifra valor={medios(lista).length} etiqueta="Medios y escenarios" oscuro={false} />
+                    <Cifra valor={medios(lista).length} etiqueta={t.perfil.cifraMedios} oscuro={false} />
                     <Huella apariciones={lista} />
                   </div>
                   <div className="mt-14">
@@ -150,7 +154,7 @@ export default function PerfilProfesor({ slug }: { slug: string }) {
                   </div>
                 </>
               ) : (
-                <p className="text-mrc-gray">Aún no hay medios registrados.</p>
+                <p className="text-mrc-gray">{t.perfil.sinMedios}</p>
               )}
             </div>
           )}
@@ -165,24 +169,24 @@ export default function PerfilProfesor({ slug }: { slug: string }) {
 
       {/* Siguiente / anterior */}
       {PROFESORES.length > 1 && (
-        <nav aria-label="Otros profesores" className="border-t border-mrc-blue/10 bg-mrc-paper-alt">
+        <nav aria-label={t.perfil.otros} className="border-t border-mrc-blue/10 bg-mrc-paper-alt">
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-5 py-8 sm:px-6">
             {[
-              { p: anterior, etiqueta: 'Anterior', Icono: ArrowLeft, lado: 'justify-start' },
-              { p: siguiente, etiqueta: 'Siguiente', Icono: ArrowRight, lado: 'justify-end text-right' },
-            ].map(({ p: otro, etiqueta, Icono, lado }) => (
+              { p: anterior, id: 'anterior', etiqueta: t.perfil.anterior, Icono: ArrowLeft, lado: 'justify-start' },
+              { p: siguiente, id: 'siguiente', etiqueta: t.perfil.siguiente, Icono: ArrowRight, lado: 'justify-end text-right' },
+            ].map(({ p: otro, id, etiqueta, Icono, lado }) => (
               <Enlace
-                key={etiqueta}
+                key={id}
                 to={`/profesores/${otro.slug}`}
                 className={`group flex items-center gap-4 ${lado}`}
               >
-                {etiqueta === 'Anterior' && <Icono className="h-5 w-5 shrink-0 text-mrc-blue transition-transform group-hover:-translate-x-1" />}
+                {id === 'anterior' && <Icono className="h-5 w-5 shrink-0 text-mrc-blue transition-transform group-hover:-translate-x-1" />}
                 <Retrato profesor={otro} className="hidden h-12 w-12 sm:block" redondeo="rounded-xl" marco={false} />
                 <span>
                   <span className="block text-[0.65rem] font-bold uppercase tracking-[0.18em] text-mrc-gray">{etiqueta}</span>
                   <span className="block font-black leading-tight text-mrc-blue-deep group-hover:text-mrc-blue">{otro.nombre}</span>
                 </span>
-                {etiqueta === 'Siguiente' && <Icono className="h-5 w-5 shrink-0 text-mrc-blue transition-transform group-hover:translate-x-1" />}
+                {id === 'siguiente' && <Icono className="h-5 w-5 shrink-0 text-mrc-blue transition-transform group-hover:translate-x-1" />}
               </Enlace>
             ))}
           </div>

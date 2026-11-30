@@ -12,16 +12,32 @@
  *    por profesor, cada una con su título y descripción, para que un enlace
  *    compartido abra directo y se vea bien en LinkedIn o WhatsApp.
  * 4. sitemap.xml, robots.txt y 404.html.
+ * 5. Inglés: con SITIO.secciones.ingles activo, escribe también /en, /en/faculty
+ *    y un perfil por profesor en inglés, enlaza cada página con su versión en
+ *    el otro idioma (hreflang) y detiene la compilación si el inglés quedó
+ *    incompleto o desactualizado (scripts/traducciones.mjs).
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import type { Plugin, ResolvedConfig } from 'vite';
 import { SITIO, tituloPagina } from '../src/config/sitio';
 import marca from '../src/config/marca.json';
+import EN from '../src/textos/en.json';
+import DATOS_EN from '../src/textos/en-datos.json';
+import { revisar as revisarTraducciones } from '../scripts/traducciones.mjs';
 
 const RAIZ = resolve(__dirname, '..');
 const RUTA_PROFESORES = resolve(RAIZ, 'src/data/profesores.json');
 const RUTA_CATEGORIAS = resolve(RAIZ, 'src/data/categorias-al-mercado.json');
+const INGLES = SITIO.secciones.ingles !== 'oculto';
+
+/** "/profesores/x" → "/en/faculty/x" (mismas equivalencias que src/lib/idioma.ts). */
+function rutaEn(ruta: string) {
+  const partes = ruta.split('/').map((s) => SITIO.rutasIngles[s] ?? s).join('/');
+  return partes === '/' ? '/en' : `/en${partes}`;
+}
+const urlDe = (ruta: string) => `${SITIO.url}${ruta === '/' ? '/' : `${ruta}/`}`;
+const PROFESORES_EN = (DATOS_EN as { profesores: Record<string, { cargo?: string; frase?: string }> }).profesores;
 
 interface Profesor {
   slug: string;
@@ -188,9 +204,21 @@ function escapar(t: string) {
   return t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 }
 
-/** Bloque <head> de una página. Se usa en index.html y en cada ruta generada. */
-function cabecera(base: string, ruta: string, titulo: string, descripcion: string) {
-  const url = `${SITIO.url}${ruta === '/' ? '/' : `${ruta}/`}`;
+/**
+ * Bloque <head> de una página. Se usa en index.html y en cada ruta generada.
+ * `ruta` es siempre la ruta en español; con idioma 'en' se publica en /en/….
+ */
+function cabecera(base: string, ruta: string, titulo: string, descripcion: string, idioma: 'es' | 'en' = 'es') {
+  const url = urlDe(idioma === 'en' ? rutaEn(ruta) : ruta);
+  const alternas =
+    INGLES && ruta !== '/404'
+      ? [
+          `<link rel="alternate" hreflang="es" href="${urlDe(ruta)}" />`,
+          `<link rel="alternate" hreflang="en" href="${urlDe(rutaEn(ruta))}" />`,
+          `<link rel="alternate" hreflang="x-default" href="${urlDe(ruta)}" />`,
+          `<meta property="og:locale:alternate" content="${idioma === 'en' ? 'es_CO' : 'en_US'}" />`,
+        ]
+      : [];
   return [
     `<title>${escapar(titulo)}</title>`,
     `<meta name="description" content="${escapar(descripcion)}" />`,
@@ -202,7 +230,8 @@ function cabecera(base: string, ruta: string, titulo: string, descripcion: strin
     `<meta property="og:description" content="${escapar(descripcion)}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:locale" content="es_CO" />`,
+    `<meta property="og:locale" content="${idioma === 'en' ? 'en_US' : 'es_CO'}" />`,
+    ...alternas,
     `<link rel="preconnect" href="https://fonts.googleapis.com" />`,
     `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />`,
     `<link href="${marca.tipografia.hojaDeEstilos}" rel="stylesheet" />`,
@@ -246,6 +275,20 @@ export function sitio(): Plugin {
       }
       this.addWatchFile(RUTA_PROFESORES);
       this.addWatchFile(RUTA_CATEGORIAS);
+
+      // Inglés completo y al día con el español. En desarrollo solo avisa.
+      if (INGLES) {
+        const { problemas, avisos } = revisarTraducciones(RAIZ);
+        avisos.forEach((a) => this.warn(a));
+        if (problemas.length) {
+          const mensaje =
+            `\n✖ Traducciones pendientes (${problemas.length}):\n${problemas.map((p) => `  · ${p}`).join('\n')}\n` +
+            '  Corrija src/textos/en.json o en-datos.json y marque cada texto revisado con:\n' +
+            '  npm run traducciones -- --vigente <clave>\n';
+          if (config.command === 'build') this.error(mensaje);
+          else this.warn(mensaje);
+        }
+      }
     },
 
     load(id) {
@@ -301,6 +344,37 @@ export function sitio(): Plugin {
             conCabecera(`/profesores/${p.slug}`, tituloPagina(p.nombre), desc || SITIO.descripcion),
           );
           rutas.push(`/profesores/${p.slug}`);
+        }
+      }
+
+      // Versión en inglés: las mismas páginas bajo /en, con sus textos.
+      if (INGLES) {
+        const conCabeceraEn = (ruta: string, titulo: string, descripcion: string) =>
+          plantilla
+            .replace('<html lang="es">', '<html lang="en-US">')
+            .replace(
+              /<!-- sitio:cabecera -->[\s\S]*?<!-- \/sitio:cabecera -->/,
+              `${MARCA_INICIO}\n    ${cabecera(config.base, ruta, titulo, descripcion, 'en')}\n    ${MARCA_FIN}`,
+            );
+        const enArchivo = (ruta: string) => `${rutaEn(ruta).slice(1)}/index.html`;
+        escribir(enArchivo('/'), conCabeceraEn('/', SITIO.tituloInicio, EN.sitio.descripcion));
+        rutas.push(rutaEn('/'));
+        if (SITIO.secciones.profesores !== 'oculto') {
+          const P = EN.profesores;
+          escribir(
+            enArchivo('/profesores'),
+            conCabeceraEn('/profesores', tituloPagina(P.titulo), `${P.lema}. ${P.descripcion}`),
+          );
+          rutas.push(rutaEn('/profesores'));
+          for (const p of visibles) {
+            const en = PROFESORES_EN[p.slug] ?? {};
+            const desc = [en.cargo ?? p.cargo, en.frase ?? p.frase].filter(Boolean).join('. ');
+            escribir(
+              enArchivo(`/profesores/${p.slug}`),
+              conCabeceraEn(`/profesores/${p.slug}`, tituloPagina(p.nombre), desc || EN.sitio.descripcion),
+            );
+            rutas.push(rutaEn(`/profesores/${p.slug}`));
+          }
         }
       }
 

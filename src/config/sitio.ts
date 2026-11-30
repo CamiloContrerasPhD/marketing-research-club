@@ -15,9 +15,14 @@
  * así que no debe importar nada del navegador ni usar el alias "@/".
  */
 
+import ES from '../textos/es.json';
+
 export type EstadoSeccion = 'activo' | 'pronto' | 'oculto';
 
 export interface EnlaceNav {
+  /** Clave del texto en src/textos/es.json → "navegacion" (y en en.json). */
+  clave: keyof typeof ES.navegacion;
+  /** Texto en español, tomado de es.json. */
   etiqueta: string;
   /** Ruta interna ("/profesores") o ancla de una página ("/#agenda"). */
   destino: string;
@@ -28,13 +33,12 @@ export const SITIO = {
   nombre: 'Marketing Research Club',
   nombreCorto: 'MRC',
   institucion: 'Universidad de los Andes',
-  facultad: 'Facultad de Administración',
-  area: 'Área de Mercadeo',
-  ciudad: 'Bogotá, Colombia',
-  descripcion:
-    'Semillero de investigación del Área de Mercadeo de la Facultad de Administración de la Universidad de los Andes. Un espacio de interacción y aprendizaje continuos en investigación de mercados.',
-  descripcionCorta:
-    'Semillero de investigación en marketing — Universidad de los Andes. Interacción y aprendizaje continuos.',
+  // Los textos del sitio se editan en src/textos/es.json (y su inglés en en.json).
+  facultad: ES.sitio.facultad,
+  area: ES.sitio.area,
+  ciudad: ES.sitio.ciudad,
+  descripcion: ES.sitio.descripcion,
+  descripcionCorta: ES.sitio.descripcionCorta,
 
   /**
    * Dirección pública. Se usa en enlaces canónicos, Open Graph y el sitemap.
@@ -73,27 +77,37 @@ export const SITIO = {
    * Las anclas de la página de inicio se escriben "/#ancla" para que funcionen
    * también desde otras páginas.
    */
-  navegacion: [
-    { etiqueta: 'Cómo funciona', destino: '/#como-funciona' },
-    { etiqueta: 'Dominios', destino: '/#areas' },
-    { etiqueta: 'Agenda', destino: '/#agenda' },
-    { etiqueta: 'Nosotros', destino: '/#nosotros' },
-    { etiqueta: 'Profesores', destino: '/profesores' },
-    { etiqueta: 'Área de Mercadeo', destino: '/#area' },
-  ] satisfies EnlaceNav[],
+  navegacion: (
+    [
+      ['como-funciona', '/#como-funciona'],
+      ['areas', '/#areas'],
+      ['agenda', '/#agenda'],
+      ['nosotros', '/#nosotros'],
+      ['profesores', '/profesores'],
+      ['area', '/#area'],
+    ] as const
+  ).map(([clave, destino]): EnlaceNav => ({ clave, etiqueta: ES.navegacion[clave], destino })),
+
+  /**
+   * Segmentos de ruta que cambian de nombre en la versión en inglés:
+   * /profesores/x se publica como /en/faculty/x.
+   */
+  rutasIngles: { profesores: 'faculty' } as Record<string, string>,
 
   /** Botón destacado del header. */
-  llamadoPrincipal: { corto: 'Únete', largo: 'Únete al Club' },
+  llamadoPrincipal: ES.llamado,
 
   /** Pie de página. */
   pie: {
-    lineaSecundaria: 'Semillero del Área de Mercadeo',
+    lineaSecundaria: ES.pie.lineaSecundaria,
     /** Enlaces rápidos del pie, además del menú principal. */
-    enlaces: [
-      { etiqueta: 'Profesores', destino: '/profesores' },
-      { etiqueta: 'Agenda', destino: '/#agenda' },
-      { etiqueta: 'Únete', destino: '/#unete' },
-    ] satisfies EnlaceNav[],
+    enlaces: (
+      [
+        ['profesores', '/profesores'],
+        ['agenda', '/#agenda'],
+        ['unete', '/#unete'],
+      ] as const
+    ).map(([clave, destino]): EnlaceNav => ({ clave, etiqueta: ES.navegacion[clave], destino })),
   },
 
   /**
@@ -104,22 +118,21 @@ export const SITIO = {
     profesores: 'activo' as EstadoSeccion,
     alMercado: 'activo' as EstadoSeccion,
     ciencia: 'activo' as EstadoSeccion,
+    /** Versión en inglés (/en). 'oculto' la apaga mientras se completa la traducción. */
+    ingles: 'activo' as EstadoSeccion,
   },
 
   /** Textos de la sección de profesores. */
   profesores: {
-    titulo: 'Profesores',
-    lema: 'Del paper al mercado',
-    /** Titular del directorio de profesores. */
-    tituloDirectorio: 'Investigan, enseñan y hablan al mercadeo',
-    descripcion:
-      'Quienes enseñan en el Marketing Research Club investigan y, además, llevan esa evidencia a la conversación pública: columnas, prensa, radio, escenarios de la industria y espacios culturales.',
-    /** Nombre del lado práctico de cada perfil. */
-    nombrePractica: 'Al mercado',
-    descripcionPractica:
-      'Dónde y de qué hablan nuestros profesores fuera de las revistas académicas.',
-    nombreCiencia: 'Ciencia',
-    descripcionCiencia: 'Publicaciones, conferencias y perfiles científicos.',
+    // Textos en src/textos/es.json → "profesores".
+    titulo: ES.profesores.titulo,
+    lema: ES.profesores.lema,
+    tituloDirectorio: ES.profesores.tituloDirectorio,
+    descripcion: ES.profesores.descripcion,
+    nombrePractica: ES.profesores.nombrePractica,
+    descripcionPractica: ES.profesores.descripcionPractica,
+    nombreCiencia: ES.profesores.nombreCiencia,
+    descripcionCiencia: ES.profesores.descripcionCiencia,
     /** Apariciones desde esta fecha (AAAA-MM-DD). */
     desde: '2024-01-01',
   },

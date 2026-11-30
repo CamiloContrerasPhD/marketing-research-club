@@ -7,6 +7,7 @@ import {
   leerConsentimiento,
 } from '@/lib/analytics';
 import { POLITICA_DATOS_URL, PORTAL_DATOS_URL } from '@/data/program';
+import { useT } from '@/lib/idioma';
 
 /**
  * Banner de consentimiento de cookies.
@@ -18,6 +19,7 @@ import { POLITICA_DATOS_URL, PORTAL_DATOS_URL } from '@/data/program';
  */
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
+  const { t } = useT();
 
   useEffect(() => {
     activarSiYaAcepto();
@@ -45,7 +47,7 @@ export function CookieBanner() {
   return (
     <div
       role="dialog"
-      aria-label="Consentimiento de cookies"
+      aria-label={t.cookies.dialogo}
       className="fixed inset-x-0 bottom-0 z-[200] border-t border-mrc-blue/15 bg-white/98 backdrop-blur-md"
     >
       <div className="mx-auto flex max-w-5xl flex-col gap-5 px-5 py-5 sm:px-6 lg:flex-row lg:items-center">
@@ -53,32 +55,29 @@ export function CookieBanner() {
 
         <div className="flex-1">
           <p className="text-sm font-bold text-mrc-blue-deep">
-            Usamos cookies de analítica
+            {t.cookies.titulo}
           </p>
           <p className="mt-1.5 text-sm leading-relaxed text-mrc-gray">
-            Nos sirven para saber cuánta gente visita el sitio y qué secciones
-            consulta. No las activamos sin tu permiso y no las usamos para
-            publicidad. Puedes cambiar de opinión cuando quieras.
+            {t.cookies.texto}
           </p>
           <p className="mt-2 text-xs leading-relaxed text-mrc-gray">
-            El tratamiento se rige por la{' '}
+            {t.cookies.legalAntes}{' '}
             <a
               href={POLITICA_DATOS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-mrc-blue underline"
             >
-              Política de Tratamiento de Datos Personales
+              {t.cookies.politica}
             </a>{' '}
-            de la Universidad de los Andes. Conoce tus derechos de consulta,
-            rectificación y supresión en el{' '}
+            {t.cookies.legalMedio}{' '}
             <a
               href={PORTAL_DATOS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-mrc-blue underline"
             >
-              portal de datos personales
+              {t.cookies.portal}
             </a>
             .
           </p>
@@ -90,14 +89,14 @@ export function CookieBanner() {
             onClick={rechazar}
             className="flex-1 rounded-lg border-2 border-mrc-blue/25 px-5 py-2.5 text-sm font-bold text-mrc-blue-deep transition-colors hover:border-mrc-blue lg:flex-none"
           >
-            Rechazar
+            {t.cookies.rechazar}
           </button>
           <button
             type="button"
             onClick={aceptar}
             className="flex-1 rounded-lg bg-mrc-blue px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-mrc-blue-deep lg:flex-none"
           >
-            Aceptar
+            {t.cookies.aceptar}
           </button>
         </div>
       </div>

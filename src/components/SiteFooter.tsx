@@ -3,6 +3,8 @@ import { Logo } from '@/components/brand/Isotipo';
 import { LogoFacultad } from '@/components/brand/LogoFacultad';
 import { SITIO } from '@/config/sitio';
 import { Enlace } from '@/components/Enlace';
+import { SelectorIdioma } from '@/components/Idioma';
+import { useT } from '@/lib/idioma';
 
 /**
  * Pie de página compartido por todas las páginas.
@@ -13,6 +15,7 @@ import { Enlace } from '@/components/Enlace';
 export function SiteFooter() {
   const [usuario, dominio] = SITIO.contacto.correo.split('@');
   const anio = new Date().getFullYear();
+  const { t } = useT();
 
   return (
     <footer className="bg-mrc-blue-ink py-12">
@@ -26,13 +29,13 @@ export function SiteFooter() {
               href={SITIO.enlaces.facultad}
               target="_blank"
               rel="noopener noreferrer"
-              title={`Conoce la ${SITIO.facultad}`}
+              title={t.encabezado.conoceFacultad}
               className="text-white"
             >
               <LogoFacultad className="h-10 w-auto" />
             </a>
             <span className="hidden h-10 w-px bg-white/15 sm:block" />
-            <Enlace to="/" aria-label={`${SITIO.nombre} — inicio`} className="rounded-md">
+            <Enlace to="/" aria-label={t.encabezado.inicio} className="rounded-md">
               <Logo variant="blanco" tone="blanco" markClassName="h-12" />
             </Enlace>
           </div>
@@ -40,8 +43,11 @@ export function SiteFooter() {
           {/* w-full + min-w-0: sin esto el bloque toma el ancho del correo (una
               sola palabra de 440 px) y se sale de la pantalla en celular. */}
           <div className="w-full min-w-0 text-center md:w-auto md:text-right">
+            <div className="mb-5 flex justify-center md:justify-end">
+              <SelectorIdioma variante="pie" sobreOscuro />
+            </div>
             <nav
-              aria-label="Enlaces del pie"
+              aria-label={t.pie.enlaces}
               className="mb-4 flex flex-wrap justify-center gap-x-5 gap-y-2 md:justify-end"
             >
               {SITIO.pie.enlaces.map((e) => (
@@ -50,7 +56,7 @@ export function SiteFooter() {
                   to={e.destino}
                   className="text-xs font-bold uppercase tracking-[0.16em] text-white/55 transition-colors hover:text-mrc-yellow"
                 >
-                  {e.etiqueta}
+                  {t.navegacion[e.clave]}
                 </Enlace>
               ))}
             </nav>
@@ -70,16 +76,16 @@ export function SiteFooter() {
               © {anio} {SITIO.nombre} · {SITIO.institucion}
             </p>
             <p className="mt-1 text-xs text-white/40">
-              {SITIO.pie.lineaSecundaria} ·{' '}
+              {t.pie.lineaSecundaria} ·{' '}
               <a
                 href={SITIO.enlaces.facultad}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="underline decoration-white/25 underline-offset-2 transition-colors hover:text-white/80"
               >
-                {SITIO.facultad}
+                {t.sitio.facultad}
               </a>{' '}
-              · {SITIO.ciudad}
+              · {t.sitio.ciudad}
             </p>
             {SITIO.analytics && (
               <button
@@ -87,7 +93,7 @@ export function SiteFooter() {
                 onClick={() => window.dispatchEvent(new Event('mrc:abrir-cookies'))}
                 className="mt-2 text-xs text-white/40 underline transition-colors hover:text-white/70"
               >
-                Preferencias de cookies
+                {t.pie.cookies}
               </button>
             )}
           </div>

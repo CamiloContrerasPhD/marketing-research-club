@@ -27,11 +27,15 @@ const PALETTES = {
 export function Isotipo({
   variant = 'principal',
   className = '',
+  armado = false,
 }: {
   variant?: IsotipoVariant;
   className?: string;
+  /** Las tres caras llegan desde direcciones distintas y encajan al aparecer (ver index.css). */
+  armado?: boolean;
 }) {
   const [main, mid, side] = PALETTES[variant];
+  const cara = (n: number) => (armado ? `mrc-cara mrc-cara-${n}` : undefined);
   return (
     <svg
       viewBox="0 0 581 684"
@@ -40,9 +44,9 @@ export function Isotipo({
       aria-label="Marketing Research Club"
       focusable="false"
     >
-      <polygon points={FACE_MAIN} fill={main} />
-      <polygon points={FACE_SIDE} fill={side} />
-      <polygon points={FACE_MID} fill={mid} />
+      <polygon className={cara(1)} points={FACE_MAIN} fill={main} />
+      <polygon className={cara(2)} points={FACE_SIDE} fill={side} />
+      <polygon className={cara(3)} points={FACE_MID} fill={mid} />
     </svg>
   );
 }

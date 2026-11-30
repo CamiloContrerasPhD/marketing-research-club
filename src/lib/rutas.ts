@@ -94,3 +94,12 @@ export function useMetaPagina(titulo?: string, descripcion?: string) {
     registrarVista();
   }, [titulo, descripcion]);
 }
+
+/** Ruta actual sin suscribirse a sus cambios (para usar fuera de React). */
+export const rutaActual = () => leerRuta();
+
+/** Cambia la dirección sin mover la página (por ejemplo, al cambiar de idioma). */
+export function cambiarRuta(destino: string) {
+  window.history.pushState({}, '', href(destino));
+  window.dispatchEvent(new Event(EVENTO));
+}
