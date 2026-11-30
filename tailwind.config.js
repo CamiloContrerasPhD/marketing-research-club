@@ -1,3 +1,22 @@
+/**
+ * La paleta y la tipografía de marca NO se escriben aquí: vienen de
+ * src/config/marca.json, que es la fuente única de la identidad visual.
+ * Este archivo solo las traduce a clases de Tailwind (bg-mrc-blue, etc.)
+ * y publica las mismas cifras como variables CSS (--mrc-blue, etc.).
+ */
+const marca = require('./src/config/marca.json')
+
+/** Variables CSS de marca en :root, generadas desde el mismo JSON. */
+const variablesDeMarca = Object.fromEntries(
+  Object.entries(marca.colores).map(([nombre, valor]) => [`--mrc-${nombre}`, valor]),
+)
+
+/** "#192e64", 0.45 -> "rgba(25, 46, 100, 0.45)" */
+function conAlfa(hex, alfa) {
+  const n = parseInt(hex.slice(1), 16)
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alfa})`
+}
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: ["class"],
@@ -5,24 +24,11 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: [`"${marca.tipografia.familia}"`, 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       colors: {
-        // Paleta oficial Marketing Research Club
-        mrc: {
-          blue: "#254291",
-          "blue-deep": "#192e64",
-          "blue-light": "#3b5fc4",
-          "blue-ink": "#0f1c3f",
-          yellow: "#fdb600",
-          "yellow-deep": "#e6a800",
-          orange: "#ff5d00",
-          "orange-deep": "#cc4a00",
-          ink: "#2e2e2e",
-          gray: "#6b6b6b",
-          paper: "#ffffff",
-          "paper-alt": "#f4f6fb",
-        },
+        // Paleta oficial Marketing Research Club (desde src/config/marca.json)
+        mrc: marca.colores,
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -66,7 +72,7 @@ module.exports = {
       },
       boxShadow: {
         xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
-        brand: "0 18px 40px -18px rgba(25, 46, 100, 0.45)",
+        brand: `0 18px 40px -18px ${conAlfa(marca.colores["blue-deep"], 0.45)}`,
       },
       keyframes: {
         "accordion-down": {
@@ -84,5 +90,8 @@ module.exports = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+    ({ addBase }) => addBase({ ":root": variablesDeMarca }),
+  ],
 }

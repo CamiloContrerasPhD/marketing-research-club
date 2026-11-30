@@ -1,3 +1,5 @@
+import marca from '@/config/marca.json';
+
 /**
  * Isotipo del Marketing Research Club.
  *
@@ -15,11 +17,12 @@ const FACE_SIDE = '581,140 581,515 468,450 468,205';
 
 export type IsotipoVariant = 'principal' | 'secundaria' | 'blanco';
 
-const PALETTES: Record<IsotipoVariant, [string, string, string]> = {
-  principal: ['#3b5fc4', '#254291', '#192e64'],
-  secundaria: ['#254291', '#ff5d00', '#fdb600'],
-  blanco: ['#ffffff', '#ffffff', '#c9d4ee'],
-};
+/** Colores de cada variante: vienen de src/config/marca.json. */
+const PALETTES = {
+  principal: marca.isotipo.principal,
+  secundaria: marca.isotipo.secundaria,
+  blanco: marca.isotipo.blanco,
+} as Record<IsotipoVariant, [string, string, string]>;
 
 export function Isotipo({
   variant = 'principal',

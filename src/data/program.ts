@@ -1,8 +1,12 @@
 import { Award, BookOpen, Sparkles, Target, type LucideIcon } from 'lucide-react';
 import datos from './sessions.json';
+import { SITIO } from '@/config/sitio';
 
 /**
  * Los contenidos del programa viven en `sessions.json`, no aquí.
+ *
+ * Los enlaces generales (formularios, correo, Facultad, analítica) viven en
+ * `src/config/sitio.ts`; aquí solo se reexportan con sus nombres de siempre.
  *
  * Para cambiar sesiones, fechas, salones, horario o día de reunión, edita ese
  * archivo y haz push: el workflow de GitHub Actions recompila y publica solo.
@@ -66,8 +70,7 @@ function modalidad(valor: string): SessionType {
  * Reemplaza al Google Form anterior, que pertenecía a una cuenta de terceros:
  * las respuestas de los estudiantes llegaban a un buzón fuera de nuestro control.
  */
-export const CLUB_FORM_URL =
-  'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=fAS9-kj_KkmLu4-YufucytggQ1-camhDgyReX9xj2UVUMERQVFhSTlRQS0VUNU9PVVVMSVBKVDY0Si4u';
+export const CLUB_FORM_URL = SITIO.enlaces.formularioClub;
 
 /**
  * Formulario de inscripción a una sesión suelta (Microsoft Forms).
@@ -76,7 +79,7 @@ export const CLUB_FORM_URL =
  * una cuenta ajena. Mientras esta constante esté vacía, el sitio dirige a los
  * interesados al formulario del club en vez de enviar datos a ese endpoint.
  */
-export const SESSION_FORM_URL = '';
+export const SESSION_FORM_URL: string = SITIO.enlaces.formularioSesion;
 
 /**
  * Identificador de medición de Google Analytics 4 (formato G-XXXXXXXXXX).
@@ -84,26 +87,24 @@ export const SESSION_FORM_URL = '';
  * Es público por diseño: viaja en el HTML y no es un secreto. Déjalo vacío
  * para desactivar la analítica por completo; el banner tampoco aparecerá.
  */
-export const GA_MEASUREMENT_ID = 'G-TQV1GV9NDB';
+export const GA_MEASUREMENT_ID: string = SITIO.analytics;
 
 /** Manual de Política de Tratamiento de Datos Personales de la Universidad. */
-export const POLITICA_DATOS_URL =
-  'https://secretariageneral.uniandes.edu.co/images/documents/Manual-Politica-Tratamiento-Datos-Personales-2020-Uniandes.pdf';
+export const POLITICA_DATOS_URL = SITIO.enlaces.politicaDatos;
 
 /** Portal institucional de uso de datos personales. */
-export const PORTAL_DATOS_URL = 'https://usodedatospersonales.uniandes.edu.co/es/';
+export const PORTAL_DATOS_URL = SITIO.enlaces.portalDatos;
 
 /** Buzón del semillero. */
-export const EMAIL_RECIPIENT = 'semillero_marketing_uniandes@uniandes.onmicrosoft.com';
+export const EMAIL_RECIPIENT = SITIO.contacto.correo;
 
 /** Ranking QS por materia en Marketing. Se edita en sessions.json. */
 export const QS_RANKING_URL = datos.ranking.url;
 
 /** Facultad de Administración: a dónde lleva su logo en el header y el footer. */
-export const FACULTAD_URL = 'https://administracion.uniandes.edu.co/programas/pregrados/';
+export const FACULTAD_URL = SITIO.enlaces.facultad;
 
-export const AREA_URL =
-  'https://administracion.uniandes.edu.co/profesores/areas-academicas/mercadeo/';
+export const AREA_URL = SITIO.enlaces.area;
 
 /**
  * Marketing and Creativity Club (MACC): el grupo estudiantil de mercadeo de la

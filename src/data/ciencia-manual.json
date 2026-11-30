@@ -1,0 +1,816 @@
+{
+  "_instrucciones": "Criterio editorial sobre las publicaciones de cada profesor. ciencia.json lo genera OpenAlex y no se edita; aquí se corrige. 'ocultar': obras (por id de OpenAlex W…, DOI o título; el título sigue sirviendo si OpenAlex cambia el id) mal atribuidas o que no deben mostrarse. 'destacadas': hasta tres ids (W…) en el orden en que deben aparecer; si se deja vacío, se muestran las tres más citadas. 'extras': publicaciones o conferencias que OpenAlex no tiene, con { titulo, anio, tipo (articulo | libro | conferencia | editorial), revista (o evento), url, autores [lista] }. El id W… de cada obra aparece en su enlace a OpenAlex. 'corregir': arreglos a una obra de OpenAlex por su id, DOI o título, por ejemplo { \"<título>\": { \"revista\": \"Journal of International Business Studies\" } } cuando OpenAlex trae el repositorio en vez de la revista. Si una conferencia de 'extras' también está en OpenAlex como ponencia o actas, se muestra una sola vez, con los datos de 'extras'. 'aceptar': obras que la actualización retuvo por ser más antiguas que todo lo revisado del profesor y que sí son suyas (por id, DOI o título). Una obra de 'extras' sin 'url' (ni 'doi') no se publica: cada una necesita un enlace donde comprobarla.",
+  "profesores": {
+    "felipe-reinoso-carvalho": {
+      "ocultar": [],
+      "destacadas": [],
+      "extras": [
+        {
+          "titulo": "Crossmodal Correspondences in Marketing: State-of-the-Art and Research Agenda",
+          "anio": 2025,
+          "tipo": "conferencia",
+          "revista": "AMS Annual Conference 2025, Montréal",
+          "autores": [
+            "Lina M. Ceballos",
+            "Juan Camilo Giraldo-Aristizábal",
+            "Felipe Reinoso-Carvalho",
+            "Carlos Velasco"
+          ],
+          "url": "https://easychair.org/smart-program/2025AMSAC/"
+        },
+        {
+          "titulo": "The Future of Sensory Marketing: Expanding Costumer Experiences Through Advanced Technologies",
+          "anio": 2025,
+          "tipo": "conferencia",
+          "revista": "AMS Annual Conference 2025, Montréal",
+          "autores": [
+            "Lina M. Ceballos",
+            "Juan Camilo Giraldo-Aristizábal",
+            "Felipe Reinoso-Carvalho",
+            "Carlos Velasco"
+          ],
+          "url": "https://easychair.org/smart-program/2025AMSAC/"
+        },
+        {
+          "titulo": "Soundscaping sustainability: Aligning sounds with sensory and affective descriptors",
+          "anio": 2024,
+          "tipo": "conferencia",
+          "revista": "Eurosense 2024: 11th Conference on Sensory and Consumer Research",
+          "autores": [
+            "B. Rodríguez",
+            "F. Reinoso-Carvalho",
+            "L. H. Reyes",
+            "D. Guedes",
+            "M. Prada",
+            "M. V. Garrido",
+            "J. Graça"
+          ]
+        },
+        {
+          "titulo": "Crickets for picnic? Nature sensory cues for tastier insect foods",
+          "anio": 2023,
+          "tipo": "conferencia",
+          "revista": "15th Pangborn Sensory Science Symposium",
+          "autores": [
+            "D. Marquis",
+            "F. Reinoso-Carvalho",
+            "R. Deliza",
+            "G. Pantin-Sohier"
+          ]
+        },
+        {
+          "titulo": "How sensory experiences influence cosmetics success?",
+          "anio": 2023,
+          "tipo": "conferencia",
+          "revista": "15th Pangborn Sensory Science Symposium",
+          "autores": [
+            "Felipe Reinoso-Carvalho"
+          ]
+        },
+        {
+          "titulo": "A multisensory experience for mindfulness: Using technology to connect",
+          "anio": 2023,
+          "tipo": "conferencia",
+          "revista": "18th European Congress of Psychology",
+          "autores": [
+            "C. Finck",
+            "A. Ávila",
+            "F. Reinoso-Carvalho",
+            "V. Andonova",
+            "H. Susana",
+            "D. Shambo"
+          ]
+        },
+        {
+          "titulo": "Does the appearance of packaging influences consumers’ expectations of dietary food in e-commerce?",
+          "anio": 2021,
+          "tipo": "conferencia",
+          "revista": "XVIII Convegno Annuale della Società Italiana Marketing",
+          "autores": [
+            "R. Campo",
+            "F. Reinoso-Carvalho",
+            "M. De Luca",
+            "O. Trio"
+          ]
+        },
+        {
+          "titulo": "Crossmodal associations between audition and taste: a systematic review",
+          "anio": 2021,
+          "tipo": "conferencia",
+          "revista": "14th Pangborn Sensory Science Symposium",
+          "autores": []
+        },
+        {
+          "titulo": "Culture and Communication for a Wellbeing-Oriented Food Marketing Strategy",
+          "anio": 2020,
+          "tipo": "conferencia",
+          "revista": "45th Annual Macromarketing Conference, Bogotá",
+          "autores": [
+            "L. R. Hernández",
+            "F. Reinoso-Carvalho",
+            "R. Campo",
+            "A. Barrios-Fajardo"
+          ],
+          "url": "https://ricerca.uniba.it/handle/11586/307013"
+        },
+        {
+          "titulo": "Comunicando sabores a través del sonido",
+          "anio": 2018,
+          "tipo": "conferencia",
+          "revista": "III Congreso Internacional de Mercadeo y Logística, Universidad de La Sabana",
+          "autores": [
+            "F. Reinoso-Carvalho"
+          ]
+        },
+        {
+          "titulo": "Comunicando a través de los sentidos",
+          "anio": 2018,
+          "tipo": "conferencia",
+          "revista": "4to Congreso Internacional de Marketing, UDLA, Ecuador",
+          "autores": [
+            "F. Reinoso-Carvalho"
+          ]
+        },
+        {
+          "titulo": "Gastrosónica y prácticas creativas Quimio-sensoriales",
+          "anio": 2026,
+          "tipo": "conferencia",
+          "revista": "GIM 2026",
+          "url": "https://docs.google.com/spreadsheets/d/1_aITH-hdYrhETEbn4aqQiLZ6MbwayUPbj4ErZX_y0IE/edit#gid=0",
+          "autores": [
+            "F. Reinoso-Carvalho",
+            "B. Mesz"
+          ]
+        },
+        {
+          "titulo": "Investigating sound seasoning effects on wine-cheese pairing: a winebar consumer behavior study",
+          "anio": 2026,
+          "tipo": "conferencia",
+          "revista": "IGLS 2026 (Food Dynamics)",
+          "url": "http://fooddynamics.org/program/Program_Igls_2026_Table_120126.pdf",
+          "autores": [
+            "J. Marinzeck",
+            "de Almeida",
+            "F. Reinoso-Carvalho",
+            "F. Bizarrias"
+          ]
+        },
+        {
+          "titulo": "Multisensory stimuli in sustainable digital customer experience: evidence from the fashion sector",
+          "anio": 2026,
+          "tipo": "conferencia",
+          "revista": "Business Association of Latin American Studies (BALAS) 2026",
+          "url": "https://balas.org/balas2026",
+          "autores": [
+            "L. Carvajal",
+            "F. Reinoso-Carvalho",
+            "J. Duque"
+          ]
+        },
+        {
+          "titulo": "Sensory-Driven Digital Adoption in the Corporate Sector: A Strategic Marketing Approach in Latin America",
+          "anio": 2026,
+          "tipo": "conferencia",
+          "revista": "BALAS 2026 Annual Conference",
+          "url": "https://www.balas.org/balas2026",
+          "autores": [
+            "A. Cárdenas Ramos",
+            "F. Reinoso-Carvalho"
+          ]
+        },
+        {
+          "titulo": "A dimensão amargo-doce nas atividades criativas gastrossônicas: Um estudo de caso utilizando a ecologia SoundSphere",
+          "anio": 2025,
+          "tipo": "conferencia",
+          "revista": "SIMA – Simpósio Internacional de Música na Amazônia",
+          "url": "https://sima2025.plateia.ufg.br/",
+          "autores": [
+            "F. Reinoso-Carvalho"
+          ]
+        },
+        {
+          "titulo": "Investigación musical aplicada en Colombia",
+          "anio": 2025,
+          "tipo": "conferencia",
+          "revista": "SIMA – Simpósio Internacional de Música na Amazônia",
+          "url": "https://sima2025.plateia.ufg.br/",
+          "autores": [
+            "F. Reinoso-Carvalho"
+          ]
+        }
+      ],
+      "corregir": {
+        "Does cute packaging influence the perception of consumers of insect-based products?": {
+          "revista": "Proceedings of 14 SLACA - Latin American Symposium on Food Science (online)",
+          "url": "https://hal.science/hal-04144787"
+        },
+        "Effect of insect-based products packaging design on consumers' emotional perceptions: across-cultural approach": {
+          "revista": "Sustainable Sensory Science (online)",
+          "url": "https://hal.science/hal-04144899"
+        },
+        "Elles sont « fun » et bonnes pour la santé mes chips aux insectes ? Influence du packaging fantaisiste et des signaux informationnels sur la perception des consommateurs": {
+          "revista": "Marketing et Hospitalité : Entre authenticité et exigences de durabilité, Tunis",
+          "url": "https://hal.science/hal-04144715"
+        }
+      }
+    },
+    "fabian-ruiz-lombana": {
+      "ocultar": [],
+      "destacadas": [],
+      "extras": []
+    },
+    "oscar-naranjo-del-giudice": {
+      "ocultar": [],
+      "destacadas": [],
+      "extras": [
+        {
+          "titulo": "Reconfiguring the Nightlife Service Ecosystem: Conditions for Safety, Inclusion, and Sustainability",
+          "anio": 2026,
+          "tipo": "conferencia",
+          "revista": "AMA SERVSIG Conference 2026, Braga",
+          "autores": [
+            "Oscar Naranjo Del Giudice",
+            "Juan Sebastián Gonzalés Muñoz",
+            "Camilo Andrés Rojas Contreras"
+          ],
+          "url": "https://servsig2026.eeg.uminho.pt/wp-content/uploads/2026/06/SERVSIG2026_Conference-Program.pdf"
+        },
+        {
+          "titulo": "Constrained risk rationalization: How economically vulnerable consumers justify counterfeit purchases in Colombia's informal markets",
+          "anio": 2026,
+          "tipo": "conferencia",
+          "revista": "AMA SERVSIG Conference 2026, Braga",
+          "autores": [
+            "Mark Rosenbaum",
+            "Diana Arcila-Perdomo",
+            "Oscar Naranjo Del Giudice"
+          ],
+          "url": "https://servsig2026.eeg.uminho.pt/wp-content/uploads/2026/06/SERVSIG2026_Conference-Program.pdf"
+        },
+        {
+          "titulo": "Venezuelan Refuges Ethical Tensions in the Informal Service Economy in Colombia",
+          "anio": 2024,
+          "tipo": "conferencia",
+          "revista": "13th AMA SERVSIG Conference, Bordeaux",
+          "autores": [
+            "Sertan Kabadayi",
+            "Oscar Naranjo Del Giudice"
+          ],
+          "url": "https://13thservsig.eventsadmin.com/Content/UPLOADS/915/SERVSIG%202024%20booklet%20%28updated%29.pdf"
+        },
+        {
+          "titulo": "Socially unacceptable services as heterotopias",
+          "anio": 2024,
+          "tipo": "conferencia",
+          "revista": "13th AMA SERVSIG Conference, Bordeaux",
+          "autores": [
+            "Oscar Naranjo Del Giudice",
+            "Barrios",
+            "Rojas Gaviria"
+          ],
+          "url": "https://13thservsig.eventsadmin.com/Content/UPLOADS/915/SERVSIG%202024%20booklet%20%28updated%29.pdf"
+        },
+        {
+          "titulo": "Informal Service Economy: Motivations, attitudes and practices of informal entrepreneurs experiencing service exclusion",
+          "anio": 2022,
+          "tipo": "conferencia",
+          "revista": "17th International Research Symposium on Service Excellence in Management (QUIS), Valencia",
+          "autores": [
+            "Oscar Naranjo Del Giudice"
+          ]
+        },
+        {
+          "titulo": "Co-creation of Wellness in Sports Practices: Structured Abstract",
+          "anio": 2020,
+          "tipo": "conferencia",
+          "revista": "AMS Annual Conference 2020 (virtual)",
+          "autores": [
+            "Oscar Enrique Naranjo Del Giudice",
+            "Mario Giraldo Oliveros",
+            "Ricardo Gonzalez Ternera"
+          ],
+          "url": "https://easychair.org/smart-program/AMS2020/"
+        },
+        {
+          "titulo": "Co-creating Wellbeing through Sports Communities Practices",
+          "anio": 2018,
+          "tipo": "conferencia",
+          "revista": "2018 Global Marketing Conference, Tokyo",
+          "autores": [
+            "M. Giraldo",
+            "O. N. Del Giudice",
+            "N. Mercado-Caruso"
+          ],
+          "url": "https://db.koreascholar.com/Article/Detail/351876"
+        },
+        {
+          "titulo": "Colombia la evolución de una marca",
+          "anio": 2013,
+          "tipo": "conferencia",
+          "revista": "Simposio Internacional de Marketing (Turismo y Negocios), Villahermosa",
+          "autores": [
+            "Oscar Naranjo Del Giudice"
+          ]
+        },
+        {
+          "titulo": "Servicios transformativos: dignificando el servir",
+          "anio": 2024,
+          "tipo": "libro",
+          "revista": "Ediciones Universidad Simón Bolívar",
+          "url": "https://bonga.unisimon.edu.co/items/23224363-7a19-4ac8-8437-9fff134e7a09",
+          "autores": [
+            "Oscar Naranjo Del Giudice"
+          ]
+        },
+        {
+          "titulo": "Responsabilidad Social Empresarial (RSE) en medianas empresas del departamento del Atlántico, Colombia",
+          "anio": 2018,
+          "tipo": "articulo",
+          "revista": "Revista Venezolana de Gerencia",
+          "url": "https://www.redalyc.org/journal/290/29058776008/29058776008.pdf",
+          "autores": [
+            "Rodrigo Naranjo Arango",
+            "Nohora Mercado-Caruso",
+            "Oscar Naranjo Del Giudice",
+            "Mario Eduardo Giraldo Oliveros"
+          ]
+        }
+      ]
+    },
+    "aniket-sengupta": {
+      "ocultar": [],
+      "destacadas": [],
+      "extras": [
+        {
+          "titulo": "When Brands Feel Human: Effects on Trust and Chatbot Experience in Global Markets",
+          "anio": 2026,
+          "tipo": "conferencia",
+          "revista": "2026 AMA Global Conference (AMA Global Marketing SIG), Nice",
+          "autores": [
+            "Camilo Andrés Rojas Contreras",
+            "Aniket Sengupta"
+          ]
+        },
+        {
+          "titulo": "When Luxury Turns Vegan: Coolness and Conversation",
+          "anio": 2026,
+          "tipo": "conferencia",
+          "revista": "",
+          "autores": [
+            "Aniket Sengupta"
+          ]
+        },
+        {
+          "titulo": "A Quantitative Study of the Adoption of Artificial Intelligence in Colombia’s Coffee Industry",
+          "anio": 2026,
+          "tipo": "conferencia",
+          "revista": "3rd International Conference on Resilience and Sustainable Regions (ICRSR 2026)",
+          "autores": [
+            "Glyn Atwal",
+            "Aniket Sengupta",
+            "Douglas Bryson"
+          ],
+          "url": "https://icrsr.ips.pt/program/"
+        },
+        {
+          "titulo": "Fashioning the Future: Vegan Leather, Coolness, and Gen Z",
+          "anio": 2025,
+          "tipo": "conferencia",
+          "revista": "",
+          "autores": [
+            "Aniket Sengupta"
+          ]
+        },
+        {
+          "titulo": "Structuring mechanisms in consumers’ responses to augmented reality-based technologies in retailing",
+          "anio": 2023,
+          "tipo": "conferencia",
+          "revista": "EMAC 2023 Annual Conference",
+          "autores": [
+            "Aniket Sengupta",
+            "Lanlan Cao",
+            "Uma Jaidev"
+          ],
+          "url": "https://proceedings.emac-online.org/"
+        },
+        {
+          "titulo": "Value Creation of Business Intelligence and Analytics in Retailing",
+          "anio": 2019,
+          "tipo": "conferencia",
+          "revista": "EMAC 2019 Annual Conference",
+          "autores": [
+            "Aniket Sengupta",
+            "Lanlan Cao"
+          ],
+          "url": "https://proceedings.emac-online.org/"
+        }
+      ]
+    },
+    "camilo-rojas-contreras": {
+      "ocultar": [],
+      "destacadas": [],
+      "extras": [
+        {
+          "titulo": "When Brands Feel Human: Effects on Trust and Chatbot Experience in Global Markets",
+          "anio": 2026,
+          "tipo": "conferencia",
+          "revista": "2026 AMA Global Conference (AMA Global Marketing SIG), Nice",
+          "autores": [
+            "Camilo Andrés Rojas Contreras",
+            "Aniket Sengupta"
+          ]
+        },
+        {
+          "titulo": "Reconfiguring the Nightlife Service Ecosystem: Conditions for Safety, Inclusion, and Sustainability",
+          "anio": 2026,
+          "tipo": "conferencia",
+          "revista": "AMA SERVSIG Conference 2026, Braga",
+          "autores": [
+            "Oscar Naranjo Del Giudice",
+            "Juan Sebastián Gonzalés Muñoz",
+            "Camilo Andrés Rojas Contreras"
+          ],
+          "url": "https://servsig2026.eeg.uminho.pt/wp-content/uploads/2026/06/SERVSIG2026_Conference-Program.pdf"
+        },
+        {
+          "titulo": "Building the Machine in our Own Image: The Role of Brand Anthropomorphism in Cognitive Relationships and User Conversational Agent Experiences",
+          "anio": 2026,
+          "tipo": "conferencia",
+          "revista": "27th AMS World Marketing Congress, Vilnius",
+          "autores": [
+            "Camilo Andrés Rojas-Contreras",
+            "Pierre Valette-Florence"
+          ],
+          "url": "https://easychair.org/smart-program/AMSWMC2026/"
+        },
+        {
+          "titulo": "Machine Learning and Language Models Applications in Marketing Research: A Dual-Method Analysis of Brand-Chatbot Interactions",
+          "anio": 2025,
+          "tipo": "conferencia",
+          "revista": "AMS Annual Conference 2025, Montréal",
+          "autores": [
+            "Camilo Andrés R. Contreras",
+            "Pierre Valette-Florence"
+          ],
+          "url": "https://easychair.org/smart-program/2025AMSAC/"
+        },
+        {
+          "titulo": "Determinants of Value Co-Creation and Brand Loyalty in Digital Markets: A Large-Scale Study of Latin American E-Commerce",
+          "anio": 2025,
+          "tipo": "conferencia",
+          "revista": "AMS Annual Conference 2025, Montréal",
+          "autores": [
+            "Edison Jair Duque Oliva",
+            "Camilo Andrés R. Contreras"
+          ],
+          "url": "https://easychair.org/smart-program/2025AMSAC/"
+        },
+        {
+          "titulo": "Empowering Marketing Research: Harnessing the Power of Language Models and Machine Learning in Two Studies. An abstract",
+          "anio": 2024,
+          "tipo": "conferencia",
+          "revista": "25th AMS World Marketing Congress, Mauritius",
+          "autores": [
+            "Camilo Andrés Contreras",
+            "Pierre Valette-Florence"
+          ],
+          "url": "https://easychair.org/smart-program/AMSWMC25/"
+        },
+        {
+          "titulo": "Fostering Collaboration: Exploring Drivers of Value Co-Creation and Loyalty in Latin American E-commerce Markets: An Abstract",
+          "anio": 2024,
+          "tipo": "conferencia",
+          "revista": "25th AMS World Marketing Congress, Mauritius",
+          "autores": [
+            "Edison Jair Duque-Oliva",
+            "Camilo Andrés Contreras"
+          ],
+          "url": "https://easychair.org/smart-program/AMSWMC25/"
+        },
+        {
+          "titulo": "Customer Experience (CX) Research on Intelligent Conversational Agents. A machine learning Study",
+          "anio": 2022,
+          "tipo": "conferencia",
+          "revista": "ACR Latin America Conference 2022",
+          "autores": [
+            "C. R. Contreras",
+            "P. Valette-Florence"
+          ]
+        },
+        {
+          "titulo": "Relación entre involucramiento y personalidad de la marca, una revisión crítica",
+          "anio": 2014,
+          "tipo": "conferencia",
+          "revista": "XLIX Asamblea Anual CLADEA",
+          "autores": [
+            "C. A. Rojas",
+            "J. S. Lara"
+          ],
+          "url": "https://easychair.org/smart-program/CLADEA-2014/2014-09-05.html"
+        },
+        {
+          "titulo": "Relación entre Involucramiento e Personalidad de la Marca, una Revisión Crítica",
+          "anio": 2014,
+          "tipo": "conferencia",
+          "revista": "EnANPAD 2014",
+          "autores": [
+            "C. A. Rojas-Contreras",
+            "J. S. Lara-Rodríguez"
+          ]
+        }
+      ],
+      "corregir": {
+        "A Study Around the Effect of Influencer Endorsement on Sustainable Luxury Brand Charisma": {
+          "revista": "2023 Academy of Marketing Science (AMS) Annual Conference, New Orleans",
+          "url": "https://hal.science/hal-04207997"
+        },
+        "A Multi-Method Study on ICAs User Experiences and Brand Relationships: An Abstract": {
+          "revista": "2023 Academy of Marketing Science (AMS) Annual Conference, New Orleans",
+          "url": "https://hal.science/hal-04207995"
+        },
+        "Brands And Chatbots: An Overview Using Machine Learning": {
+          "revista": "Society for Marketing Advances, 2021, Orlando",
+          "url": "https://hal.science/hal-04153038"
+        },
+        "Les nouvelles égéries du luxe durable : Quels effets des influenceurs sur le charisme des marques de luxe ?": {
+          "revista": "39ème Congrès International de l'Association Française du Marketing, Vannes",
+          "url": "https://hal.science/hal-04133985"
+        },
+        "Cultural Influences on Brand Bonds: Exploring Brand Relationships Drivers and Forms in Latin America": {
+          "revista": "Cross Cultural Research Conference 2023, Ciudad de Panamá",
+          "url": "https://hal.science/hal-04571452"
+        }
+      },
+      "aceptar": [
+        "BPO&O COMO ESTRATEGIA DE ASOCIACIÓN PARA EL DESARROLLO DE MIPYMES, (CASO AGROINDUSTRIA EN EL DEPARTAMENTO DE BOYACÁ)",
+        "Organizational evolution: socio-biological basis for understanding the metaphor"
+      ]
+    },
+    "andres-barrios-fajardo": {
+      "ocultar": [
+        "Tellez f. La sexualidad del feminismo. Bogota, carlos valencia editores, 1987, 124 p"
+      ],
+      "destacadas": [],
+      "extras": [
+        {
+          "titulo": "Civil Society Constructive Engagement for Peacebuilding: \"The Third Agreement\" Coffee Brand",
+          "anio": 2025,
+          "tipo": "conferencia",
+          "revista": "50th Annual Macromarketing Conference, Rio de Janeiro",
+          "autores": [
+            "Héctor Erlendi Godoy Hernández",
+            "Andrés Barrios"
+          ],
+          "url": "https://iag.puc-rio.br/wp-content/uploads/2025/06/Detailed-2025-Macromarketing-Conference-Program-June_18_2025.pdf"
+        },
+        {
+          "titulo": "Microfranchises for war victims and victimizers' social and economic (re)integration",
+          "anio": 2025,
+          "tipo": "conferencia",
+          "revista": "50th Annual Macromarketing Conference, Rio de Janeiro",
+          "autores": [
+            "Andrés Barrios",
+            "Adriano Cano-Cuervo"
+          ],
+          "url": "https://iag.puc-rio.br/wp-content/uploads/2025/06/Detailed-2025-Macromarketing-Conference-Program-June_18_2025.pdf"
+        },
+        {
+          "titulo": "Unconventional Contexts for Macromarketing Research: Insights from Colombia",
+          "anio": 2025,
+          "tipo": "conferencia",
+          "revista": "50th Annual Macromarketing Conference, Rio de Janeiro",
+          "autores": [
+            "Andrés Barrios Fajardo"
+          ],
+          "url": "https://iag.puc-rio.br/wp-content/uploads/2025/06/Detailed-2025-Macromarketing-Conference-Program-June_18_2025.pdf"
+        },
+        {
+          "titulo": "\"The Third Agreement\": Coffee Markets as a Mechanism to Institutionalize Peace in Colombian Regions",
+          "anio": 2024,
+          "tipo": "conferencia",
+          "revista": "49th Annual Macromarketing Conference, Helsinki",
+          "autores": [
+            "Héctor Erlendi Godoy Hernández",
+            "Andrés Alberto Barrios Fajardo"
+          ],
+          "url": "https://www.helsinki.fi/assets/drupal/2024-06/Macro24_Programme.pdf"
+        },
+        {
+          "titulo": "Beyond the Standard: The Impact of Mannequin Body Diversity on Brand Performance",
+          "anio": 2024,
+          "tipo": "conferencia",
+          "revista": "ACR 2024 North American Conference, Paris (working paper)",
+          "autores": [
+            "Spencer Ross",
+            "Andrés Barrios"
+          ],
+          "url": "https://acrwebsite.org/wp-content/uploads/2024/09/ACR-2024-Final-Program.pdf"
+        },
+        {
+          "titulo": "Social Conflicts and Market Dynamics: An Overview",
+          "anio": 2023,
+          "tipo": "conferencia",
+          "revista": "48th Annual Macromarketing Conference, Seattle",
+          "autores": [
+            "Andrés Barrios",
+            "Clifford J. Shultz"
+          ],
+          "url": "https://www.macromarketing.org/assets/proceedings/2023-macromarketing-proceedings.pdf"
+        },
+        {
+          "titulo": "Voting with Your Wallet: On the Relationship between Political Ideology and Global Brand Performance",
+          "anio": 2023,
+          "tipo": "conferencia",
+          "revista": "2023 Global Marketing Conference, Seoul",
+          "autores": [
+            "Timo Mandler",
+            "Burcu Sezen",
+            "Andres Alberto Barrios Fajardo",
+            "Jieke Chen"
+          ],
+          "url": "https://easychair.org/smart-program/2023GMC/"
+        },
+        {
+          "titulo": "Marketing to End War, Create Peace, and Enhance Sustainable Well-Being",
+          "anio": 2022,
+          "tipo": "conferencia",
+          "revista": "2022 AMA Summer Academic Conference, Chicago",
+          "autores": [
+            "Cliff Shultz",
+            "Jose Rosa",
+            "Alan Malter",
+            "Andres Barrios",
+            "June N. P. Francis",
+            "Dominic Chai",
+            "Nicholas Santos"
+          ],
+          "url": "https://www.proceedings.com/content/067/067519webtoc.pdf"
+        },
+        {
+          "titulo": "Culture and Communication for a Wellbeing-Oriented Food Marketing Strategy",
+          "anio": 2020,
+          "tipo": "conferencia",
+          "revista": "45th Annual Macromarketing Conference, Bogotá",
+          "autores": [
+            "L. R. Hernández",
+            "F. Reinoso-Carvalho",
+            "R. Campo",
+            "A. Barrios-Fajardo"
+          ],
+          "url": "https://ricerca.uniba.it/handle/11586/307013"
+        },
+        {
+          "titulo": "An Evolving Humanitarian Business Model for Emerging Markets and Refugees: New Conceptualizations and Data from the Field",
+          "anio": 2018,
+          "tipo": "conferencia",
+          "revista": "GSOM Emerging Markets Conference 2018",
+          "autores": [
+            "A. Krasnikov",
+            "C. Shultz",
+            "A. Barrios"
+          ]
+        },
+        {
+          "titulo": "Sustainability in subsistence marketplaces, a community challenge",
+          "anio": 2017,
+          "tipo": "conferencia",
+          "revista": "ACR Latin America Conference 2017, Cali",
+          "autores": [
+            "A. Barrios",
+            "S. Camacho"
+          ],
+          "url": "https://acr.memberclicks.net/assets/docs/LAACRVol4.pdf"
+        },
+        {
+          "titulo": "Social Ties and Improved Well-Being: the Role of Wikimujeres in Colombian Women’s Business Development",
+          "anio": 2017,
+          "tipo": "conferencia",
+          "revista": "ACR Latin America Conference 2017, Cali",
+          "autores": [
+            "S. Camacho",
+            "A. Barrios"
+          ],
+          "url": "https://acr.memberclicks.net/assets/docs/LAACRVol4.pdf"
+        },
+        {
+          "titulo": "Inclusive Food Distribution Network At Subsistence Markets: Kiteiras Project Research Experience",
+          "anio": 2017,
+          "tipo": "conferencia",
+          "revista": "ACR Latin America Conference 2017, Cali",
+          "autores": [
+            "M. Ferreira Santos",
+            "A. Barrios"
+          ],
+          "url": "https://acr.memberclicks.net/assets/docs/LAACRVol4.pdf"
+        },
+        {
+          "titulo": "Structured Abstract: Cinematographic Strategy for Promoting Environmentally Friendly Behaviors",
+          "anio": 2016,
+          "tipo": "conferencia",
+          "revista": "AMS Annual Conference 2016, Orlando",
+          "autores": [
+            "Andres Barrios",
+            "Philip Grant",
+            "Claudia Arias"
+          ],
+          "url": "https://easychair.org/smart-program/AMS44/"
+        },
+        {
+          "titulo": "“Tell Me Who You Are, and I Will Show You What You Get”-the Use of Individuals’ Identity for Information Technology Customization",
+          "anio": 2016,
+          "tipo": "conferencia",
+          "revista": "International Conference on HCI in Business, Government, and Organizations",
+          "autores": [
+            "S. Camacho",
+            "A. Barrios"
+          ],
+          "url": "https://doi.org/10.1007/978-3-319-39396-4_34"
+        },
+        {
+          "titulo": "Businesses as Boundary Objects for Post-war Reconciliation",
+          "anio": 2015,
+          "tipo": "conferencia",
+          "revista": "Annual Macromarketing Conference 2015",
+          "autores": [
+            "A. B. Fajardo",
+            "J. C. Montes"
+          ]
+        },
+        {
+          "titulo": "Conflict and controversy in market systems around contestable human brands",
+          "anio": 2015,
+          "tipo": "conferencia",
+          "revista": "Consumer Culture Theory Conference 2015, Arkansas",
+          "autores": [
+            "Andrés Barrios"
+          ]
+        },
+        {
+          "titulo": "Communal strategies to countervail stigma experiences",
+          "anio": 2014,
+          "tipo": "conferencia",
+          "revista": "AMA Marketing and Public Policy Conference 2014, Boston",
+          "autores": [
+            "Andrés Barrios"
+          ]
+        },
+        {
+          "titulo": "Escaping poverty: Life aspirations and hope dialectics in a subsistence entrepreneurship program",
+          "anio": 2014,
+          "tipo": "conferencia",
+          "revista": "Fifth Subsistence Marketplaces Conference, Urbana-Champaign",
+          "autores": [
+            "Andrés Barrios"
+          ]
+        },
+        {
+          "titulo": "Possessing in a restricted consumption context",
+          "anio": 2013,
+          "tipo": "conferencia",
+          "revista": "Consumer Culture Theory Conference 2013, Tucson",
+          "autores": [
+            "Andrés Barrios"
+          ]
+        },
+        {
+          "titulo": "University quality: Rankings, categories and public policy in a dynamic context",
+          "anio": 2013,
+          "tipo": "conferencia",
+          "revista": "5th International Conference on Education and New Learning, Barcelona",
+          "autores": [
+            "R. D. Paredes",
+            "C. Valdivia",
+            "A. Barrios"
+          ],
+          "url": "https://library.iated.org/view/PAREDES2013UNI"
+        },
+        {
+          "titulo": "Countervailing the Effects of Poverty: Individual and Collective Strategies among Impoverished Consumers for Sustainable Well-Being",
+          "anio": 2012,
+          "tipo": "conferencia",
+          "revista": "ACR North American Conference 2012, Vancouver",
+          "autores": [
+            "F. Mwiti",
+            "A. Barrios"
+          ]
+        },
+        {
+          "titulo": "Using consumption practices to countervail stigma experiences and transform self-identity among the homeless",
+          "anio": 2012,
+          "tipo": "conferencia",
+          "revista": "ACR North American Conference",
+          "autores": [
+            "A. Barrios",
+            "C. Blocker"
+          ]
+        }
+      ],
+      "corregir": {
+        "The political divide: Consumers’ political ideology influences the effectiveness of global brand positioning strategies": {
+          "revista": "Journal of International Business Studies",
+          "url": "https://eprints.whiterose.ac.uk/id/eprint/245961/"
+        }
+      }
+    }
+  }
+}

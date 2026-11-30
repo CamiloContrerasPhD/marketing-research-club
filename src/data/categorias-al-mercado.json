@@ -1,0 +1,13 @@
+{
+  "_instrucciones": "Tipos de aparición del lado 'Al mercado'. La columna 'categoria' de al-mercado.csv debe usar uno de estos 'id'. 'etiqueta' es lo que se lee en el sitio; 'acento' es un color de src/config/marca.json (blue, blue-deep, blue-light, blue-ink, blue-mist, yellow, yellow-deep, orange, orange-deep). 'icono' es un nombre de lucide.dev ya registrado en src/components/al-mercado/iconos.ts. 'visible': false oculta toda la categoría. El orden de esta lista es el orden de los filtros.",
+  "categorias": [
+    { "id": "columna", "etiqueta": "Columnas", "singular": "Columna", "descripcion": "Columnas y artículos firmados por el profesor", "acento": "blue-deep", "icono": "PenLine", "visible": true },
+    { "id": "prensa", "etiqueta": "En prensa", "singular": "En prensa", "descripcion": "Notas donde el profesor es fuente experta o es mencionado", "acento": "blue", "icono": "Newspaper", "visible": true },
+    { "id": "al-aire", "etiqueta": "Al aire", "singular": "Al aire", "descripcion": "Podcast, radio, televisión, entrevistas y charlas TEDx", "acento": "blue-light", "icono": "Mic", "visible": true },
+    { "id": "escenarios", "etiqueta": "Escenarios", "singular": "Escenario", "descripcion": "Conferencias y eventos de la industria", "acento": "orange", "icono": "Presentation", "visible": true },
+    { "id": "comunidad", "etiqueta": "Comunidad", "singular": "Comunidad", "descripcion": "Documentales, exposiciones y proyectos con comunidades", "acento": "yellow", "icono": "Users", "visible": true },
+    { "id": "uniandes", "etiqueta": "Desde Los Andes", "singular": "Desde Los Andes", "descripcion": "Divulgación en los canales de la Universidad y la Facultad", "acento": "blue-mist", "icono": "GraduationCap", "visible": true },
+    { "id": "canal-propio", "etiqueta": "Canal propio", "singular": "Canal propio", "descripcion": "Sitios, canales y series del propio profesor", "acento": "yellow-deep", "icono": "Radio", "visible": true },
+    { "id": "reconocimiento", "etiqueta": "Reconocimientos", "singular": "Reconocimiento", "descripcion": "Distinciones y roles editoriales", "acento": "orange-deep", "icono": "Award", "visible": true }
+  ]
+}

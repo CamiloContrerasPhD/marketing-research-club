@@ -41,6 +41,19 @@ export function guardarConsentimiento(valor: Exclude<Consentimiento, null>) {
 let yaCargado = false;
 
 /**
+ * gtag.js solo procesa objetos `arguments`, no arreglos: con un arreglo
+ * (lo que hacía la versión anterior con `...args`) los eventos se ignoran
+ * en silencio. Por eso se usa `arguments` explícitamente.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function gtag(..._args: unknown[]) {
+  // eslint-disable-next-line prefer-rest-params
+  window.dataLayer.push(arguments);
+}
+/** Última dirección registrada, para no contar dos veces la misma vista. */
+let ultimaVista = '';
+
+/**
  * Inyecta gtag.js y envía la primera vista de página.
  *
  * Es idempotente: llamarla dos veces no duplica el script ni los eventos.
@@ -58,16 +71,27 @@ export function activarAnalitica() {
   // gtag opera sobre este arreglo global; se llena antes de que el script cargue
   // y la librería procesa la cola cuando termina de descargarse.
   window.dataLayer = window.dataLayer || [];
-  function gtag(...args: unknown[]) {
-    window.dataLayer.push(args);
-  }
 
+  ultimaVista = window.location.pathname;
   gtag('js', new Date());
   gtag('config', GA_MEASUREMENT_ID, {
-    // El sitio es una sola página con anclas: la vista se envía una vez.
+    // La primera vista sale aquí; las siguientes, con registrarVista().
     send_page_view: true,
     // Sin esto GA4 guarda la IP completa. Reducirla es buena práctica.
     anonymize_ip: true,
+  });
+}
+
+/**
+ * Registra el cambio de página dentro del sitio (no hay recarga, así que
+ * GA4 no lo ve solo). Sin consentimiento o sin analítica, no hace nada.
+ */
+export function registrarVista() {
+  if (!yaCargado || window.location.pathname === ultimaVista) return;
+  ultimaVista = window.location.pathname;
+  gtag('event', 'page_view', {
+    page_location: window.location.href,
+    page_title: document.title,
   });
 }
 

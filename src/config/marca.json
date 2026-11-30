@@ -1,0 +1,29 @@
+{
+  "_instrucciones": "Fuente única de la identidad visual. Lo leen tailwind.config.js (clases bg-mrc-*, text-mrc-*), el CSS (variables --mrc-*), el isotipo y el <head> de cada página. Para cambiar un color de marca se cambia aquí y se propaga a todo el sitio. Los nombres de las claves no se cambian: el código los usa.",
+  "colores": {
+    "blue": "#254291",
+    "blue-deep": "#192e64",
+    "blue-light": "#3b5fc4",
+    "blue-ink": "#0f1c3f",
+    "yellow": "#fdb600",
+    "yellow-deep": "#e6a800",
+    "orange": "#ff5d00",
+    "orange-deep": "#cc4a00",
+    "ink": "#2e2e2e",
+    "gray": "#6b6b6b",
+    "paper": "#ffffff",
+    "paper-alt": "#f4f6fb",
+    "blue-mist": "#c9d4ee"
+  },
+  "isotipo": {
+    "_nota": "Colores de las tres caras del isotipo [cara principal, cara central, cara lateral] en cada variante del manual.",
+    "principal": ["#3b5fc4", "#254291", "#192e64"],
+    "secundaria": ["#254291", "#ff5d00", "#fdb600"],
+    "blanco": ["#ffffff", "#ffffff", "#c9d4ee"]
+  },
+  "tipografia": {
+    "familia": "DM Sans",
+    "hojaDeEstilos": "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700;9..40,900&display=swap"
+  },
+  "colorNavegador": "#254291"
+}

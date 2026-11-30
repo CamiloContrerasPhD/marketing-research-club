@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 11 1,16 * *'
+  schedule:
+    - cron: '17 11 1,16 * *'
 
 permissions:
   contents: read
@@ -24,6 +28,14 @@ jobs:
           node-version: 20
       - run: npm install
       - run: node scripts/validar-sesiones.mjs
+      # Publicaciones de los profesores desde OpenAlex. Solo corre si existe el
+      # secreto OPENALEX_API_KEY (Settings → Secrets and variables → Actions).
+      # Si falla, el sitio se publica con las publicaciones ya guardadas.
+      - name: Actualizar publicaciones (OpenAlex)
+        run: node scripts/actualizar-ciencia.mjs
+        continue-on-error: true
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

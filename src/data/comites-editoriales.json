@@ -1,0 +1,100 @@
+{
+  "_instrucciones": [
+    "Cargos editoriales de los profesores, agrupados por revista. Se muestran en /profesores, en la sección de comités editoriales.",
+    "tipo: 'comite' para cargos permanentes (editor asociado, comité editorial); 'especial' para números especiales o temas de investigación editados como invitado.",
+    "Cada cargo necesita 'url': la página oficial del comité, la convocatoria o el editorial donde consta el cargo. Un cargo sin url no se publica.",
+    "profesor: el slug del profesor en profesores.json.",
+    "sjr: cuartil de la revista en Scimago (scimagojr.com) en la categoría más cercana a mercadeo, con el año del dato y el enlace a la ficha. Si la revista no está en Scimago, se omite 'sjr'.",
+    "Los nombres de revistas y de números especiales van en su idioma original."
+  ],
+  "revistas": [
+    {
+      "revista": "Journal of Service Management",
+      "editorial": "Emerald",
+      "tipo": "comite",
+      "sjr": { "cuartil": "Q1", "categoria": "Strategy and Management", "anio": 2025, "url": "https://www.scimagojr.com/journalsearch.php?q=19600157901&tip=sid" },
+      "cargos": [
+        { "profesor": "andres-barrios-fajardo", "rol": "Editor asociado", "url": "https://www.emerald.com/josm/pages/editorial-board" },
+        { "profesor": "oscar-naranjo-del-giudice", "rol": "Comité editorial de revisión", "url": "https://marketingheterotopias.com/oscar-naranjo-del-giudice/" }
+      ]
+    },
+    {
+      "revista": "Journal of Marketing Management",
+      "editorial": "Taylor & Francis",
+      "tipo": "comite",
+      "sjr": { "cuartil": "Q1", "categoria": "Marketing", "anio": 2025, "url": "https://www.scimagojr.com/journalsearch.php?q=19700187623&tip=sid" },
+      "cargos": [
+        { "profesor": "andres-barrios-fajardo", "rol": "Comité editorial", "url": "https://www.tandfonline.com/journals/rjmm20/about-this-journal#editorial-board" }
+      ]
+    },
+    {
+      "revista": "International Journal of Consumer Studies",
+      "editorial": "Wiley",
+      "tipo": "comite",
+      "sjr": { "cuartil": "Q1", "categoria": "Marketing", "anio": 2025, "url": "https://www.scimagojr.com/journalsearch.php?q=5700167235&tip=sid" },
+      "cargos": [
+        { "profesor": "felipe-reinoso-carvalho", "rol": "Comité editorial de revisión", "url": "https://onlinelibrary.wiley.com/page/journal/14706431/homepage/editorialboard.html" }
+      ]
+    },
+    {
+      "revista": "Journal of Macromarketing",
+      "editorial": "SAGE",
+      "tipo": "comite",
+      "sjr": { "cuartil": "Q2", "categoria": "Marketing", "anio": 2025, "url": "https://www.scimagojr.com/journalsearch.php?q=144958&tip=sid" },
+      "cargos": [
+        { "profesor": "andres-barrios-fajardo", "rol": "Editor asociado y comité de política editorial", "url": "https://journals.sagepub.com/editorial-board/JMK" }
+      ]
+    },
+    {
+      "revista": "Health Marketing Quarterly",
+      "editorial": "Taylor & Francis",
+      "tipo": "comite",
+      "sjr": { "cuartil": "Q3", "categoria": "Marketing", "anio": 2025, "url": "https://www.scimagojr.com/journalsearch.php?q=21300&tip=sid" },
+      "cargos": [
+        { "profesor": "oscar-naranjo-del-giudice", "rol": "Comité editorial", "url": "https://marketingheterotopias.com/oscar-naranjo-del-giudice/" }
+      ]
+    },
+    {
+      "revista": "Journal of Services Marketing",
+      "editorial": "Emerald",
+      "tipo": "especial",
+      "numero": "Service Complexities in Latin American Countries",
+      "sjr": { "cuartil": "Q1", "categoria": "Marketing", "anio": 2025, "url": "https://www.scimagojr.com/journalsearch.php?q=130049&tip=sid" },
+      "cargos": [
+        { "profesor": "andres-barrios-fajardo", "rol": "Editor invitado", "url": "https://emeraldgrouppublishing.com/calls-for-papers/service-complexities-latin-american-countries" },
+        { "profesor": "oscar-naranjo-del-giudice", "rol": "Editor invitado", "url": "https://emeraldgrouppublishing.com/calls-for-papers/service-complexities-latin-american-countries" }
+      ]
+    },
+    {
+      "revista": "Frontiers in Communication",
+      "editorial": "Frontiers",
+      "tipo": "especial",
+      "numero": "Sensory Interactions in Digital and Virtual Realities: New Frontiers for the User Experience",
+      "anio": 2024,
+      "sjr": { "cuartil": "Q2", "categoria": "Communication", "anio": 2025, "url": "https://www.scimagojr.com/journalsearch.php?q=21101061926&tip=sid" },
+      "cargos": [
+        { "profesor": "felipe-reinoso-carvalho", "rol": "Editor del tema de investigación", "url": "https://doi.org/10.3389/fcomm.2024.1412810" }
+      ]
+    },
+    {
+      "revista": "Multisensory Research",
+      "editorial": "Brill",
+      "tipo": "especial",
+      "numero": "Auditory Contributions to Food Perception and Consumer Behaviour",
+      "anio": 2019,
+      "sjr": { "cuartil": "Q3", "categoria": "Experimental and Cognitive Psychology", "anio": 2025, "url": "https://www.scimagojr.com/journalsearch.php?q=21100243801&tip=sid" },
+      "cargos": [
+        { "profesor": "felipe-reinoso-carvalho", "rol": "Editor invitado", "url": "https://doi.org/10.1163/22134808-324500FW" }
+      ]
+    },
+    {
+      "revista": "Subsistence Marketplaces",
+      "editorial": "Loyola Marymount University",
+      "tipo": "especial",
+      "numero": "Non-Empirical Papers on Subsistence Marketplaces",
+      "cargos": [
+        { "profesor": "andres-barrios-fajardo", "rol": "Editor invitado", "url": "https://www.subsistencemarketplaces.org/journal.html" }
+      ]
+    }
+  ]
+}

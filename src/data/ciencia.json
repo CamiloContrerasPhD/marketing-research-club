@@ -1,0 +1,2144 @@
+{
+  "_instrucciones": "Archivo GENERADO por scripts/actualizar-ciencia.mjs desde OpenAlex. No se edita a mano: los cambios se pierden en la próxima actualización. Para ocultar una obra mal atribuida, elegir destacadas o sumar conferencias, edita src/data/ciencia-manual.json.",
+  "fuente": "OpenAlex",
+  "actualizado": "2026-11-30",
+  "profesores": {
+    "felipe-reinoso-carvalho": {
+      "openalex": [
+        "A5087680904",
+        "A5113514972"
+      ],
+      "publicaciones": [
+        {
+          "id": "W7126028251",
+          "titulo": "‘Play the fragrance’: Designing musical soundscapes to match fragrances based on olfactory-auditory crossmodal correspondences",
+          "anio": 2026,
+          "revista": "i-Perception",
+          "doi": "https://doi.org/10.1177/20416695251409265",
+          "autores": [
+            "Charles J. Spence",
+            "Nicola Di Stefano",
+            "Felipe Reinoso‐Carvalho",
+            "Bruno Alejandro Mesz",
+            "Asterios Zacharakis"
+          ],
+          "citas": 6,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W7155157141",
+          "titulo": "A multi-country citizen-science study on what makes us enjoy a cup of coffee",
+          "anio": 2026,
+          "revista": "npj Science of Food",
+          "doi": "https://doi.org/10.1038/s41538-026-00832-5",
+          "autores": [
+            "Georgiana Juravle",
+            "Delia Elena Diaconaşu",
+            "Ana‐Maria Andrei",
+            "Felipe Reinoso‐Carvalho",
+            "Simon D’Alfonso",
+            "Valentina Goglio",
+            "Kosuke Motoki",
+            "Simone Schmidt",
+            "Ceyhun UÇUK",
+            "George H. Van Doorn",
+            "Fabiana M. Carvalho",
+            "Charles J. Spence"
+          ],
+          "citas": 3,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W7223331689",
+          "titulo": "EEG and hedonic responses to sonic-seasoning soundscapes: a dataset",
+          "anio": 2026,
+          "revista": "Data in Brief",
+          "doi": "https://doi.org/10.1016/j.dib.2026.113374",
+          "autores": [
+            "Attila Pohlmann",
+            "Felipe Reinoso‐Carvalho",
+            "Brayan Rodríguez"
+          ],
+          "citas": 0,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4406734136",
+          "titulo": "Reshaping the experience of topical skincare products: A multisensory approach for promoting loyalty and adherence",
+          "anio": 2025,
+          "revista": "Heliyon",
+          "doi": "https://doi.org/10.1016/j.heliyon.2025.e42217",
+          "autores": [
+            "Brayan Rodríguez",
+            "Ana M. Arboleda",
+            "Felipe Reinoso‐Carvalho"
+          ],
+          "citas": 19,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4414261776",
+          "titulo": "How nature sounds affect perceptions and attitudes of consumers toward insect foods? A cross-cultural assessment",
+          "anio": 2025,
+          "revista": "British Food Journal",
+          "doi": "https://doi.org/10.1108/bfj-01-2025-0105",
+          "autores": [
+            "Didier Marquis",
+            "Felipe Reinoso‐Carvalho",
+            "Rosires Deliza",
+            "Gaëlle Pantin‐Sohier"
+          ],
+          "citas": 6,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4413919038",
+          "titulo": "What does sustainability sound like? Crafting soundscapes that reflect environmental and social sustainability dimensions",
+          "anio": 2025,
+          "revista": "Journal of Environmental Psychology",
+          "doi": "https://doi.org/10.1016/j.jenvp.2025.102749",
+          "autores": [
+            "Brayan Rodríguez",
+            "David Guedes",
+            "João Graça",
+            "Luis H. Reyes",
+            "Margarida Vaz Garrido",
+            "Marília Prada",
+            "Felipe Reinoso‐Carvalho"
+          ],
+          "citas": 2,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4406567687",
+          "titulo": "Packaging, long-term stability, and usability of antimicrobial peptide products",
+          "anio": 2025,
+          "revista": "Elsevier eBooks",
+          "doi": "https://doi.org/10.1016/b978-0-443-15393-8.00016-6",
+          "autores": [
+            "Diego A. Castellanos",
+            "Brayan Rodríguez",
+            "Johanna Garavito",
+            "Laura Garzon",
+            "Felipe Reinoso‐Carvalho",
+            "Alicia Porras"
+          ],
+          "citas": 2,
+          "abierto": false,
+          "tipo": "libro"
+        },
+        {
+          "id": "W4417118066",
+          "titulo": "Tasteful music: An exploratory analysis of gastrosonics using the SoundSphere ecology",
+          "anio": 2025,
+          "revista": "Música Hodie",
+          "doi": "https://doi.org/10.5216/mh.v25.80249",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Damián Keller"
+          ],
+          "citas": 0,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4400202612",
+          "titulo": "Paradoxes, challenges, and opportunities in the context of ethical customer experience management",
+          "anio": 2024,
+          "revista": "Psychology and Marketing",
+          "doi": "https://doi.org/10.1002/mar.22069",
+          "autores": [
+            "Carlos Velasco",
+            "Felipe Reinoso‐Carvalho",
+            "Francisco Barbosa Escobar",
+            "Anders Gustafsson",
+            "Olivia Petit"
+          ],
+          "citas": 54,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4401242086",
+          "titulo": "Marketing sonified fragrance: Designing soundscapes for scent",
+          "anio": 2024,
+          "revista": "i-Perception",
+          "doi": "https://doi.org/10.1177/20416695241259714",
+          "autores": [
+            "Charles J. Spence",
+            "Nicola Di Stefano",
+            "Felipe Reinoso‐Carvalho",
+            "Carlos Velasco"
+          ],
+          "citas": 14,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4398765737",
+          "titulo": "Sound of freshness: Crafting multisensory experience in perfumery",
+          "anio": 2024,
+          "revista": "Food Quality and Preference",
+          "doi": "https://doi.org/10.1016/j.foodqual.2024.105228",
+          "autores": [
+            "Brayan Rodríguez",
+            "Monique Alves Frazon Cantu",
+            "Luis H. Reyes",
+            "Vanessa Jaqueline De Almeida Ribas Pereira",
+            "Larissa Carmona Zonta Santos",
+            "Felipe Reinoso‐Carvalho"
+          ],
+          "citas": 13,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4401710615",
+          "titulo": "Post-conflict marketing: the role of former conflict stakeholder on post-conflict product/service valuation across countries",
+          "anio": 2024,
+          "revista": "Academia Revista Latinoamericana de Administración",
+          "doi": "https://doi.org/10.1108/arla-01-2024-0008",
+          "autores": [
+            "Brayan Rodríguez",
+            "Felipe Reinoso‐Carvalho",
+            "Kosuke Motoki",
+            "Carlos Velasco"
+          ],
+          "citas": 2,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4398174932",
+          "titulo": "Editorial: Sensory interactions in digital and virtual realities: new frontiers for the user experience",
+          "anio": 2024,
+          "revista": "Frontiers in Communication",
+          "doi": "https://doi.org/10.3389/fcomm.2024.1412810",
+          "autores": [
+            "Raffaele Campo",
+            "Felipe Reinoso‐Carvalho",
+            "Pierfelice Rosato",
+            "Gaëlle Pantin‐Sohier"
+          ],
+          "citas": 0,
+          "abierto": true,
+          "tipo": "editorial"
+        },
+        {
+          "id": "W4380680735",
+          "titulo": "Does multisensory stimulation with virtual reality (VR) and smell improve learning? An educational experience in recall and creativity",
+          "anio": 2023,
+          "revista": "Frontiers in Psychology",
+          "doi": "https://doi.org/10.3389/fpsyg.2023.1176697",
+          "autores": [
+            "Veneta Andonova",
+            "Felipe Reinoso‐Carvalho",
+            "Manuel Arturo Jiménez Ramírez",
+            "David Carrasquilla"
+          ],
+          "citas": 76,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4377019719",
+          "titulo": "Cultured meat: a review on accepting challenges and upcoming possibilities",
+          "anio": 2023,
+          "revista": "Current Opinion in Food Science",
+          "doi": "https://doi.org/10.1016/j.cofs.2023.101050",
+          "autores": [
+            "Rosires Deliza",
+            "Brayan Rodríguez",
+            "Felipe Reinoso‐Carvalho",
+            "Thelma Lucchese Cheung"
+          ],
+          "citas": 52,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4362716118",
+          "titulo": "The taste of cuteness: How claims and cute visuals affect consumers’ perception of insect-based foods",
+          "anio": 2023,
+          "revista": "International Journal of Gastronomy and Food Science",
+          "doi": "https://doi.org/10.1016/j.ijgfs.2023.100722",
+          "autores": [
+            "Didier Marquis",
+            "Denize Cristine Rodrigues de Oliveira",
+            "Gaëlle Pantin‐Sohier",
+            "Felipe Reinoso‐Carvalho",
+            "Rosires Deliza",
+            "Céline Gallen"
+          ],
+          "citas": 51,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4321328475",
+          "titulo": "Key drivers of brand trust in a Latin American airline: the impact of Colombia’s Avianca customer experience",
+          "anio": 2023,
+          "revista": "Journal of Marketing Analytics",
+          "doi": "https://doi.org/10.1057/s41270-023-00208-8",
+          "autores": [
+            "Jose Ribamar Siqueira",
+            "Michael Bendixen",
+            "Felipe Reinoso‐Carvalho",
+            "Raffaele Campo"
+          ],
+          "citas": 41,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4388618042",
+          "titulo": "A multisensory mindfulness experience: exploring the promotion of sensory awareness as a mindfulness practice",
+          "anio": 2023,
+          "revista": "Frontiers in Psychology",
+          "doi": "https://doi.org/10.3389/fpsyg.2023.1230832",
+          "autores": [
+            "Carolyn Finck",
+            "Alba Graciela Avila",
+            "William Jiménez‐Leal",
+            "J. Botero",
+            "Daniel Shambo",
+            "Susana Hernandez",
+            "Felipe Reinoso‐Carvalho",
+            "Veneta Andonova"
+          ],
+          "citas": 26,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4386945053",
+          "titulo": "Exploring Crossmodal Associations Between Sound and the Chemical Senses: A Systematic Review Including Interactive Visualizations",
+          "anio": 2023,
+          "revista": "Multisensory Research",
+          "doi": "https://doi.org/10.1163/22134808-bja10107",
+          "autores": [
+            "Brayan Rodríguez",
+            "Luis H. Reyes",
+            "Felipe Reinoso‐Carvalho"
+          ],
+          "citas": 19,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4390297967",
+          "titulo": "Assessing the effect of baby schema cuteness on emotions, perceptions and attitudes towards insect-based packaged foods",
+          "anio": 2023,
+          "revista": "British Food Journal",
+          "doi": "https://doi.org/10.1108/bfj-01-2023-0017",
+          "autores": [
+            "Didier Marquis",
+            "Felipe Reinoso‐Carvalho",
+            "Gaëlle Pantin‐Sohier"
+          ],
+          "citas": 17,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4386332690",
+          "titulo": "Marble melancholy: using crossmodal correspondences of shapes, materials, and music to predict music-induced emotions",
+          "anio": 2023,
+          "revista": "Frontiers in Psychology",
+          "doi": "https://doi.org/10.3389/fpsyg.2023.1168258",
+          "autores": [
+            "Bruno Alejandro Mesz",
+            "Sebastián Tedesco",
+            "Felipe Reinoso‐Carvalho",
+            "Enrique ter Horst",
+            "Germán Molina",
+            "Laura H. Gunn",
+            "Mats B. Küssner"
+          ],
+          "citas": 14,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4366814508",
+          "titulo": "Seasonal multisensory eating experiences in Norway and Colombia",
+          "anio": 2023,
+          "revista": "Food Quality and Preference",
+          "doi": "https://doi.org/10.1016/j.foodqual.2023.104873",
+          "autores": [
+            "Huy Tran",
+            "Nina Veflen Olsen",
+            "Felipe Reinoso‐Carvalho",
+            "Farhana Tabassum",
+            "Carlos Velasco"
+          ],
+          "citas": 9,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4303986603",
+          "titulo": "Branding in the eye of the storm: the impact of brand ethical behavior on brand commitment during the COVID-19 crisis in a South American country",
+          "anio": 2022,
+          "revista": "Journal of Marketing Analytics",
+          "doi": "https://doi.org/10.1057/s41270-022-00188-1",
+          "autores": [
+            "Jose Ribamar Siqueira",
+            "Enrique ter Horst",
+            "Germán Molina",
+            "Laura H. Gunn",
+            "Felipe Reinoso‐Carvalho",
+            "Burcu Sezen",
+            "Nathalie Peña-García"
+          ],
+          "citas": 36,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4386586540",
+          "titulo": "Elles sont « fun » et bonnes pour la santé mes chips aux insectes ? Influence du packaging fantaisiste et des signaux informationnels sur la perception des consommateurs",
+          "anio": 2022,
+          "revista": "HAL",
+          "doi": "",
+          "autores": [
+            "Didier Marquis",
+            "Denize Estega de Oliveira",
+            "Gaëlle Pantin‐Sohier",
+            "Felipe Reinoso‐Carvalho",
+            "Rosires Deliza",
+            "Céline Gallen"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W3160109118",
+          "titulo": "Wine Experiences: A Review from a Multisensory Perspective",
+          "anio": 2021,
+          "revista": "Applied Sciences",
+          "doi": "https://doi.org/10.3390/app11104488",
+          "autores": [
+            "Raffaele Campo",
+            "Felipe Reinoso‐Carvalho",
+            "Pierfelice Rosato"
+          ],
+          "citas": 44,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W3204480064",
+          "titulo": "Commercializing Sonic Seasoning in Multisensory Offline Experiential Events and Online Tasting Experiences",
+          "anio": 2021,
+          "revista": "Frontiers in Psychology",
+          "doi": "https://doi.org/10.3389/fpsyg.2021.740354",
+          "autores": [
+            "Charles J. Spence",
+            "Qian Janice Wang",
+            "Felipe Reinoso‐Carvalho",
+            "Steve Keller"
+          ],
+          "citas": 43,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W3198755128",
+          "titulo": "Promoting Healthier Drinking Habits: Using Sound to Encourage the Choice for Non-Alcoholic Beers in E-Commerce",
+          "anio": 2021,
+          "revista": "Foods",
+          "doi": "https://doi.org/10.3390/foods10092063",
+          "autores": [
+            "Brayan Rodríguez",
+            "Christian Arroyo",
+            "Luis H. Reyes",
+            "Felipe Reinoso‐Carvalho"
+          ],
+          "citas": 20,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W3188868139",
+          "titulo": "Toward Healthier Cookie Habits: Assessing the Role of Packaging Visual Appearance in the Expectations for Dietary Cookies in Digital Environments",
+          "anio": 2021,
+          "revista": "Frontiers in Psychology",
+          "doi": "https://doi.org/10.3389/fpsyg.2021.679443",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Raffaele Campo",
+            "Modesto De Luca",
+            "Carlos Velasco"
+          ],
+          "citas": 17,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4386586541",
+          "titulo": "Effect of insect-based products packaging design on consumers' emotional perceptions: across-cultural approach",
+          "anio": 2021,
+          "revista": "HAL",
+          "doi": "",
+          "autores": [
+            "Denize Cristine Rodrigues de Oliveira",
+            "Gaëlle Pantin‐Sohier",
+            "Céline Gallen",
+            "Felipe Reinoso‐Carvalho",
+            "Rosires Deliza"
+          ],
+          "citas": 1,
+          "abierto": false,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W4386586542",
+          "titulo": "Does cute packaging influence the perception of consumers of insect-based products?",
+          "anio": 2021,
+          "revista": "HAL",
+          "doi": "",
+          "autores": [
+            "Denize Cristine Rodrigues de Oliveira",
+            "Gaëlle Pantin‐Sohier",
+            "Céline Gallen",
+            "Felipe Reinoso‐Carvalho",
+            "Rosires Deliza"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W3038679119",
+          "titulo": "The effects of noise control in coffee tasting experiences",
+          "anio": 2020,
+          "revista": "Food Quality and Preference",
+          "doi": "https://doi.org/10.1016/j.foodqual.2020.104020",
+          "autores": [
+            "Luis Bravo-Moncayo",
+            "Felipe Reinoso‐Carvalho",
+            "Carlos Velasco"
+          ],
+          "citas": 81,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W3018284885",
+          "titulo": "A sprinkle of emotions vs a pinch of crossmodality: Towards globally meaningful sonic seasoning strategies for enhanced multisensory tasting experiences",
+          "anio": 2020,
+          "revista": "Journal of Business Research",
+          "doi": "https://doi.org/10.1016/j.jbusres.2020.04.055",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Laura H. Gunn",
+            "Germán Molina",
+            "Takuji Narumi",
+            "Charles J. Spence",
+            "Yuji Suzuki",
+            "Enrique ter Horst",
+            "Johan P. Wagemans"
+          ],
+          "citas": 73,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W3111467901",
+          "titulo": "Blending Emotions and Cross-Modality in Sonic Seasoning: Towards Greater Applicability in the Design of Multisensory Food Experiences",
+          "anio": 2020,
+          "revista": "Foods",
+          "doi": "https://doi.org/10.3390/foods9121876",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Laura H. Gunn",
+            "Enrique ter Horst",
+            "Charles J. Spence"
+          ],
+          "citas": 47,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2941621374",
+          "titulo": "Extrinsic Auditory Contributions to Food Perception & Consumer Behaviour: an Interdisciplinary Review",
+          "anio": 2019,
+          "revista": "Multisensory Research",
+          "doi": "https://doi.org/10.1163/22134808-20191403",
+          "autores": [
+            "Charles J. Spence",
+            "Felipe Reinoso‐Carvalho",
+            "Carlos Velasco",
+            "Qian Janice Wang"
+          ],
+          "citas": 186,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2935771686",
+          "titulo": "Not Just Another Pint! The Role of Emotion Induced by Music on the Consumer’s Tasting Experience",
+          "anio": 2019,
+          "revista": "Multisensory Research",
+          "doi": "https://doi.org/10.1163/22134808-20191374",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Silvana Dakduk",
+            "Johan P. Wagemans",
+            "Charles J. Spence"
+          ],
+          "citas": 92,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2908059798",
+          "titulo": "Dark vs. light drinks: The influence of visual appearance on the consumer’s experience of beer",
+          "anio": 2019,
+          "revista": "Food Quality and Preference",
+          "doi": "https://doi.org/10.1016/j.foodqual.2019.01.001",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Silvana Dakduk",
+            "Johan P. Wagemans",
+            "Charles J. Spence"
+          ],
+          "citas": 55,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W3094942876",
+          "titulo": "Auditory Contributions to Food Perception and Consumer Behaviour",
+          "anio": 2019,
+          "revista": "BRILL eBooks",
+          "doi": "https://doi.org/10.1163/9789004416307",
+          "autores": [
+            "Charles J. Spence",
+            "Felipe Reinoso‐Carvalho",
+            "Carlos Velasco",
+            "Qian Janice Wang"
+          ],
+          "citas": 26,
+          "abierto": false,
+          "tipo": "libro"
+        },
+        {
+          "id": "W3024679643",
+          "titulo": "EFFECTS OF PACKAGING IN THE PERCEPTION OF DIETETIC COOKIES",
+          "anio": 2019,
+          "revista": "CINECA IRIS Institutional Research Information System (University of Bari Aldo Moro)",
+          "doi": "",
+          "autores": [
+            "Modesto De Luca",
+            "Raffaele Campo",
+            "Oronzo Trio",
+            "Felipe Reinoso‐Carvalho"
+          ],
+          "citas": 3,
+          "abierto": false,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W2954450318",
+          "titulo": "Introduction to the Special Issue on Auditory Contributions to Food Perception and Consumer Behaviour",
+          "anio": 2019,
+          "revista": "Multisensory Research",
+          "doi": "https://doi.org/10.1163/22134808-324500fw",
+          "autores": [
+            "Charles J. Spence",
+            "Felipe Reinoso‐Carvalho",
+            "Carlos Velasco",
+            "Qian Janice Wang"
+          ],
+          "citas": 3,
+          "abierto": true,
+          "tipo": "editorial"
+        },
+        {
+          "id": "W2978448537",
+          "titulo": "Introduction to Auditory Contributions to Food Perception and Consumer Behaviour",
+          "anio": 2019,
+          "revista": "BRILL eBooks",
+          "doi": "https://doi.org/10.1163/9789004416307_003",
+          "autores": [
+            "Charles J. Spence",
+            "Felipe Reinoso‐Carvalho",
+            "Carlos Velasco",
+            "Qian Janice Wang"
+          ],
+          "citas": 2,
+          "abierto": false,
+          "tipo": "libro"
+        },
+        {
+          "id": "W2779883898",
+          "titulo": "The Influence of Color on the Consumer’s Experience of Beer",
+          "anio": 2017,
+          "revista": "Frontiers in Psychology",
+          "doi": "https://doi.org/10.3389/fpsyg.2017.02205",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Pieter Moors",
+            "Johan P. Wagemans",
+            "Charles J. Spence"
+          ],
+          "citas": 96,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2586224108",
+          "titulo": "Assessing the effect of shape on the evaluation of expected and actual chocolate flavour",
+          "anio": 2017,
+          "revista": "Flavour",
+          "doi": "https://doi.org/10.1186/s13411-017-0052-1",
+          "autores": [
+            "Qian Janice Wang",
+            "Felipe Reinoso‐Carvalho",
+            "Dominique Persoone",
+            "Charles J. Spence"
+          ],
+          "citas": 69,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2523374242",
+          "titulo": "Using Sound to Enhance Taste Experiences: An Overview",
+          "anio": 2017,
+          "revista": "Lecture notes in computer science",
+          "doi": "https://doi.org/10.1007/978-3-319-67738-5_19",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Abdellah Touhafi",
+            "Kris Steenhaut",
+            "Raymond van Ee",
+            "Carlos Velasco"
+          ],
+          "citas": 11,
+          "abierto": true,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W2534851722",
+          "titulo": "“Smooth operator”: Music modulates the perceived creaminess, sweetness, and bitterness of chocolate",
+          "anio": 2016,
+          "revista": "Appetite",
+          "doi": "https://doi.org/10.1016/j.appet.2016.10.026",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Qian Janice Wang",
+            "Raymond van Ee",
+            "Dominique Persoone",
+            "Charles J. Spence"
+          ],
+          "citas": 118,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2309878850",
+          "titulo": "The influence of soundscapes on the perception and evaluation of beers",
+          "anio": 2016,
+          "revista": "Food Quality and Preference",
+          "doi": "https://doi.org/10.1016/j.foodqual.2016.03.009",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Qian Janice Wang",
+            "Raymond van Ee",
+            "Charles J. Spence"
+          ],
+          "citas": 102,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2340291315",
+          "titulo": "Music Influences Hedonic and Taste Ratings in Beer",
+          "anio": 2016,
+          "revista": "Frontiers in Psychology",
+          "doi": "https://doi.org/10.3389/fpsyg.2016.00636",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Carlos Velasco",
+            "Raymond van Ee",
+            "Yves Leboeuf",
+            "Charles J. Spence"
+          ],
+          "citas": 60,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2556526944",
+          "titulo": "A multisensory approach for the design of food and drink enhancing sonic systems",
+          "anio": 2016,
+          "revista": "",
+          "doi": "https://doi.org/10.1145/3007577.3007578",
+          "autores": [
+            "Carlos Velasco",
+            "Felipe Reinoso‐Carvalho",
+            "Olivia Petit",
+            "Anton Nijholt"
+          ],
+          "citas": 48,
+          "abierto": true,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W2550721183",
+          "titulo": "Tune That Beer! Listening for the Pitch of Beer",
+          "anio": 2016,
+          "revista": "Beverages",
+          "doi": "https://doi.org/10.3390/beverages2040031",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Qian Janice Wang",
+            "Brecht De Causmaecker",
+            "Kris Steenhaut",
+            "Raymond van Ee",
+            "Charles J. Spence"
+          ],
+          "citas": 35,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2553475665",
+          "titulo": "Sound-enhanced gustatory experiences and technology",
+          "anio": 2016,
+          "revista": "",
+          "doi": "https://doi.org/10.1145/3007577.3007580",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Kris Steenhaut",
+            "Raymond van Ee",
+            "Abdellah Touhafi",
+            "Carlos Velasco"
+          ],
+          "citas": 16,
+          "abierto": false,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W2522699223",
+          "titulo": "Matching soundscapes and music with food types",
+          "anio": 2016,
+          "revista": "Lirias",
+          "doi": "",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Raymond van Ee",
+            "Monika Rychtáriková"
+          ],
+          "citas": 10,
+          "abierto": true,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W2518968880",
+          "titulo": "Wireless Sensor Networks for sound design",
+          "anio": 2016,
+          "revista": "VUBIR (Vrije Universiteit Brussel)",
+          "doi": "",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Abdellah Touhafi",
+            "Kris Steenhaut"
+          ],
+          "citas": 0,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2523311136",
+          "titulo": "How sound can influence taste perception",
+          "anio": 2016,
+          "revista": "Lirias",
+          "doi": "",
+          "autores": [
+            "Felipe Reinoso‐Carvalho"
+          ],
+          "citas": 0,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2587404927",
+          "titulo": "The Potential added value of sound in Multisensory Tasting Experiences",
+          "anio": 2016,
+          "revista": "Lirias",
+          "doi": "https://doi.org/10.13140/rg.2.2.33119.87202",
+          "autores": [
+            "Felipe Reinoso‐Carvalho"
+          ],
+          "citas": 0,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W1867163199",
+          "titulo": "Does Music Influence the Multisensory Tasting Experience?",
+          "anio": 2015,
+          "revista": "Journal of Sensory Studies",
+          "doi": "https://doi.org/10.1111/joss.12168",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Raymond van Ee",
+            "Monika Rychtáriková",
+            "Abdellah Touhafi",
+            "Kris Steenhaut",
+            "Dominique Persoone",
+            "Charles J. Spence",
+            "Marc Leman"
+          ],
+          "citas": 93,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W1905685705",
+          "titulo": "Using sound-taste correspondences to enhance the subjective value of tasting experiences",
+          "anio": 2015,
+          "revista": "Frontiers in Psychology",
+          "doi": "https://doi.org/10.3389/fpsyg.2015.01309",
+          "autores": [
+            "Felipe eReinoso Carvalho",
+            "Raymond van Ee",
+            "Monika Rychtáriková",
+            "Abdellah Touhafi",
+            "Kris Steenhaut",
+            "Dominique Persoone",
+            "Charles Spence"
+          ],
+          "citas": 65,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2524339513",
+          "titulo": "Assessing multisensory tasting experiences by means of customized soundscapes",
+          "anio": 2015,
+          "revista": "Lirias",
+          "doi": "",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Raymond van Ee",
+            "Abdellah Touhafi",
+            "Kris Steenhaut",
+            "Monika Rychtáriková"
+          ],
+          "citas": 16,
+          "abierto": true,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W2090539797",
+          "titulo": "ABox: New method for evaluating wireless acoustic-sensor networks",
+          "anio": 2014,
+          "revista": "Applied Acoustics",
+          "doi": "https://doi.org/10.1016/j.apacoust.2013.12.017",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Jelmer Tiete",
+            "Abdellah Touhafi",
+            "Kris Steenhaut"
+          ],
+          "citas": 6,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W3126837212",
+          "titulo": "Acoustic Conditioning of the C.S.A. Tabacalera, Madrid",
+          "anio": 2014,
+          "revista": "VUBIR (Vrije Universiteit Brussel)",
+          "doi": "",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Juan José Gómez Alfageme"
+          ],
+          "citas": 0,
+          "abierto": true,
+          "tipo": "libro"
+        },
+        {
+          "id": "W3132015993",
+          "titulo": "The production process during the Tropicalia Movement (brazilian popular music)",
+          "anio": 2014,
+          "revista": "VUBIR (Vrije Universiteit Brussel)",
+          "doi": "",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Pablo Armijo"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "libro"
+        },
+        {
+          "id": "W2086147930",
+          "titulo": "Active Self-Testing Noise Measurement Sensors for Large-Scale Environmental Sensor Networks",
+          "anio": 2013,
+          "revista": "Sensors",
+          "doi": "https://doi.org/10.3390/s131217241",
+          "autores": [
+            "Federico Domínguez",
+            "Nguyen The Cuong",
+            "Felipe Reinoso‐Carvalho",
+            "Abdellah Touhafi",
+            "Kris Steenhaut"
+          ],
+          "citas": 9,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2526000290",
+          "titulo": "TASTE - Testing Auditory Solutions Towards the Improvement of the Tasting Experience",
+          "anio": 2013,
+          "revista": "Lirias",
+          "doi": "",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Raymond van Ee",
+            "Abdellah Touhafi"
+          ],
+          "citas": 6,
+          "abierto": true,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W2522630427",
+          "titulo": "ABOX: Anechoic Boxes",
+          "anio": 2013,
+          "revista": "Lirias",
+          "doi": "",
+          "autores": [
+            "Felipe Reinoso‐Carvalho",
+            "Jelmer Tiete",
+            "Abdellah Touhafi",
+            "Kris Steenhaut"
+          ],
+          "citas": 0,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2992334686",
+          "titulo": "The Perceptual Basis of Demonstrative Reference",
+          "anio": 2010,
+          "revista": "",
+          "doi": "",
+          "autores": [
+            "Felipe Reinoso‐Carvalho"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "libro"
+        },
+        {
+          "id": "W2525262405",
+          "titulo": "Analysis of the musical production of the Brazilian Tropicália Movement",
+          "anio": 2004,
+          "revista": "Lirias",
+          "doi": "",
+          "autores": [
+            "Felipe Reinoso‐Carvalho"
+          ],
+          "citas": 0,
+          "abierto": true,
+          "tipo": "articulo"
+        }
+      ]
+    },
+    "oscar-naranjo-del-giudice": {
+      "openalex": [
+        "A5072720348"
+      ],
+      "publicaciones": [
+        {
+          "id": "W7165937678",
+          "titulo": "Guest editorial: Rethinking service complexities: insights from Latin America for advancing services marketing research",
+          "anio": 2026,
+          "revista": "Journal of Services Marketing",
+          "doi": "https://doi.org/10.1108/jsm-07-2026-885",
+          "autores": [
+            "Andrés Barrios",
+            "Oscar Naranjo Del Giudice",
+            "Mark Scott Rosenbaum"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "editorial"
+        },
+        {
+          "id": "W7225227815",
+          "titulo": "Constrained risk rationalization: how economically vulnerable consumers justify counterfeit purchases in Colombia’s informal markets",
+          "anio": 2026,
+          "revista": "International Journal of Emerging Markets",
+          "doi": "https://doi.org/10.1108/ijoem-10-2025-2442",
+          "autores": [
+            "Mark Scott Rosenbaum",
+            "Diana C. Arcila Perdomo",
+            "Oscar Naranjo Del Giudice"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4410438272",
+          "titulo": "Community care as a strength-based strategy to mitigate vulnerabilities: an empirical study in Latin America and the Caribbean",
+          "anio": 2025,
+          "revista": "Journal of Services Marketing",
+          "doi": "https://doi.org/10.1108/jsm-05-2024-0235",
+          "autores": [
+            "Oscar Naranjo Del Giudice",
+            "María Nohemí González Martínez",
+            "Sertan Kabadayi"
+          ],
+          "citas": 11,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4390666622",
+          "titulo": "Facilitators and hinderers for designing augmented reality for ecotourism SME's experiences: A service Design approach",
+          "anio": 2024,
+          "revista": "Heliyon",
+          "doi": "https://doi.org/10.1016/j.heliyon.2024.e24124",
+          "autores": [
+            "Mario Giraldo",
+            "Orietha Rodríguez",
+            "Oscar Naranjo Del Giudice",
+            "M. Betts"
+          ],
+          "citas": 22,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4391604078",
+          "titulo": "Ethical tensions of migrants in the informal economy in the Global South",
+          "anio": 2024,
+          "revista": "International Migration",
+          "doi": "https://doi.org/10.1111/imig.13233",
+          "autores": [
+            "Oscar Naranjo Del Giudice",
+            "Sertan Kabadayi"
+          ],
+          "citas": 4,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4367553803",
+          "titulo": "Informal service economy: a research study of attitudes, motivations and practices among informal entrepreneurs",
+          "anio": 2023,
+          "revista": "Journal of Services Marketing",
+          "doi": "https://doi.org/10.1108/jsm-04-2022-0138",
+          "autores": [
+            "Oscar Naranjo Del Giudice",
+            "Mario Giraldo",
+            "Linda Alkire",
+            "Gabriel Orozco Restrepo"
+          ],
+          "citas": 17,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W7133078862",
+          "titulo": "Prácticas de bienestar, inclusión, recepción y acceso en el ecosistema de servicios laboral de los migrantes venezolanos en Barranquilla, Bogotá, Santa Marta y Cartagena",
+          "anio": 2022,
+          "revista": "Repositorio Digital Universidad Ceipa",
+          "doi": "",
+          "autores": [
+            "Oscar Naranjo Del Giudice"
+          ],
+          "citas": 0,
+          "abierto": true,
+          "tipo": "libro"
+        },
+        {
+          "id": "W3008145300",
+          "titulo": "Mercadeo interno en las pequeñas y medianas empresas del sector salud de Barranquilla (Colombia)",
+          "anio": 2020,
+          "revista": "Información tecnológica",
+          "doi": "https://doi.org/10.4067/s0718-07642020000100123",
+          "autores": [
+            "Karen Payares",
+            "Margel Parra",
+            "Evaristo Navarro Manotas",
+            "Oscar Naranjo Del Giudice"
+          ],
+          "citas": 42,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4234592666",
+          "titulo": "Corporate Entrepreneurship e innovación: un enlace de dos vías",
+          "anio": 2020,
+          "revista": "Revista Venezolana de Gerencia",
+          "doi": "https://doi.org/10.37960/rvg.v25i3.33387",
+          "autores": [
+            "Gloria Naranjo Africano",
+            "Oscar Naranjo Del Giudice",
+            "Mario Giraldo",
+            "Roxani Keewong Zapata"
+          ],
+          "citas": 8,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W3115933471",
+          "titulo": "Consumo, prácticas y mercados emergentes:",
+          "anio": 2020,
+          "revista": "Universidad Santo Tomás eBooks",
+          "doi": "https://doi.org/10.2307/j.ctv2rh27g0",
+          "autores": [
+            "Carolina Garzón Medina",
+            "Aidaluz Sánchez Arismendi",
+            "Oscar Naranjo Del Giudice",
+            "Mario Eduardo Giraldo Oliveros",
+            "Ricardo José González Ternera",
+            "Laura Berenice Sánchez Baltasar",
+            "Obed Meza Romero",
+            "Adriana Priscila Vallejo Bojorque",
+            "James Paúl Linero Bocanegra"
+          ],
+          "citas": 3,
+          "abierto": true,
+          "tipo": "libro"
+        },
+        {
+          "id": "W3207585360",
+          "titulo": "Características del Uso de Aplicaciones Móviles como Elemento para Incentivar el Consumo de Productos Saludables, Caso: México - Colombia - Ecuador, Un Estudio Exploratorio en Estudiantes Universitarios",
+          "anio": 2020,
+          "revista": "",
+          "doi": "",
+          "autores": [
+            "Adriana Priscila Vallejo Bojorque",
+            "Carolina Garzón Medina",
+            "Sara Catalina Forero Molina",
+            "Aidaluz Sánchez Arismendi",
+            "Oscar Naranjo Del Giudice",
+            "Ricardo José González Ternera",
+            "Mario Giraldo",
+            "Laura Berenice Sánchez Baltasar",
+            "Oded Meza Romero",
+            "James Paúl Linero Bocanegra"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4285577834",
+          "titulo": "Prácticas deportivas y estilos de vida saludables como generadores de bienestar en practicantes de endurance training. Una perspectiva latinoamericana",
+          "anio": 2020,
+          "revista": "Universidad Santo Tomás eBooks",
+          "doi": "https://doi.org/10.2307/j.ctv2rh27g0.5",
+          "autores": [
+            "Oscar Naranjo Del Giudice",
+            "Mario Eduardo Giraldo Oliveros",
+            "Ricardo Gonzáles Ternera"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "libro"
+        },
+        {
+          "id": "W3113665875",
+          "titulo": "Hindering value facilitation and relational marketing practices",
+          "anio": 2018,
+          "revista": "",
+          "doi": "",
+          "autores": [
+            "Mario Giraldo Olivares",
+            "Oscar Naranjo Del Giudice",
+            "Rodrigo Naranjo Arango",
+            "Nohora Nubia Mercado Caruso"
+          ],
+          "citas": 2,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2476934433",
+          "titulo": "How Social Communities Create Value: The Dynamics of Surf as a Social Practice",
+          "anio": 2015,
+          "revista": "Developments in marketing science: proceedings of the Academy of Marketing Science",
+          "doi": "https://doi.org/10.1007/978-3-319-19428-8_72",
+          "autores": [
+            "Oscar Naranjo Del Giudice",
+            "Mario Giraldo"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "libro"
+        },
+        {
+          "id": "W1582332814",
+          "titulo": "Análisis descriptivo de la dinámica del surf como práctica social",
+          "anio": 2014,
+          "revista": "Telos Revista de Estudios Interdisciplinarios en Ciencias Sociales",
+          "doi": "",
+          "autores": [
+            "Oscar Naranjo Del Giudice",
+            "Mario Giraldo Oliveros"
+          ],
+          "citas": 7,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W1782896058",
+          "titulo": "Retos de la Seguridad Rural en Zonas Palmeras",
+          "anio": 2011,
+          "revista": "Palmas",
+          "doi": "",
+          "autores": [
+            "Oscar Naranjo Del Giudice"
+          ],
+          "citas": 0,
+          "abierto": true,
+          "tipo": "articulo"
+        }
+      ]
+    },
+    "aniket-sengupta": {
+      "openalex": [
+        "A5087841456"
+      ],
+      "publicaciones": [
+        {
+          "id": "W7213787368",
+          "titulo": "Value Creation for Sustainable Development at Enterprises",
+          "anio": 2026,
+          "revista": "Sustainable Development",
+          "doi": "https://doi.org/10.1002/sd.71668",
+          "autores": [
+            "Walter Leal Filho",
+            "Tim Staub",
+            "Aniket Sengupta",
+            "Carmen Elena Stoenoiu",
+            "Emmanuel D. Delocado",
+            "Monika Saxena",
+            "Denner Déda",
+            "Caleb Wisdom Mulaudzi",
+            "Gabriele da Cunha Lopes"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4401142517",
+          "titulo": "Inclusive entrepreneurship ecosystem for PwDs: a reflection on SDGs",
+          "anio": 2024,
+          "revista": "International Journal of Manpower",
+          "doi": "https://doi.org/10.1108/ijm-01-2024-0042",
+          "autores": [
+            "Snigdha Malhotra",
+            "Tavleen Kaur",
+            "Kokil Jain",
+            "Prashant Kumar Pandey",
+            "Aniket Sengupta"
+          ],
+          "citas": 32,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4286203224",
+          "titulo": "Augmented reality's perceived immersion effect on the customer shopping process: decision-making quality and privacy concerns",
+          "anio": 2022,
+          "revista": "International Journal of Retail & Distribution Management",
+          "doi": "https://doi.org/10.1108/ijrdm-10-2021-0522",
+          "autores": [
+            "Aniket Sengupta",
+            "Lanlan Cao"
+          ],
+          "citas": 85,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4200577136",
+          "titulo": "Global vs local: analysis of the consumer-brand relationships in India",
+          "anio": 2021,
+          "revista": "International Journal of Retail & Distribution Management",
+          "doi": "https://doi.org/10.1108/ijrdm-08-2020-0306",
+          "autores": [
+            "Aniket Sengupta",
+            "Scarlett C. Wesley",
+            "RayeCarol Cavender",
+            "Min‐Young Lee"
+          ],
+          "citas": 12,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2142327248",
+          "titulo": "Brand Analyses of Global Brands Versus Local Brand in Indian Apparel Consumer Market",
+          "anio": 2014,
+          "revista": "UKnowledge (University of Kentucky)",
+          "doi": "",
+          "autores": [
+            "Aniket Sengupta"
+          ],
+          "citas": 6,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2270338645",
+          "titulo": "A Peep into the Mindset of the Consumer: A Study on Men's Personal Care Products",
+          "anio": 2004,
+          "revista": "Indian Journal of Marketing",
+          "doi": "",
+          "autores": [
+            "Ashish Srivastava",
+            "Aniket Sengupta"
+          ],
+          "citas": 1,
+          "abierto": false,
+          "tipo": "articulo"
+        }
+      ]
+    },
+    "camilo-rojas-contreras": {
+      "openalex": [
+        "A5013426285",
+        "A5062892440"
+      ],
+      "publicaciones": [
+        {
+          "id": "W7210272581",
+          "titulo": "Brand relationships in conversation: a review of conversational agents using bibliometrics and language models",
+          "anio": 2026,
+          "revista": "Journal of Product & Brand Management",
+          "doi": "https://doi.org/10.1108/jpbm-02-2025-5785",
+          "autores": [
+            "Camilo R. Contreras",
+            "Pierre Valette‐Florence"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4410588299",
+          "titulo": "Decoding cultural dynamics in South America: Cultural values scale analysis",
+          "anio": 2025,
+          "revista": "ReMark - Revista Brasileira de Marketing",
+          "doi": "https://doi.org/10.5585/2025.25672",
+          "autores": [
+            "Camilo R. Contreras",
+            "Edison Jair Duque Oliva",
+            "Christiano França da Cunha",
+            "Maria de Lourdes Borges"
+          ],
+          "citas": 2,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4362570338",
+          "titulo": "Toward a Theoretical Model of Branded Chatbot Adoption, a Bibliometric and Machine Learning Perspective: An Abstract",
+          "anio": 2023,
+          "revista": "Developments in marketing science: proceedings of the Academy of Marketing Science",
+          "doi": "https://doi.org/10.1007/978-3-031-24687-6_72",
+          "autores": [
+            "Camilo R. Contreras",
+            "Pierre Valette‐Florence"
+          ],
+          "citas": 6,
+          "abierto": false,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W4386793767",
+          "titulo": "A Study Around the Effect of Influencer Endorsement on Sustainable Luxury Brand Charisma",
+          "anio": 2023,
+          "revista": "HAL",
+          "doi": "",
+          "autores": [
+            "Oxana Lahbib",
+            "Camilo R. Contreras",
+            "Aurélie Kessous",
+            "Pierre Valette‐Florence"
+          ],
+          "citas": 5,
+          "abierto": true,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W4386817367",
+          "titulo": "A Multi-Method Study on ICAs User Experiences and Brand Relationships: An Abstract",
+          "anio": 2023,
+          "revista": "HAL",
+          "doi": "",
+          "autores": [
+            "Camilo R. Contreras",
+            "Pierre Valette‐Florence"
+          ],
+          "citas": 4,
+          "abierto": true,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W4381429002",
+          "titulo": "Les nouvelles égéries du luxe durable : Quels effets des influenceurs sur le charisme des marques de luxe ?",
+          "anio": 2023,
+          "revista": "HAL",
+          "doi": "",
+          "autores": [
+            "Oxana Lahbib",
+            "Camilo R. Contreras",
+            "Aurélie Kessous",
+            "Pierre Valette‐Florence"
+          ],
+          "citas": 0,
+          "abierto": true,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W4403162358",
+          "titulo": "Cultural Influences on Brand Bonds: Exploring Brand Relationships Drivers and Forms in Latin America",
+          "anio": 2023,
+          "revista": "HAL",
+          "doi": "",
+          "autores": [
+            "Camilo R. Contreras",
+            "Pierre Valette‐Florence"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W4384270517",
+          "titulo": "Brands And Chatbots: An Overview Using Machine Learning",
+          "anio": 2021,
+          "revista": "HAL",
+          "doi": "",
+          "autores": [
+            "Camilo R. Contreras",
+            "Pierre Valette‐Florence"
+          ],
+          "citas": 2,
+          "abierto": true,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W2954499496",
+          "titulo": "Discovering Emerging Research Topics for Brand Personality: A Bibliometric Analysis",
+          "anio": 2019,
+          "revista": "Australasian Marketing Journal (AMJ)",
+          "doi": "https://doi.org/10.1016/j.ausmj.2019.06.002",
+          "autores": [
+            "Juan Sebastián Lara‐Rodríguez",
+            "Camilo R. Contreras",
+            "Edison Jair Duque Oliva"
+          ],
+          "citas": 43,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W1906193377",
+          "titulo": "Organizational evolution: socio-biological basis for understanding the metaphor",
+          "anio": 2015,
+          "revista": "AD-minister",
+          "doi": "https://doi.org/10.17230/ad-minister.26.5",
+          "autores": [
+            "Juan Sebastián Lara‐Rodríguez",
+            "Camilo Andrés Rojas Contreras",
+            "Jenyfeer Andrea Martínez Buitrago"
+          ],
+          "citas": 6,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W1941327411",
+          "titulo": "BPO&O COMO ESTRATEGIA DE ASOCIACIÓN PARA EL DESARROLLO DE MIPYMES, (CASO AGROINDUSTRIA EN EL DEPARTAMENTO DE BOYACÁ)",
+          "anio": 2013,
+          "revista": "Desenvolve Revista de Gestão do Unilasalle",
+          "doi": "https://doi.org/10.18316/952",
+          "autores": [
+            "Camilo Andrés Rojas Contreras"
+          ],
+          "citas": 0,
+          "abierto": true,
+          "tipo": "articulo"
+        }
+      ]
+    },
+    "andres-barrios-fajardo": {
+      "openalex": [
+        "A5065520662",
+        "A5125059402",
+        "A5004997517",
+        "A5153407111"
+      ],
+      "publicaciones": [
+        {
+          "id": "W7163223999",
+          "titulo": "Addressing workplace mental health discrimination through strengths-based service ecosystems",
+          "anio": 2026,
+          "revista": "Journal of Business Research",
+          "doi": "https://doi.org/10.1016/j.jbusres.2026.116305",
+          "autores": [
+            "Andrés Barrios",
+            "Ezequiel Reficco",
+            "Alfred Vernis"
+          ],
+          "citas": 1,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W7127600857",
+          "titulo": "Microfranchises for war victims and victimizers’ social and economic (re)integration",
+          "anio": 2026,
+          "revista": "Edward Elgar Publishing eBooks",
+          "doi": "https://doi.org/10.4337/9781035326044.00017",
+          "autores": [
+            "Andrés Barrios",
+            "Adriano Cano"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "libro"
+        },
+        {
+          "id": "W7165937678",
+          "titulo": "Guest editorial: Rethinking service complexities: insights from Latin America for advancing services marketing research",
+          "anio": 2026,
+          "revista": "Journal of Services Marketing",
+          "doi": "https://doi.org/10.1108/jsm-07-2026-885",
+          "autores": [
+            "Andrés Barrios",
+            "Oscar Naranjo Del Giudice",
+            "Mark Scott Rosenbaum"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "editorial"
+        },
+        {
+          "id": "W7214840743",
+          "titulo": "The political divide: Consumers’ political ideology influences the effectiveness of global brand positioning strategies",
+          "anio": 2026,
+          "revista": "White Rose Research Online (University of Leeds, The University of Sheffield, University of York)",
+          "doi": "",
+          "autores": [
+            "Timo Mandler",
+            "Jieke Chen",
+            "Burcu Sezen",
+            "A.B. Fajardo"
+          ],
+          "citas": 0,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4409128924",
+          "titulo": "Time Poverty: An Unintended Consequence of Women Participation in Farmers’ Associations",
+          "anio": 2025,
+          "revista": "Social Indicators Research",
+          "doi": "https://doi.org/10.1007/s11205-025-03571-4",
+          "autores": [
+            "Andrés Barrios",
+            "Rodrígo Taborda",
+            "Ximena Rueda"
+          ],
+          "citas": 13,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4411920665",
+          "titulo": "Institutional voids, misalignments and workarounds: the role of intermediaries for forced migrant entrepreneurship",
+          "anio": 2025,
+          "revista": "International Small Business Journal Researching Entrepreneurship",
+          "doi": "https://doi.org/10.1177/02662426251346734",
+          "autores": [
+            "Andrés Barrios",
+            "Sonia Camacho",
+            "Charles Martin-Shields"
+          ],
+          "citas": 7,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4411092602",
+          "titulo": "Unlocking Our Potential: Collaborating with Local and Global Institutions to Advance a Macro Ethos for a More Just, Safe, Inclusive and Sustainable World",
+          "anio": 2025,
+          "revista": "Journal of Macromarketing",
+          "doi": "https://doi.org/10.1177/02761467251339174",
+          "autores": [
+            "Clifford J. Shultz",
+            "Andrés Barrios",
+            "Ihor Blystiv",
+            "Marcus Wilcox Hemais",
+            "Frédéric Jallat",
+            "Sophia Opatska",
+            "Petteri Repo",
+            "João Felipe Rammelt Sauerbronn"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4399633417",
+          "titulo": "Macromarketing Perspectives from Latin America",
+          "anio": 2024,
+          "revista": "Journal of Macromarketing",
+          "doi": "https://doi.org/10.1177/02761467241260405",
+          "autores": [
+            "Clifford J. Shultz",
+            "Jaqueline Pels",
+            "Andrés Barrios",
+            "Carlos Rodríguez"
+          ],
+          "citas": 3,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4366827603",
+          "titulo": "Service encounter and value co-creation in fundraising activities at the NPO sector",
+          "anio": 2023,
+          "revista": "Journal of Services Marketing",
+          "doi": "https://doi.org/10.1108/jsm-06-2022-0211",
+          "autores": [
+            "Renata Klafke",
+            "Andrés Barrios",
+            "Simone Regina Didonet"
+          ],
+          "citas": 10,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4384520910",
+          "titulo": "VOTING WITH YOUR WALLET: ON THE RELATIONSHIP BETWEEN POLITICAL IDEOLOGY AND GLOBAL BRAND PERFORMANCE",
+          "anio": 2023,
+          "revista": "Global Fashion Management Conference",
+          "doi": "https://doi.org/10.15444/gmc2023.11.10.02",
+          "autores": [
+            "Timo Mandler",
+            "Burcu Sezen",
+            "Andrés Alberto Barrios Fajardo",
+            "Jieke Chen"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W4288033389",
+          "titulo": "From service to social innovation with a service-dominant logic approach",
+          "anio": 2022,
+          "revista": "Journal of Services Marketing",
+          "doi": "https://doi.org/10.1108/jsm-08-2021-0295",
+          "autores": [
+            "Andrés Barrios",
+            "Sonia Camacho",
+            "Catalina Estrada‐Mejia"
+          ],
+          "citas": 50,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4292714082",
+          "titulo": "Colombia: Resilience and Well-Being in Response to COVID-19",
+          "anio": 2022,
+          "revista": "Community quality-of-life and well-being",
+          "doi": "https://doi.org/10.1007/978-3-030-98152-5_7",
+          "autores": [
+            "Andrés Barrios",
+            "Marcos Ferreira Santos",
+            "Héctor Erlendi Godoy Hernandez"
+          ],
+          "citas": 6,
+          "abierto": false,
+          "tipo": "libro"
+        },
+        {
+          "id": "W4229452919",
+          "titulo": "Valuing less and guarding more: Consumption stewardship in restricted contexts",
+          "anio": 2022,
+          "revista": "International Journal of Consumer Studies",
+          "doi": "https://doi.org/10.1111/ijcs.12822",
+          "autores": [
+            "Andrés Barrios",
+            "Christopher P. Blocker",
+            "Shikha N. Upadhyaya"
+          ],
+          "citas": 1,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4283835137",
+          "titulo": "Unpacking the Role of Idiosyncrasy in Collective Bricolage",
+          "anio": 2022,
+          "revista": "Academy of Management Proceedings",
+          "doi": "https://doi.org/10.5465/ambpp.2022.16519abstract",
+          "autores": [
+            "Ricardo Zózimo",
+            "Andrés Barrios",
+            "Magnus J. A. George"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W3189935913",
+          "titulo": "Social commerce affordances for female entrepreneurship: the case of Facebook",
+          "anio": 2021,
+          "revista": "Electronic Markets",
+          "doi": "https://doi.org/10.1007/s12525-021-00487-y",
+          "autores": [
+            "Sonia Camacho",
+            "Andrés Barrios"
+          ],
+          "citas": 73,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W3193309315",
+          "titulo": "Extending the notion of customer value to surfing camps",
+          "anio": 2021,
+          "revista": "Heliyon",
+          "doi": "https://doi.org/10.1016/j.heliyon.2021.e07876",
+          "autores": [
+            "Bradley J. Wilson",
+            "Paulo Rita",
+            "Andrés Barrios",
+            "Bastian Popp"
+          ],
+          "citas": 11,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W3129898990",
+          "titulo": "Book Review: Macro-Social Marketing Insights: Systems Thinking for Wicked Problems",
+          "anio": 2021,
+          "revista": "Journal of Macromarketing",
+          "doi": "https://doi.org/10.1177/0276146721995865",
+          "autores": [
+            "Andrés Barrios"
+          ],
+          "citas": 1,
+          "abierto": false,
+          "tipo": "editorial"
+        },
+        {
+          "id": "W3004629351",
+          "titulo": "From donation-based NPO to social enterprise: A journey of transformation through business-model innovation",
+          "anio": 2020,
+          "revista": "Journal of Business Research",
+          "doi": "https://doi.org/10.1016/j.jbusres.2020.01.031",
+          "autores": [
+            "Ezequiel Reficco",
+            "Francisco Layrisse",
+            "Andrés Barrios"
+          ],
+          "citas": 93,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W3000294442",
+          "titulo": "The Global Refugee Crisis: Pathway for a More Humanitarian Solution",
+          "anio": 2020,
+          "revista": "Journal of Macromarketing",
+          "doi": "https://doi.org/10.1177/0276146719896390",
+          "autores": [
+            "Clifford J. Shultz",
+            "Andrés Barrios",
+            "Alexander V. Krasnikov",
+            "Ingrid Becker",
+            "Aronté Bennett",
+            "Renu Emile",
+            "Maria Hokkinen",
+            "Julia R. Pennington",
+            "Marcos Ferreira Santos",
+            "Jaime Humberto Sierra González"
+          ],
+          "citas": 71,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W3102681630",
+          "titulo": "What social enterprises can learn from the freemium business model",
+          "anio": 2020,
+          "revista": "Academia Revista Latinoamericana de Administración",
+          "doi": "https://doi.org/10.1108/arla-05-2020-0096",
+          "autores": [
+            "Francisco Layrisse",
+            "Ezequiel Reficco",
+            "Andrés Barrios"
+          ],
+          "citas": 12,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W4411953776",
+          "titulo": "Programa de emprendimiento comunitario",
+          "anio": 2020,
+          "revista": "Ediciones Uniandes eBooks",
+          "doi": "https://doi.org/10.51573/andes.9789587980257",
+          "autores": [
+            "Andrés Barrios",
+            "Sonia Camacho"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "libro"
+        },
+        {
+          "id": "W2989680570",
+          "titulo": "Entrepreneurship as Boundary Object: Toward Reintegration of Colombia’s Ex-Militants into Civil Society",
+          "anio": 2019,
+          "revista": "Journal of Macromarketing",
+          "doi": "https://doi.org/10.1177/0276146719884606",
+          "autores": [
+            "Andrés Barrios",
+            "Clifford J. Shultz",
+            "Juan Carlos Montes Joya"
+          ],
+          "citas": 43,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2922537856",
+          "titulo": "Training effects on subsistence entrepreneurs’ hope and goal attainment",
+          "anio": 2019,
+          "revista": "Education + Training",
+          "doi": "https://doi.org/10.1108/et-08-2018-0172",
+          "autores": [
+            "Andrés Barrios",
+            "Ezequiel Reficco",
+            "Rodrígo Taborda"
+          ],
+          "citas": 24,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2902443383",
+          "titulo": "Refugees and Social Inclusion: The Role of Humanitarian Information Technologies",
+          "anio": 2018,
+          "revista": "Springer eBooks",
+          "doi": "https://doi.org/10.1007/978-3-319-91509-8_5",
+          "autores": [
+            "Sonia Camacho",
+            "Andrea Herrera",
+            "Andrés Barrios"
+          ],
+          "citas": 7,
+          "abierto": false,
+          "tipo": "libro"
+        },
+        {
+          "id": "W2750731264",
+          "titulo": "Getting the sustainability message across: an endorsed Colombian environmental cinematographic strategy",
+          "anio": 2017,
+          "revista": "International Journal of Advertising",
+          "doi": "https://doi.org/10.1080/02650487.2017.1366887",
+          "autores": [
+            "Andrés Barrios",
+            "Bradley J. Wilson",
+            "Claudia Josefina Arias"
+          ],
+          "citas": 9,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2591633963",
+          "titulo": "Structured Abstract: Cinematographic Strategy for Promoting Environmentally Friendly Behaviors",
+          "anio": 2017,
+          "revista": "Developments in marketing science: proceedings of the Academy of Marketing Science",
+          "doi": "https://doi.org/10.1007/978-3-319-45596-9_78",
+          "autores": [
+            "Andrés Barrios",
+            "Philip Stanley Grant",
+            "Claudia Josefina Arias"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "libro"
+        },
+        {
+          "id": "W2481429993",
+          "titulo": "Marketing as a Means to Transformative Social Conflict Resolution: Lessons from Transitioning War Economies and the Colombian Coffee Marketing System",
+          "anio": 2016,
+          "revista": "Journal of Public Policy & Marketing",
+          "doi": "https://doi.org/10.1509/jppm.15.151",
+          "autores": [
+            "Andrés Barrios",
+            "Kristine De Valck",
+            "Clifford J. Shultz",
+            "Olivier Sibai",
+            "Katharina C. Husemann",
+            "Matthew A. Maxwell-Smith",
+            "Marius K. Luedicke"
+          ],
+          "citas": 59,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2477240333",
+          "titulo": "“Tell Me Who You Are, and I Will Show You What You Get” - the Use of Individuals’ Identity for Information Technology Customization",
+          "anio": 2016,
+          "revista": "Lecture notes in computer science",
+          "doi": "https://doi.org/10.1007/978-3-319-39396-4_34",
+          "autores": [
+            "Sonia Camacho",
+            "Andrés Barrios"
+          ],
+          "citas": 1,
+          "abierto": false,
+          "tipo": "conferencia"
+        },
+        {
+          "id": "W2171584613",
+          "titulo": "The Transformative Value of a Service Experience",
+          "anio": 2015,
+          "revista": "Journal of Service Research",
+          "doi": "https://doi.org/10.1177/1094670515583064",
+          "autores": [
+            "Christopher P. Blocker",
+            "Andrés Barrios"
+          ],
+          "citas": 350,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2178921055",
+          "titulo": "The Contextual Value of Social Capital for Subsistence Entrepreneur Mobility",
+          "anio": 2015,
+          "revista": "Journal of Public Policy & Marketing",
+          "doi": "https://doi.org/10.1509/jppm.14.167",
+          "autores": [
+            "Andrés Barrios",
+            "Christopher P. Blocker"
+          ],
+          "citas": 56,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2520662306",
+          "titulo": "The FIFA World Cup: Analyses and Interpretations of the World’s Biggest Sporting Spectacle",
+          "anio": 2015,
+          "revista": "Loyola eCommons (Loyola University of Chicago)",
+          "doi": "",
+          "autores": [
+            "Clifford J. Shultz",
+            "Rodrigo Castilhos",
+            "Andrés Alberto Barrios Fajardo",
+            "Bruno Grbac",
+            "Andreas Chatzidakis",
+            "Alexander Nill",
+            "Almir Peštek"
+          ],
+          "citas": 3,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W3024464385",
+          "titulo": "Hope and Innovativeness: Transformative Factors for Subsistence Consumer-Merchants",
+          "anio": 2012,
+          "revista": "",
+          "doi": "https://doi.org/10.4324/9780203813256-17",
+          "autores": [
+            "José Antônio Rosa",
+            "Stephanie Geiger‐Oneto",
+            "Andrés Barrios"
+          ],
+          "citas": 9,
+          "abierto": false,
+          "tipo": "libro"
+        },
+        {
+          "id": "W2310427386",
+          "titulo": "Forced Transformation and Consumption Practices in Liquid Times",
+          "anio": 2012,
+          "revista": "ACR North American Advances",
+          "doi": "",
+          "autores": [
+            "Andrés Barrios",
+            "Maria Piacentini",
+            "Laura Šalčiuvienė"
+          ],
+          "citas": 4,
+          "abierto": false,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W2121573909",
+          "titulo": "Low socioeconomic class and consumer complexity expectations for new product technology",
+          "anio": 2009,
+          "revista": "Journal of Business Research",
+          "doi": "https://doi.org/10.1016/j.jbusres.2009.05.010",
+          "autores": [
+            "Carlos Andres Trujillo",
+            "Andrés Barrios",
+            "Sonia Camacho",
+            "José Antônio Rosa"
+          ],
+          "citas": 43,
+          "abierto": true,
+          "tipo": "articulo"
+        },
+        {
+          "id": "W975506362",
+          "titulo": "Tellez f. La sexualidad del feminismo. Bogota, carlos valencia editores, 1987, 124 p",
+          "anio": 1988,
+          "revista": "Boletín cultural y bibliográfico/Boletin cultural y bibliografico",
+          "doi": "",
+          "autores": [
+            "Andrés Alberto Barrios Fajardo"
+          ],
+          "citas": 0,
+          "abierto": false,
+          "tipo": "editorial"
+        }
+      ]
+    }
+  }
+}

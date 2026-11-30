@@ -1,0 +1,187 @@
+{
+  "_instrucciones": "Profesores que aparecen en /profesores. Para sumar uno: copia un bloque de 'profesores', cambia 'slug' (minúsculas y guiones; será su dirección: /profesores/<slug>) y sus datos. 'visible': false lo oculta sin borrarlo. El directorio y todos los filtros los ordenan alfabéticamente por apellido y luego por nombre; si alguien tiene dos nombres de pila (por ejemplo 'Juan Pablo Pérez Gómez'), se agrega 'apellidos': 'Pérez Gómez' para que se ordene bien. 'orden' ya no se usa. 'temas' son ids del catálogo 'temas' de abajo: el mismo id conecta su lado Al mercado con su lado Ciencia y con otros profesores. 'foto' es una ruta dentro de public/ (por ejemplo 'profesores/felipe-reinoso-carvalho.webp'); conviene guardar la foto en el sitio y no enlazarla desde otra página, porque la página de la Facultad le pide una verificación a quien no conoce y entonces la foto no carga; si falta o no carga, se dibuja un monograma de marca. 'frase' es un borrador para que cada profesor lo revise. Sus apariciones viven en src/data/al-mercado.csv. 'ciencia.openalex' son los identificadores de autor en OpenAlex (A…) con los que scripts/actualizar-ciencia.mjs trae sus publicaciones; 'ciencia.perfiles' son los enlaces a sus perfiles científicos. 'ciencia.nombreCita' es cómo firma sus publicaciones (por ejemplo 'Camilo Rojas-Contreras'): así aparece en las listas de autores aunque la fuente lo escriba de otra forma; si falta, se usa 'nombre'.",
+  "temas": [
+    { "id": "sentidos", "etiqueta": "Sensory Marketing" },
+    { "id": "sonido-sabor", "etiqueta": "Crossmodal Correspondences" },
+    { "id": "experiencia", "etiqueta": "Customer Experience" },
+    { "id": "marca", "etiqueta": "Branding" },
+    { "id": "marca-personal", "etiqueta": "Personal Branding" },
+    { "id": "relacion-marca", "etiqueta": "Consumer-Brand Relationships" },
+    { "id": "ia", "etiqueta": "Artificial Intelligence" },
+    { "id": "computacional", "etiqueta": "Computational Marketing" },
+    { "id": "valores-culturales", "etiqueta": "Cultural Values" },
+    { "id": "sostenibilidad", "etiqueta": "Sustainable Marketing" },
+    { "id": "servicios", "etiqueta": "Transformative Service Research" },
+    { "id": "vulnerabilidad", "etiqueta": "Consumer Vulnerability" },
+    { "id": "migracion", "etiqueta": "Migration and Informal Economy" },
+    { "id": "practicas-bienestar", "etiqueta": "Social Practices and Well-being" },
+    { "id": "emprendimiento", "etiqueta": "Subsistence Marketplaces" },
+    { "id": "posconflicto", "etiqueta": "Markets and Peacebuilding" }
+  ],
+  "profesores": [
+    {
+      "slug": "felipe-reinoso-carvalho",
+      "nombre": "Felipe Reinoso-Carvalho",
+      "cargo": "Profesor Asociado",
+      "foto": "profesores/felipe-reinoso-carvalho.webp",
+      "frase": "Estudia cómo el sonido, el olor y el sabor cambian lo que percibimos y lo que compramos.",
+      "temas": [
+        "sentidos",
+        "sonido-sabor",
+        "experiencia"
+      ],
+      "perfilFacultad": "https://administracion.uniandes.edu.co/profesor/felipe-reinoso-carvalho/",
+      "enlaces": {
+        "linkedin": "https://www.linkedin.com/in/sonictaste",
+        "instagram": "https://www.instagram.com/percepcionysentidos",
+        "youtube": "https://www.youtube.com/@percepcionysentidos"
+      },
+      "ciencia": {
+        "openalex": ["A5087680904", "A5113514972"],
+        "perfiles": {
+          "googleScholar": "https://scholar.google.be/citations?user=bvxVlNwAAAAJ&hl=en",
+          "orcid": "https://orcid.org/0000-0002-9969-9338",
+          "researchgate": "https://www.researchgate.net/profile/Felipe-Reinoso-Carvalho",
+          "scopus": "https://www.scopus.com/authid/detail.uri?authorId=56815110100",
+          "cvlac": "https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do?cod_rh=0000141202",
+          "pubmed": "https://pubmed.ncbi.nlm.nih.gov/?cmd=search&term=Felipe+Reinoso-Carvalho"
+        }
+      },
+      "orden": 1,
+      "visible": true
+    },
+    {
+      "slug": "fabian-ruiz-lombana",
+      "nombre": "Fabián Ruiz Lombana",
+      "cargo": "Profesional Distinguido · Director del Portafolio en Mercadeo",
+      "foto": "profesores/fabian-ruiz-lombana.webp",
+      "frase": "Lleva la experiencia del cliente y la marca personal a la conversación de empresas y profesionales.",
+      "temas": [
+        "experiencia",
+        "marca-personal",
+        "marca"
+      ],
+      "perfilFacultad": "https://administracion.uniandes.edu.co/profesor/fabian-alberto-ruiz-lombana/",
+      "enlaces": {
+        "linkedin": "https://www.linkedin.com/in/fabianruizautor",
+        "youtube": "https://www.youtube.com/@fabianruizautor4684"
+      },
+      "ciencia": {
+        "openalex": [],
+        "perfiles": {}
+      },
+      "orden": 2,
+      "visible": true
+    },
+    {
+      "slug": "oscar-naranjo-del-giudice",
+      "nombre": "Oscar Naranjo Del Giudice",
+      "cargo": "Profesor Asistente",
+      "foto": "profesores/oscar-naranjo-del-giudice.webp",
+      "frase": "Investiga servicios que transforman el bienestar y los espacios que se salen de la norma.",
+      "temas": [
+        "servicios",
+        "vulnerabilidad",
+        "migracion",
+        "practicas-bienestar"
+      ],
+      "perfilFacultad": "https://administracion.uniandes.edu.co/profesor/oscar-naranjo-del-giudice/",
+      "enlaces": {
+        "linkedin": "https://www.linkedin.com/in/naranjodelgiudice/",
+        "web": "https://marketingheterotopias.com"
+      },
+      "ciencia": {
+        "openalex": ["A5072720348"],
+        "perfiles": {
+          "googleScholar": "https://scholar.google.com/citations?user=2nP9MXAAAAAJ&hl=es",
+          "orcid": "https://orcid.org/0000-0001-6850-385X",
+          "scopus": "https://www.scopus.com/authid/detail.uri?authorId=57210635470",
+          "cvlac": "https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do?cod_rh=0001506723"
+        }
+      },
+      "orden": 3,
+      "visible": true
+    },
+    {
+      "slug": "aniket-sengupta",
+      "nombre": "Aniket Sengupta",
+      "cargo": "Profesor Asistente",
+      "foto": "profesores/aniket-sengupta.webp",
+      "frase": "Analiza cómo los consumidores adoptan tecnología y cómo las marcas llegan a ellos.",
+      "temas": [
+        "relacion-marca",
+        "ia",
+        "sostenibilidad"
+      ],
+      "perfilFacultad": "https://administracion.uniandes.edu.co/profesor/aniket-sengupta/",
+      "enlaces": {
+        "linkedin": "https://www.linkedin.com/in/dr-aniket-sengupta-4b82b171"
+      },
+      "ciencia": {
+        "openalex": ["A5087841456"],
+        "perfiles": {
+          "googleScholar": "https://scholar.google.com/citations?user=B6hy7q0AAAAJ&hl=en",
+          "orcid": "https://orcid.org/0000-0002-0951-0723"
+        }
+      },
+      "orden": 4,
+      "visible": true
+    },
+    {
+      "slug": "camilo-rojas-contreras",
+      "nombre": "Camilo Rojas Contreras",
+      "cargo": "Profesor Asistente",
+      "foto": "profesores/camilo-rojas-contreras.webp",
+      "frase": "Estudia cómo la inteligencia artificial cambia el comportamiento del consumidor y la gestión de marca.",
+      "temas": [
+        "relacion-marca",
+        "ia",
+        "computacional",
+        "valores-culturales"
+      ],
+      "perfilFacultad": "https://administracion.uniandes.edu.co/profesor/camilo-rojas-contreras/",
+      "enlaces": {
+        "github": "https://github.com/CamiloContrerasPhD"
+      },
+      "ciencia": {
+        "openalex": ["A5013426285", "A5062892440"],
+        "perfiles": {
+          "googleScholar": "https://scholar.google.es/citations?user=HGuRhuAAAAAJ&hl=es",
+          "orcid": "https://orcid.org/0000-0002-2729-1560",
+          "researchgate": "https://www.researchgate.net/profile/Camilo-Contreras-11"
+        },
+        "nombreCita": "Camilo Rojas-Contreras"
+      },
+      "orden": 5,
+      "visible": true
+    },
+    {
+      "slug": "andres-barrios-fajardo",
+      "nombre": "Andrés Barrios Fajardo",
+      "cargo": "Profesor Asociado · Director del Área de Mercadeo",
+      "foto": "profesores/andres-barrios-fajardo.webp",
+      "frase": "Investiga estrategias de mercadeo para problemas donde se cruzan los negocios, la pobreza y el conflicto social.",
+      "temas": [
+        "emprendimiento",
+        "posconflicto",
+        "servicios",
+        "migracion"
+      ],
+      "perfilFacultad": "https://administracion.uniandes.edu.co/profesor/andres-barrios-fajardo/",
+      "enlaces": {
+        "linkedin": "https://www.linkedin.com/in/andres-barrios-uniandes/"
+      },
+      "ciencia": {
+        "openalex": ["A5065520662", "A5125059402", "A5004997517", "A5153407111"],
+        "perfiles": {
+          "googleScholar": "https://scholar.google.com/citations?hl=es&user=gslJIHcAAAAJ",
+          "orcid": "https://orcid.org/0000-0001-6353-7903",
+          "scopus": "https://www.scopus.com/authid/detail.uri?authorId=57206508449",
+          "cvlac": "https://scienti.minciencias.gov.co/cvlac/visualizador/generarCurriculoCv.do?cod_rh=0001230719"
+        }
+      },
+      "orden": 6,
+      "visible": true
+    }
+  ]
+}

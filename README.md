@@ -33,6 +33,9 @@ Los logos viven en `public/brand/` y son SVG vectoriales:
 - `logo-*.svg` — bloque completo con la firma tipográfica
 - `favicon.svg`
 
+Los colores de marca viven en `src/config/marca.json`; Tailwind (`bg-mrc-blue`…),
+las variables CSS (`--mrc-blue`…) y el isotipo los leen de ahí.
+
 En la interfaz el isotipo se renderiza con el componente
 `src/components/brand/Isotipo.tsx`, de modo que la firma tipográfica use la
 DM Sans cargada por la página.
@@ -52,25 +55,107 @@ Cada `push` a `main` dispara `.github/workflows/deploy.yml`, que compila el
 proyecto y lo publica en GitHub Pages. Para activarlo la primera vez:
 **Settings → Pages → Source: GitHub Actions**.
 
-`vite.config.ts` usa `base: './'`, así que el sitio funciona tanto en la raíz de
-un dominio como en un subdirectorio (`https://usuario.github.io/repositorio/`).
+La carpeta de publicación se define en `src/config/sitio.ts` (`base: '/'`, el
+dominio propio). Si el sitio pasara a un subdirectorio
+(`https://usuario.github.io/repositorio/`), basta con cambiar `base` a
+`'/repositorio/'`.
+
+Al compilar, `plugins/sitio.ts` genera además una página HTML por ruta
+(`/profesores/`, `/profesores/<slug>/`) con su propio título y descripción,
+`404.html`, `sitemap.xml` y `robots.txt`. Así un enlace a un perfil abre
+directo y se ve bien al compartirlo.
+
+## Qué se edita y dónde
+
+Nada general se edita en los componentes. Cada cosa tiene un solo lugar:
+
+| Quiero cambiar… | Archivo |
+| --- | --- |
+| Colores, tipografía, colores del isotipo | `src/config/marca.json` |
+| Nombre, descripción, menú, pie de página, correo, enlaces institucionales, analítica, secciones encendidas o apagadas | `src/config/sitio.ts` |
+| Sesiones, horario, ranking | `src/data/sessions.json` |
+| Profesores (datos, foto, temas, enlaces, perfiles científicos) | `src/data/profesores.json` |
+| Apariciones "Al mercado" | `src/data/al-mercado.csv` (se abre en Excel) |
+| Tipos de aparición y sus etiquetas | `src/data/categorias-al-mercado.json` |
+| Publicaciones (Ciencia): ocultar, destacar, sumar conferencias | `src/data/ciencia-manual.json` |
+
+Si un archivo de datos tiene un error (un profesor que no existe, una fecha
+mal escrita, una categoría inventada), la compilación se detiene con un
+mensaje que dice la fila y el problema, y el sitio publicado no se rompe.
+
+### Sumar una aparición "Al mercado"
+
+Abrir `src/data/al-mercado.csv` en Excel y agregar una fila:
+
+- `profesor`: el `slug` del profesor (`camilo-rojas-contreras`).
+- `fecha`: `AAAA-MM-DD`, `AAAA-MM` o `AAAA`. `fecha_texto` reemplaza la fecha
+  visible cuando hace falta ("Sitio vigente").
+- `categoria`: `columna`, `prensa`, `al-aire`, `escenarios`, `comunidad`,
+  `uniandes`, `canal-propio` o `reconocimiento`.
+- `medio`: nombre corto y siempre igual ("Portafolio", "Revista P&M"); agrupa el cintillo.
+  `seccion` lleva el detalle ("El Monedero").
+- `temas`: ids del catálogo de `profesores.json`, separados por `;`.
+- `publicar`: `si` o `no`. Las filas en `no` se guardan pero no se muestran.
+
+Excel en español guarda el CSV con `;` y otra codificación; el sitio entiende
+ambos formatos.
+
+### Sumar un profesor
+
+Copiar un bloque en `src/data/profesores.json` y cambiar el `slug` (será su
+dirección), nombre, cargo, foto, frase y temas. Su página se crea sola.
+
+### Ciencia: publicaciones de los profesores
+
+`src/data/ciencia.json` lo genera `scripts/actualizar-ciencia.mjs` desde
+OpenAlex y **no se edita a mano**. Cada profesor se identifica por sus ids de
+autor en OpenAlex (`ciencia.openalex` en `profesores.json`).
+
+- Actualización automática: si el repositorio tiene el secreto
+  `OPENALEX_API_KEY`, cada publicación del sitio trae las publicaciones nuevas.
+  Sin el secreto, se publica lo que ya está guardado.
+- Actualización manual: `OPENALEX_API_KEY=… npm run ciencia`, o con
+  exportaciones CSV de OpenAlex: `node scripts/actualizar-ciencia.mjs --csv carpeta/`
+  (un archivo `<slug>.csv` por profesor).
+- Correcciones: en `ciencia-manual.json` se ocultan obras mal atribuidas
+  (`ocultar`, con el id W… de OpenAlex), se eligen las tres destacadas y se
+  suman conferencias que OpenAlex no tiene (`extras`).
+
+Un profesor sin publicaciones ni perfiles científicos no muestra la pestaña Ciencia.
+
+### Secciones
+
+En `src/config/sitio.ts`, `secciones` admite `'activo'`, `'pronto'` (aparece
+como "Próximamente") u `'oculto'`.
 
 ## Estructura
 
 ```
+index.html                    esqueleto; el <head> lo arma plugins/sitio.ts
+plugins/sitio.ts              <head>, lectura y validación del CSV, páginas por ruta, sitemap
 src/
-  App.tsx                     página completa
+  App.tsx                     tabla de rutas
+  config/marca.json           identidad visual (fuente única)
+  config/sitio.ts             identidad textual, menú, pie, enlaces, secciones
+  pages/                      Inicio, Profesores, PerfilProfesor, NoEncontrada
+  components/Layout.tsx       header + contenido + footer + cookies
   components/SiteHeader.tsx   header fijo + menú móvil
-  components/brand/Isotipo.tsx  isotipo y logo del club
-  components/ui/              primitivas shadcn/ui (button, dialog)
-  data/program.ts             agenda, fases y enlaces de formularios
+  components/SiteFooter.tsx   pie de página
+  components/HeroInterno.tsx  cabecera de páginas internas
+  components/Enlace.tsx       enlace interno sin recarga
+  components/al-mercado/      piezas de la sección de profesores
+  components/brand/           isotipo, logo y logo de la Facultad
+  data/                       contenidos editables
+  lib/rutas.ts                navegación y metadatos por página
+  lib/movimiento.ts           animaciones (respetan "reducir movimiento")
 public/brand/                 logos SVG
 ```
 
 ## Formularios
 
-- La inscripción al club abre un Google Form (`CLUB_FORM_URL` en `src/data/program.ts`).
-- La inscripción a sesiones individuales se envía por Formspree (`FORMSPREE_ENDPOINT`).
+- La inscripción al club abre un Microsoft Form (`enlaces.formularioClub` en `src/config/sitio.ts`).
+- La inscripción a sesiones sueltas compone un correo al buzón del semillero mientras
+  no exista su formulario propio (`enlaces.formularioSesion`).
 
 Ambos endpoints son públicos por diseño; no hay claves ni secretos en el
 repositorio.
