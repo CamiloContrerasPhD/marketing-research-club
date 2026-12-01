@@ -161,6 +161,7 @@ export default function Profesores() {
       {/* Directorio */}
       <section
         ref={refDirectorio}
+        data-seccion="directorio"
         className="bg-mrc-paper-alt pb-16 pt-40 sm:pb-24 sm:pt-48"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
@@ -189,6 +190,7 @@ export default function Profesores() {
       {hayPestanas && (
         <section
           ref={refPanel}
+          data-seccion="explora-area"
           className="bg-white pb-14 pt-10 sm:pb-20 sm:pt-12"
         >
           <div className="mx-auto max-w-5xl px-5 sm:px-6">
@@ -283,7 +285,7 @@ function BarraSecciones({
     secciones.findIndex((s) => s.id === actual),
   );
   return (
-    <div className="pointer-events-auto mx-auto max-w-3xl rounded-2xl bg-white p-1.5 shadow-[0_18px_40px_-14px_rgba(9,22,61,0.45)] ring-1 ring-mrc-blue/15">
+    <div data-seccion="barra-explora" className="pointer-events-auto mx-auto max-w-3xl rounded-2xl bg-white p-1.5 shadow-[0_18px_40px_-14px_rgba(9,22,61,0.45)] ring-1 ring-mrc-blue/15">
       <p className="flex items-center justify-center gap-2 px-2 pb-2 pt-1 text-xs font-black uppercase tracking-[0.1em] text-mrc-blue-deep sm:text-sm">
         <MousePointerClick
           className="h-4 w-4 shrink-0 text-mrc-orange sm:h-5 sm:w-5"
@@ -322,6 +324,7 @@ function BarraSecciones({
             <button
               key={id}
               id={`pestana-${id}`}
+              data-seguimiento={`pestana-${id}`}
               role="tab"
               type="button"
               aria-selected={sel}

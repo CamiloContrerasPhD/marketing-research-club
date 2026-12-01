@@ -154,6 +154,8 @@ src/
   lib/rutas.ts                navegación y metadatos por página
   lib/movimiento.ts           animaciones (respetan "reducir movimiento")
   lib/idioma.ts               español / inglés
+  lib/analytics.ts            Google Analytics, solo con consentimiento
+  lib/seguimiento.ts          secciones vistas, tiempo y clics (docs/seguimiento.md)
   textos/                     textos de la interfaz y traducciones
   admin/                      panel: arranque, segunda verificación, importar JSON, traducciones
 admin/index.html, editor/index.html   panel de edición (Decap CMS)

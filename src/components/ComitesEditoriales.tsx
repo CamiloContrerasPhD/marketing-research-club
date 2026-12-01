@@ -41,7 +41,7 @@ export function ComitesEditoriales() {
   if (REVISTAS_EDITORIALES.length === 0) return null;
 
   return (
-    <section className="relative overflow-hidden bg-mrc-blue-deep py-12 text-white sm:py-24">
+    <section data-seccion="comites-editoriales" className="relative overflow-hidden bg-mrc-blue-deep py-12 text-white sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-6">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-yellow">
           {T.antetitulo}
@@ -79,6 +79,7 @@ export function ComitesEditoriales() {
                   <button
                     key={g.id}
                     type="button"
+                    data-seguimiento={`comites-grupo-${g.id}`}
                     role="tab"
                     aria-selected={sel}
                     onClick={() => setGrupoMovil(g.id)}

@@ -18,7 +18,7 @@ export function HeroInterno({
   compacto?: boolean;
 }) {
   return (
-    <section className="relative overflow-hidden bg-mrc-blue-deep">
+    <section data-seccion="portada" className="relative overflow-hidden bg-mrc-blue-deep">
       <div className="absolute inset-0 bg-[radial-gradient(120%_100%_at_15%_0%,var(--mrc-blue-light)_0%,var(--mrc-blue)_42%,var(--mrc-blue-deep)_100%)]" />
       <div className="mrc-iso-grid mrc-iso-deriva absolute inset-0 opacity-35" />
       <div className="pointer-events-none absolute -left-20 bottom-10 h-64 w-64 rounded-full bg-mrc-yellow/10 blur-[110px]" />

@@ -135,7 +135,7 @@ export function PanelCiencia({ profesor }: { profesor: Profesor }) {
 
       {/* Destacadas */}
       {destacadas.length > 0 && (
-        <section className="mt-14" aria-label={tx.ciencia.destacadasAria}>
+        <section data-seccion="ciencia-destacadas" className="mt-14" aria-label={tx.ciencia.destacadasAria}>
           <h3 className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">{tx.ciencia.destacadas}</h3>
           <ul
             ref={refDestacadas}
@@ -165,7 +165,7 @@ export function PanelCiencia({ profesor }: { profesor: Profesor }) {
 
       {/* Todas, por año */}
       {publicaciones.length > 0 && (
-        <section className="mt-16" aria-label={tx.ciencia.publicaciones}>
+        <section data-seccion="ciencia-publicaciones" className="mt-16" aria-label={tx.ciencia.publicaciones}>
           <h3 className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">{tx.ciencia.publicaciones}</h3>
           {tiposPresentes.length > 1 && (
             <div

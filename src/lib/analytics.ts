@@ -87,12 +87,33 @@ export function activarAnalitica() {
  * GA4 no lo ve solo). Sin consentimiento o sin analítica, no hace nada.
  */
 export function registrarVista() {
-  if (!yaCargado || window.location.pathname === ultimaVista) return;
+  if (window.location.pathname === ultimaVista) return;
   ultimaVista = window.location.pathname;
+  antesDeVista.forEach((fn) => fn());
+  if (!yaCargado) return;
   gtag('event', 'page_view', {
     page_location: window.location.href,
     page_title: document.title,
   });
+}
+
+/**
+ * Envía un evento a GA4 (ver src/lib/seguimiento.ts para el catálogo).
+ * Sin consentimiento o sin analítica, no hace nada. Con `?seguimiento=debug`
+ * en la dirección, además lo muestra en la consola y lo marca para la
+ * vista DebugView de GA4.
+ */
+export function registrarEvento(nombre: string, parametros: Record<string, string | number> = {}) {
+  const depurar = typeof location !== 'undefined' && /[?&]seguimiento=debug\b/.test(location.search);
+  if (depurar) console.info('[seguimiento]', nombre, parametros, yaCargado ? '' : '(sin enviar: analítica no activa)');
+  if (!yaCargado) return;
+  gtag('event', nombre, depurar ? { ...parametros, debug_mode: true } : parametros);
+}
+
+/** Avisos antes de registrar una vista nueva (el seguimiento cierra la anterior). */
+const antesDeVista: (() => void)[] = [];
+export function alCambiarDeVista(fn: () => void) {
+  antesDeVista.push(fn);
 }
 
 /** Si ya había aceptado en una visita anterior, arranca sin preguntar. */

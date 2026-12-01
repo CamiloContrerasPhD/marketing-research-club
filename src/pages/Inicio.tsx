@@ -39,6 +39,7 @@ import { TeaserProfesores } from '@/components/al-mercado/TeaserProfesores';
 import { SITIO } from '@/config/sitio';
 import { recurso, useMetaPagina } from '@/lib/rutas';
 import { useT } from '@/lib/idioma';
+import { registrarEvento } from '@/lib/analytics';
 import { useConteo, useEnVista, useHeroeAlScroll } from '@/lib/movimiento';
 import { Isotipo } from '@/components/brand/Isotipo';
 import {
@@ -166,6 +167,7 @@ export default function Inicio() {
         `${C.hora}: ${selected ? tr.texto(selected.time) : 'N/A'}`,
       ].join('\n');
 
+      registrarEvento('inscripcion_sesion', { sesion: selected ? selected.title : 'sin especificar' });
       window.location.href = `mailto:${EMAIL_RECIPIENT}?subject=${encodeURIComponent(
         asunto,
       )}&body=${encodeURIComponent(cuerpo)}`;
@@ -190,7 +192,7 @@ export default function Inicio() {
     <>
 
       {/* ================= HERO — azul de marca dominante ================= */}
-      <section ref={heroe} className="relative flex min-h-[100svh] items-center overflow-hidden bg-mrc-blue-deep">
+      <section ref={heroe} data-seccion="portada" className="relative flex min-h-[100svh] items-center overflow-hidden bg-mrc-blue-deep">
         <div className="absolute inset-0 bg-[radial-gradient(120%_100%_at_15%_0%,var(--mrc-blue-light)_0%,var(--mrc-blue)_42%,var(--mrc-blue-deep)_100%)]" />
         <div className="mrc-iso-grid mrc-iso-deriva absolute inset-0 opacity-35" />
         {/* Fondo limpio (observación de la Facultad): un solo acento tenue y el
@@ -296,7 +298,7 @@ export default function Inicio() {
       </section>
 
       {/* ================= CIFRAS — claro ================= */}
-      <section className="border-b border-mrc-blue/10 bg-white py-14">
+      <section data-seccion="cifras" className="border-b border-mrc-blue/10 bg-white py-14">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <div data-aparecer="hijos" className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {[
@@ -317,6 +319,7 @@ export default function Inicio() {
       {/* ============ CÓMO FUNCIONA — azul profundo ============ */}
       <section
         id="como-funciona"
+        data-seccion="como-funciona"
         className="relative overflow-hidden bg-mrc-blue-deep py-16 sm:py-24"
       >
         <div className="mrc-iso-grid mrc-iso-deriva absolute inset-0 opacity-60" />
@@ -376,7 +379,7 @@ export default function Inicio() {
       </section>
 
       {/* ============ DOMINIOS — claro ============ */}
-      <section id="areas" className="bg-white py-16 sm:py-24">
+      <section id="areas" data-seccion="dominios" className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="mb-10 max-w-2xl sm:mb-14">
             <p data-aparecer className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">
@@ -436,7 +439,7 @@ export default function Inicio() {
       </section>
 
       {/* ============ MÉTODOS — azul profundo ============ */}
-      <section className="relative overflow-hidden bg-mrc-blue-deep py-16 sm:py-24">
+      <section data-seccion="metodos" className="relative overflow-hidden bg-mrc-blue-deep py-16 sm:py-24">
         <div className="mrc-iso-grid mrc-iso-deriva absolute inset-0 opacity-60" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
           <div className="mb-10 max-w-2xl sm:mb-14">
@@ -483,7 +486,7 @@ export default function Inicio() {
       </section>
 
       {/* ================= AGENDA — claro ================= */}
-      <section id="agenda" className="bg-mrc-paper-alt py-16 sm:py-24">
+      <section id="agenda" data-seccion="agenda" className="bg-mrc-paper-alt py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="mb-10 max-w-2xl sm:mb-12">
             <p data-aparecer className="text-xs font-bold uppercase tracking-[0.22em] text-mrc-blue">
@@ -508,6 +511,7 @@ export default function Inicio() {
               <button
                 key={event.id}
                 type="button"
+                data-seguimiento={`sesion: ${event.title}`}
                 onClick={() => setSelectedEvent(event)}
                 className={`${CARRUSEL_ITEM} hover-lift group overflow-hidden rounded-2xl border border-mrc-blue/10 bg-white text-left shadow-sm hover:border-mrc-blue/30`}
               >
@@ -568,7 +572,7 @@ export default function Inicio() {
       </section>
 
       {/* ================= FASES — azul profundo ================= */}
-      <section id="fases" className="relative overflow-hidden bg-mrc-blue-deep py-16 sm:py-24">
+      <section id="fases" data-seccion="fases" className="relative overflow-hidden bg-mrc-blue-deep py-16 sm:py-24">
         <div className="mrc-iso-grid mrc-iso-deriva absolute inset-0 opacity-60" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
           <div className="mb-10 max-w-2xl sm:mb-12">
@@ -604,7 +608,7 @@ export default function Inicio() {
       </section>
 
       {/* ================= NOSOTROS — claro ================= */}
-      <section id="nosotros" className="bg-white py-16 sm:py-24">
+      <section id="nosotros" data-seccion="nosotros" className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="grid items-center gap-12 sm:gap-14 lg:grid-cols-2 lg:gap-16">
             <div>
@@ -671,7 +675,7 @@ export default function Inicio() {
       </section>
 
       {/* ================= ÁREA DE MERCADEO — azul profundo ================= */}
-      <section id="area" className="relative overflow-hidden bg-mrc-blue-deep py-16 sm:py-24">
+      <section id="area" data-seccion="area-mercadeo" className="relative overflow-hidden bg-mrc-blue-deep py-16 sm:py-24">
         <div className="mrc-iso-grid mrc-iso-deriva absolute inset-0 opacity-60" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
           <div className="grid items-center gap-12 sm:gap-14 lg:grid-cols-2 lg:gap-16">
@@ -762,6 +766,7 @@ export default function Inicio() {
       {/* ====== OTRAS COSAS QUE DEBES CONOCER — subsección del Área ====== */}
       <section
         id="tambien-en-la-facultad"
+        data-seccion="tambien-en-la-facultad"
         className="relative overflow-hidden bg-mrc-blue-ink py-16 sm:py-20"
       >
         <div className="mrc-iso-grid mrc-iso-deriva absolute inset-0 opacity-40" />
@@ -849,7 +854,7 @@ export default function Inicio() {
       {SITIO.secciones.profesores === 'activo' && <TeaserProfesores />}
 
       {/* ============ QUÉ TE LLEVAS — claro ============ */}
-      <section id="certificacion" className="bg-mrc-paper-alt py-16 sm:py-24">
+      <section id="certificacion" data-seccion="que-te-llevas" className="bg-mrc-paper-alt py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="mb-10 grid items-end gap-6 sm:mb-14 sm:gap-8 lg:grid-cols-[1.2fr_1fr]">
             <div>
@@ -916,7 +921,7 @@ export default function Inicio() {
       </section>
 
       {/* ================= ALIADOS — banda clara, cierre de credibilidad ================= */}
-      <section id="aliados" className="border-t border-mrc-blue/10 bg-white py-16 sm:py-24">
+      <section id="aliados" data-seccion="aliados" className="border-t border-mrc-blue/10 bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-6">
           <div className="grid items-end gap-6 lg:grid-cols-[1.1fr_1fr]">
             <div>
@@ -948,7 +953,7 @@ export default function Inicio() {
       </section>
 
       {/* ================= CTA FINAL — amarillo de acento ================= */}
-      <section id="unete" className="bg-mrc-yellow py-16 sm:py-24">
+      <section id="unete" data-seccion="unete" className="bg-mrc-yellow py-16 sm:py-24">
         <div className="mx-auto max-w-4xl px-5 text-center sm:px-6">
           <div data-aparecer="iso">
             <Isotipo armado variant="principal" className="mx-auto h-14 w-auto overflow-visible" />

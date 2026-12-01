@@ -23,6 +23,7 @@ export function TeaserProfesores() {
     <section
       ref={ref}
       id="profesores"
+      data-seccion="profesores-teaser"
       className={`relative overflow-hidden bg-white ${visible ? 'is-visible' : ''}`}
     >
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-16">

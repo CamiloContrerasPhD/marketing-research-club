@@ -127,7 +127,7 @@ export default function PerfilProfesor({ slug }: { slug: string }) {
       </HeroInterno>
 
       {/* Pestañas */}
-      <div ref={panelRef} className="scroll-mt-20 border-b border-mrc-blue/10 bg-white">
+      <div ref={panelRef} data-seccion="perfil-pestanas" className="scroll-mt-20 border-b border-mrc-blue/10 bg-white">
         <Pestanas
           etiqueta={t.perfil.lados}
           actual={pestana}
@@ -139,7 +139,7 @@ export default function PerfilProfesor({ slug }: { slug: string }) {
         />
       </div>
 
-      <section className="bg-white py-14 sm:py-20">
+      <section data-seccion="perfil-contenido" className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-5xl px-5 sm:px-6">
           {pestana === 'mercado' && S.alMercado === 'activo' && (
             <div role="tabpanel" id="panel-mercado" aria-labelledby="pestana-mercado">

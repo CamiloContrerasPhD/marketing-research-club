@@ -57,6 +57,7 @@ export function Pestanas<T extends string>({
                 refs.current[id] = el;
               }}
               id={`pestana-${id}`}
+              data-seguimiento={`pestana-${id}`}
               role="tab"
               type="button"
               aria-selected={sel}
