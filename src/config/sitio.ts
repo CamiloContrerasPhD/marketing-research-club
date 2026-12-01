@@ -57,6 +57,18 @@ export const SITIO = {
     correo: 'semillero_marketing_uniandes@uniandes.onmicrosoft.com',
   },
 
+  /**
+   * Panel de edición (/admin para administradores, /editor para editores).
+   * `autenticacion` es la dirección del Worker de Cloudflare que hace el
+   * inicio de sesión con GitHub (ver docs/panel-admin.md). Mientras esté
+   * vacía, el panel explica cómo configurarlo y no deja entrar.
+   */
+  admin: {
+    repo: 'CamiloContrerasPhD/marketing-research-club',
+    rama: 'main',
+    autenticacion: '',
+  },
+
   enlaces: {
     facultad: 'https://administracion.uniandes.edu.co/programas/pregrados/',
     area: 'https://administracion.uniandes.edu.co/profesores/areas-academicas/mercadeo/',

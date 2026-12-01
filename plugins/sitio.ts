@@ -4,10 +4,10 @@
  *
  * 1. <head>: arma título, descripción, Open Graph, color del navegador,
  *    favicon y tipografía desde src/config/sitio.ts y src/config/marca.json.
- * 2. CSV: permite `import apariciones from '@/data/al-mercado.csv'`. Lee el
- *    archivo (UTF-8 o el formato que guarda Excel en español), lo valida y
- *    entrega solo las filas publicables. Si hay un error de edición, detiene
- *    la compilación con un mensaje que dice fila y columna.
+ * 2. Al mercado: `import filas from 'virtual:al-mercado'` entrega las
+ *    apariciones de src/data/al-mercado.json ya validadas y solo las
+ *    publicables. Si hay un error de edición, detiene la compilación con un
+ *    mensaje que dice qué aparición y qué campo.
  * 3. Páginas por ruta: al compilar escribe /profesores/index.html y una página
  *    por profesor, cada una con su título y descripción, para que un enlace
  *    compartido abra directo y se vea bien en LinkedIn o WhatsApp.
@@ -16,8 +16,11 @@
  *    y un perfil por profesor en inglés, enlaza cada página con su versión en
  *    el otro idioma (hreflang) y detiene la compilación si el inglés quedó
  *    incompleto o desactualizado (scripts/traducciones.mjs).
+ * 6. Panel de edición: escribe /admin y /editor (Decap CMS) con su
+ *    configuración generada desde los datos (scripts/admin-config.mjs) y
+ *    copia Decap desde node_modules, sin depender de un CDN.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import type { Plugin, ResolvedConfig } from 'vite';
 import { SITIO, tituloPagina } from '../src/config/sitio';
@@ -25,11 +28,23 @@ import marca from '../src/config/marca.json';
 import EN from '../src/textos/en.json';
 import DATOS_EN from '../src/textos/en-datos.json';
 import { revisar as revisarTraducciones } from '../scripts/traducciones.mjs';
+import { configPanel } from '../scripts/admin-config.mjs';
 
 const RAIZ = resolve(__dirname, '..');
 const RUTA_PROFESORES = resolve(RAIZ, 'src/data/profesores.json');
 const RUTA_CATEGORIAS = resolve(RAIZ, 'src/data/categorias-al-mercado.json');
+const RUTA_AL_MERCADO = resolve(RAIZ, 'src/data/al-mercado.json');
+const MODULO_AL_MERCADO = 'virtual:al-mercado';
 const INGLES = SITIO.secciones.ingles !== 'oculto';
+const DECAP = resolve(RAIZ, 'node_modules/decap-cms/dist');
+
+/** Configuración del panel para un rol, en JSON. */
+const configJson = (rol: 'admin' | 'editor', local: boolean) =>
+  JSON.stringify(configPanel({ raiz: RAIZ, rol, local, admin: SITIO.admin, sitioUrl: SITIO.url }), null, 2);
+
+/** Archivos de Decap que se publican (sin mapas de depuración). */
+const archivosDecap = () =>
+  existsSync(DECAP) ? readdirSync(DECAP).filter((f) => !f.endsWith('.map') && !f.startsWith('cms.') && !/^\d+\.cms\.js/.test(f)) : [];
 
 /** "/profesores/x" → "/en/faculty/x" (mismas equivalencias que src/lib/idioma.ts). */
 function rutaEn(ruta: string) {
@@ -37,7 +52,9 @@ function rutaEn(ruta: string) {
   return partes === '/' ? '/en' : `/en${partes}`;
 }
 const urlDe = (ruta: string) => `${SITIO.url}${ruta === '/' ? '/' : `${ruta}/`}`;
-const PROFESORES_EN = (DATOS_EN as { profesores: Record<string, { cargo?: string; frase?: string }> }).profesores;
+const PROFESORES_EN: Record<string, { cargo?: string; frase?: string }> = Object.fromEntries(
+  (DATOS_EN as { profesores: { slug: string; cargo?: string; frase?: string }[] }).profesores.map((p) => [p.slug, p]),
+);
 
 interface Profesor {
   slug: string;
@@ -60,136 +77,79 @@ function leerJson<T>(ruta: string): T {
   }
 }
 
-/* ------------------------------------------------------------------ CSV */
+/* ------------------------------------------------------------ Al mercado */
 
-/** Decodifica UTF-8 y, si no lo es, el Windows-1252 que guarda Excel. */
-function decodificar(bytes: Buffer) {
-  try {
-    return new TextDecoder('utf-8', { fatal: true }).decode(bytes).replace(/^\uFEFF/, '');
-  } catch {
-    return new TextDecoder('windows-1252').decode(bytes);
-  }
+interface AparicionJson {
+  profesor?: string;
+  fecha?: string;
+  fechaTexto?: string;
+  categoria?: string;
+  medio?: string;
+  seccion?: string;
+  formato?: string;
+  titulo?: string;
+  tema?: string;
+  temas?: string[];
+  url?: string;
+  publicar?: boolean;
+  verificacion?: string;
 }
 
-/** CSV con comillas, saltos de línea dentro de celdas y separador , o ; */
-function parsearCsv(texto: string): string[][] {
-  const primera = texto.split(/\r?\n/, 1)[0];
-  const sep = (primera.match(/;/g)?.length ?? 0) > (primera.match(/,/g)?.length ?? 0) ? ';' : ',';
-  const filas: string[][] = [];
-  let fila: string[] = [];
-  let celda = '';
-  let comillas = false;
-  for (let i = 0; i < texto.length; i++) {
-    const c = texto[i];
-    if (comillas) {
-      if (c === '"' && texto[i + 1] === '"') {
-        celda += '"';
-        i++;
-      } else if (c === '"') comillas = false;
-      else celda += c;
-    } else if (c === '"') comillas = true;
-    else if (c === sep) {
-      fila.push(celda);
-      celda = '';
-    } else if (c === '\n' || c === '\r') {
-      if (c === '\r' && texto[i + 1] === '\n') i++;
-      fila.push(celda);
-      filas.push(fila);
-      fila = [];
-      celda = '';
-    } else celda += c;
-  }
-  if (celda !== '' || fila.length) {
-    fila.push(celda);
-    filas.push(fila);
-  }
-  return filas.filter((f) => f.some((v) => v.trim() !== ''));
-}
-
-const COLUMNAS = [
-  'profesor',
-  'fecha',
-  'fecha_texto',
-  'categoria',
-  'medio',
-  'seccion',
-  'formato',
-  'titulo',
-  'tema',
-  'temas',
-  'url',
-  'publicar',
-  'verificacion',
-] as const;
-
-function cargarAlMercado(ruta: string) {
+function cargarAlMercado() {
   const datosProf = leerJson<{ temas: { id: string }[]; profesores: Profesor[] }>(RUTA_PROFESORES);
   const datosCat = leerJson<{ categorias: { id: string }[] }>(RUTA_CATEGORIAS);
   const slugs = new Set(datosProf.profesores.map((p) => p.slug));
   const temas = new Set(datosProf.temas.map((t) => t.id));
   const categorias = new Set(datosCat.categorias.map((c) => c.id));
+  const { apariciones: lista } = leerJson<{ apariciones: AparicionJson[] }>(RUTA_AL_MERCADO);
 
-  const filas = parsearCsv(decodificar(readFileSync(ruta)));
-  const encabezado = filas[0].map((h) => h.trim().toLowerCase());
-  const faltan = COLUMNAS.filter((c) => !encabezado.includes(c));
-  if (faltan.length) {
-    throw new Error(`\n✖ al-mercado.csv: faltan las columnas ${faltan.join(', ')}.\n`);
-  }
-
+  const texto = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
   const errores: string[] = [];
-  const apariciones = [];
-  for (let n = 1; n < filas.length; n++) {
-    const v = Object.fromEntries(
-      encabezado.map((h, j) => [h, (filas[n][j] ?? '').trim()]),
-    ) as Record<(typeof COLUMNAS)[number], string>;
-    const fila = n + 1; // número de fila tal como se ve en Excel
-    const publicar = v.publicar.toLowerCase().replace('í', 'i');
-    if (!['si', 'no'].includes(publicar)) {
-      errores.push(`fila ${fila}: "publicar" dice "${v.publicar}"; usa si o no`);
-      continue;
+  const apariciones: { fecha: string; temas: string[]; [campo: string]: string | string[] }[] = [];
+  lista.forEach((a, i) => {
+    const cual = `aparición ${i + 1}${a.titulo ? ` («${texto(a.titulo).slice(0, 50)}»)` : ''}`;
+    if (typeof a.publicar !== 'boolean') {
+      errores.push(`${cual}: "publicar" debe ser true o false`);
+      return;
     }
-    if (publicar === 'no') continue;
-
-    if (!slugs.has(v.profesor)) {
-      errores.push(`fila ${fila}: el profesor "${v.profesor}" no está en profesores.json`);
-    }
+    if (!a.publicar) return;
+    const v = {
+      profesor: texto(a.profesor),
+      fecha: texto(a.fecha),
+      categoria: texto(a.categoria),
+      medio: texto(a.medio),
+      titulo: texto(a.titulo),
+      url: texto(a.url),
+    };
+    if (!slugs.has(v.profesor)) errores.push(`${cual}: el profesor "${v.profesor}" no está en profesores.json`);
     if (!categorias.has(v.categoria)) {
-      errores.push(
-        `fila ${fila}: la categoría "${v.categoria}" no existe; usa ${[...categorias].join(', ')}`,
-      );
+      errores.push(`${cual}: la categoría "${v.categoria}" no existe; usa ${[...categorias].join(', ')}`);
     }
     if (!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(v.fecha)) {
-      errores.push(`fila ${fila}: "fecha" debe ser AAAA, AAAA-MM o AAAA-MM-DD (dice "${v.fecha}")`);
+      errores.push(`${cual}: "fecha" debe ser AAAA, AAAA-MM o AAAA-MM-DD (dice "${v.fecha}")`);
     }
-    if (!v.titulo) errores.push(`fila ${fila}: falta "titulo"`);
-    if (!v.medio) errores.push(`fila ${fila}: falta "medio"`);
-    if (v.url && !/^https?:\/\//.test(v.url)) {
-      errores.push(`fila ${fila}: "url" debe empezar por https:// (dice "${v.url}")`);
-    }
-    const listaTemas = v.temas.split(/[;,|]/).map((t) => t.trim()).filter(Boolean);
+    if (!v.titulo) errores.push(`${cual}: falta "titulo"`);
+    if (!v.medio) errores.push(`${cual}: falta "medio"`);
+    if (v.url && !/^https?:\/\//.test(v.url)) errores.push(`${cual}: "url" debe empezar por https:// (dice "${v.url}")`);
+    const listaTemas = (Array.isArray(a.temas) ? a.temas : []).map(texto).filter(Boolean);
     for (const t of listaTemas) {
-      if (!temas.has(t)) errores.push(`fila ${fila}: el tema "${t}" no está en el catálogo de profesores.json`);
+      if (!temas.has(t)) errores.push(`${cual}: el tema "${t}" no está en el catálogo de profesores.json`);
     }
-
     apariciones.push({
-      id: `${v.profesor}-${fila}`,
-      profesor: v.profesor,
-      fecha: v.fecha,
-      fechaTexto: v.fecha_texto,
-      categoria: v.categoria,
-      medio: v.medio,
-      seccion: v.seccion,
-      formato: v.formato,
-      titulo: v.titulo,
-      tema: v.tema,
+      // El mismo id que tenía cada fila del antiguo CSV (fila 2 = primera aparición).
+      id: `${v.profesor}-${i + 2}`,
+      ...v,
+      fechaTexto: texto(a.fechaTexto),
+      seccion: texto(a.seccion),
+      formato: texto(a.formato),
+      tema: texto(a.tema),
       temas: listaTemas,
-      url: v.url,
     });
-  }
+  });
 
   if (errores.length) {
     throw new Error(
-      `\n✖ ${errores.length} problema(s) en src/data/al-mercado.csv:\n` +
+      `\n✖ ${errores.length} problema(s) en src/data/al-mercado.json:\n` +
         errores.map((e) => `  · ${e}`).join('\n') +
         '\n',
     );
@@ -252,6 +212,34 @@ export function sitio(): Plugin {
       config = c;
     },
 
+    // En desarrollo: la configuración del panel (con edición local de archivos
+    // vía `npx decap-server`) y Decap desde node_modules.
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const ruta = (req.url ?? '').split('?')[0];
+        // /admin y /editor abren el panel (en producción lo hace GitHub Pages).
+        if (/^\/(admin|editor)\/?$/.test(ruta)) {
+          req.url = `${ruta.replace(/\/$/, '')}/index.html`;
+          return next();
+        }
+        const rol = ruta === '/admin/config.json' ? 'admin' : ruta === '/editor/config.json' ? 'editor' : null;
+        if (rol) {
+          res.setHeader('Content-Type', 'application/json; charset=utf-8');
+          res.end(configJson(rol, true));
+          return;
+        }
+        if (ruta.startsWith('/admin/decap/')) {
+          const archivo = resolve(DECAP, ruta.slice('/admin/decap/'.length));
+          if (archivo.startsWith(DECAP) && existsSync(archivo)) {
+            res.setHeader('Content-Type', archivo.endsWith('.wasm') ? 'application/wasm' : 'text/javascript');
+            res.end(readFileSync(archivo));
+            return;
+          }
+        }
+        next();
+      });
+    },
+
     // Revisa profesores.json al arrancar, para fallar temprano y claro.
     buildStart() {
       const { profesores, temas } = leerJson<{ temas: { id: string }[]; profesores: Profesor[] }>(
@@ -291,12 +279,17 @@ export function sitio(): Plugin {
       }
     },
 
+    resolveId(id) {
+      return id === MODULO_AL_MERCADO ? `\0${MODULO_AL_MERCADO}` : null;
+    },
+
     load(id) {
-      if (!id.endsWith('.csv')) return null;
+      if (id !== `\0${MODULO_AL_MERCADO}`) return null;
+      this.addWatchFile(RUTA_AL_MERCADO);
       this.addWatchFile(RUTA_PROFESORES);
       this.addWatchFile(RUTA_CATEGORIAS);
       try {
-        return `export default ${JSON.stringify(cargarAlMercado(id))};`;
+        return `export default ${JSON.stringify(cargarAlMercado())};`;
       } catch (e) {
         this.error((e as Error).message);
       }
@@ -398,7 +391,15 @@ export function sitio(): Plugin {
           )
           .join('\n')}\n</urlset>\n`,
       );
-      escribir('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITIO.url}/sitemap.xml\n`);
+      escribir('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /editor/\n\nSitemap: ${SITIO.url}/sitemap.xml\n`);
+
+      // Panel de edición: configuración por rol y Decap.
+      escribir('admin/config.json', configJson('admin', false));
+      escribir('editor/config.json', configJson('editor', false));
+      const decap = archivosDecap();
+      if (!decap.length) this.warn('No se encontró decap-cms en node_modules: el panel /admin no funcionará (npm install).');
+      mkdirSync(resolve(salida, 'admin/decap'), { recursive: true });
+      decap.forEach((f) => copyFileSync(resolve(DECAP, f), resolve(salida, 'admin/decap', f)));
     },
   };
 }

@@ -85,12 +85,22 @@ export function cambiarIdioma(idioma: Idioma) {
 
 /* ------------------------------------------------------------- textos */
 
-type DatosEn = {
+/** en-datos.json guarda listas (editables en el panel /admin); aquí se indexan. */
+type DatosEnArchivo = {
+  profesores: { slug: string; cargo?: string; frase?: string }[];
+  categorias: { id: string; etiqueta?: string; singular?: string; descripcion?: string }[];
+  frases: { es: string; en: string }[];
+};
+const ARCHIVO = DATOS_EN as unknown as DatosEnArchivo;
+const DATOS = {
+  profesores: Object.fromEntries(ARCHIVO.profesores.map(({ slug, ...r }) => [slug, r])),
+  categorias: Object.fromEntries(ARCHIVO.categorias.map(({ id, ...r }) => [id, r])),
+  frases: Object.fromEntries(ARCHIVO.frases.map((f) => [f.es.trim(), f.en])),
+} as {
   profesores: Record<string, { cargo?: string; frase?: string }>;
   categorias: Record<string, { etiqueta?: string; singular?: string; descripcion?: string }>;
   frases: Record<string, string>;
 };
-const DATOS = DATOS_EN as unknown as DatosEn;
 
 /** Llena los espacios {n}, {nombre}… de un texto. */
 export function llenar(texto: string, valores: Record<string, string | number>) {

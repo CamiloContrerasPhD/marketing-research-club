@@ -1,8 +1,8 @@
 /**
- * Los .csv se importan ya convertidos y validados por plugins/sitio.ts.
- * Hoy el único es src/data/al-mercado.csv.
+ * Apariciones "Al mercado" de src/data/al-mercado.json, ya validadas por
+ * plugins/sitio.ts y con solo las publicables.
  */
-declare module '*.csv' {
+declare module 'virtual:al-mercado' {
   import type { Aparicion } from '@/data/al-mercado';
   const filas: Aparicion[];
   export default filas;

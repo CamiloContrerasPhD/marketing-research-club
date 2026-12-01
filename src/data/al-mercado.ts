@@ -3,16 +3,16 @@
  *
  * Fuentes editables (no se toca este archivo para cambiar contenido):
  *   - src/data/profesores.json           quiénes son, temas, enlaces
- *   - src/data/al-mercado.csv            cada aparición (se abre en Excel)
+ *   - src/data/al-mercado.json           cada aparición (también desde el panel /admin)
  *   - src/data/categorias-al-mercado.json tipos de aparición y sus etiquetas
  *
- * plugins/sitio.ts valida el CSV al compilar y entrega solo las filas con
- * publicar = si, ordenadas de la más reciente a la más antigua.
+ * plugins/sitio.ts valida las apariciones al compilar y entrega solo las que
+ * tienen publicar: true, ordenadas de la más reciente a la más antigua.
  */
 import { SITIO } from '@/config/sitio';
 import datosProfesores from './profesores.json';
 import datosCategorias from './categorias-al-mercado.json';
-import filas from './al-mercado.csv';
+import filas from 'virtual:al-mercado';
 
 export interface Aparicion {
   id: string;
@@ -91,9 +91,25 @@ const nombrePila = (p: Profesor) =>
   p.apellidos ? p.nombre.replace(p.apellidos, '').trim() : p.nombre.split(/\s+/)[0];
 const comparar = new Intl.Collator('es', { sensitivity: 'base' }).compare;
 
+/**
+ * Campos vacíos fuera: el panel /admin puede dejar "" en un enlace que se
+ * borró, y un enlace vacío no debe mostrarse.
+ */
+const sinVacios = (o: Record<string, string> = {}) =>
+  Object.fromEntries(Object.entries(o).filter(([, v]) => typeof v === 'string' && v.trim() !== ''));
+const limpiar = (p: Profesor): Profesor => ({
+  ...p,
+  foto: p.foto || undefined,
+  apellidos: p.apellidos || undefined,
+  perfilFacultad: p.perfilFacultad || undefined,
+  enlaces: sinVacios(p.enlaces),
+  ciencia: { ...p.ciencia, perfiles: sinVacios(p.ciencia?.perfiles), nombreCita: p.ciencia?.nombreCita || undefined },
+});
+
 /** Todos los profesores visibles, en orden alfabético por apellido y luego por nombre. */
 export const PROFESORES = (datosProfesores.profesores as unknown as Profesor[])
   .filter((p) => p.visible !== false)
+  .map(limpiar)
   .sort((a, b) => comparar(apellidos(a), apellidos(b)) || comparar(nombrePila(a), nombrePila(b)));
 const PROFESOR_POR_SLUG = new Map(PROFESORES.map((p) => [p.slug, p]));
 export const profesor = (slug: string) => PROFESOR_POR_SLUG.get(slug);
@@ -102,7 +118,7 @@ export const profesor = (slug: string) => PROFESOR_POR_SLUG.get(slug);
  * Apariciones publicables de profesores visibles, desde la fecha configurada.
  * Cada aparición conserva solo los temas que están en el perfil de su
  * profesor: el perfil manda, y así un tema que se le quita a un profesor
- * desaparece también de sus fichas sin editar el CSV.
+ * desaparece también de sus fichas sin editar las apariciones.
  */
 export const APARICIONES: Aparicion[] = (filas as Aparicion[])
   .filter(
@@ -167,7 +183,7 @@ const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'o
 /**
  * "2026-10-24" → "24 oct 2026"; "2026-10" → "oct 2026"; "2026" → "2026".
  * En inglés (locale "en-US"): "Oct 24, 2026" y "Oct 2026". fechaTexto se
- * traduce afuera (ver useT().texto), porque es texto libre del CSV.
+ * traduce afuera (ver useT().texto), porque es texto libre de las apariciones.
  */
 export function fechaLegible(a: Pick<Aparicion, 'fecha' | 'fechaTexto'>, locale = 'es-CO') {
   if (a.fechaTexto) return a.fechaTexto;

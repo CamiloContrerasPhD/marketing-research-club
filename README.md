@@ -67,7 +67,9 @@ directo y se ve bien al compartirlo.
 
 ## Qué se edita y dónde
 
-Nada general se edita en los componentes. Cada cosa tiene un solo lugar:
+Nada general se edita en los componentes. Cada cosa tiene un solo lugar, y
+casi todo se puede editar desde el **panel `/admin`** sin tocar archivos
+(ver [docs/panel-admin.md](docs/panel-admin.md)):
 
 | Quiero cambiar… | Archivo |
 | --- | --- |
@@ -75,30 +77,33 @@ Nada general se edita en los componentes. Cada cosa tiene un solo lugar:
 | Nombre, descripción, menú, pie de página, correo, enlaces institucionales, analítica, secciones encendidas o apagadas | `src/config/sitio.ts` |
 | Sesiones, horario, ranking | `src/data/sessions.json` |
 | Profesores (datos, foto, temas, enlaces, perfiles científicos) | `src/data/profesores.json` |
-| Apariciones "Al mercado" | `src/data/al-mercado.csv` (se abre en Excel) |
+| Apariciones "Al mercado" | `src/data/al-mercado.json` |
+| Aliados (logos del inicio) | `src/data/aliados.json` |
+| Comités editoriales | `src/data/comites-editoriales.json` |
+| Textos de la interfaz (español / inglés) | `src/textos/es.json` / `src/textos/en.json` |
+| Inglés de los datos (cargos, frases, sesiones…) | `src/textos/en-datos.json` |
 | Tipos de aparición y sus etiquetas | `src/data/categorias-al-mercado.json` |
 | Publicaciones (Ciencia): ocultar, destacar, sumar conferencias | `src/data/ciencia-manual.json` |
 
 Si un archivo de datos tiene un error (un profesor que no existe, una fecha
 mal escrita, una categoría inventada), la compilación se detiene con un
-mensaje que dice la fila y el problema, y el sitio publicado no se rompe.
+mensaje que dice dónde está y qué falla, y el sitio publicado no se rompe.
 
 ### Sumar una aparición "Al mercado"
 
-Abrir `src/data/al-mercado.csv` en Excel y agregar una fila:
+Desde el panel (`/admin` → Al mercado: apariciones → agregar), o en
+`src/data/al-mercado.json`, un elemento más en `apariciones`:
 
 - `profesor`: el `slug` del profesor (`camilo-rojas-contreras`).
-- `fecha`: `AAAA-MM-DD`, `AAAA-MM` o `AAAA`. `fecha_texto` reemplaza la fecha
-  visible cuando hace falta ("Sitio vigente").
-- `categoria`: `columna`, `prensa`, `al-aire`, `escenarios`, `comunidad`,
-  `uniandes`, `canal-propio` o `reconocimiento`.
+- `fecha`: `AAAA-MM-DD`, `AAAA-MM` o `AAAA`. `fechaTexto` reemplaza la fecha
+  visible cuando hace falta ("Sitio vigente"); necesita su inglés.
+- `categoria`: el `id` de una categoría de `categorias-al-mercado.json`.
 - `medio`: nombre corto y siempre igual ("Portafolio", "Revista P&M"); agrupa el cintillo.
   `seccion` lleva el detalle ("El Monedero").
-- `temas`: ids del catálogo de `profesores.json`, separados por `;`.
-- `publicar`: `si` o `no`. Las filas en `no` se guardan pero no se muestran.
+- `temas`: lista de ids del catálogo de `profesores.json`.
+- `publicar`: `true` o `false`. Las que están en `false` se guardan pero no se muestran.
 
-Excel en español guarda el CSV con `;` y otra codificación; el sitio entiende
-ambos formatos.
+Para cargar muchas a la vez: panel → Importar JSON (modo "agregar").
 
 ### Sumar un profesor
 
@@ -132,7 +137,7 @@ como "Próximamente") u `'oculto'`.
 
 ```
 index.html                    esqueleto; el <head> lo arma plugins/sitio.ts
-plugins/sitio.ts              <head>, lectura y validación del CSV, páginas por ruta, sitemap
+plugins/sitio.ts              <head>, validación de los datos, páginas por ruta, sitemap, panel /admin
 src/
   App.tsx                     tabla de rutas
   config/marca.json           identidad visual (fuente única)
@@ -148,6 +153,13 @@ src/
   data/                       contenidos editables
   lib/rutas.ts                navegación y metadatos por página
   lib/movimiento.ts           animaciones (respetan "reducir movimiento")
+  lib/idioma.ts               español / inglés
+  textos/                     textos de la interfaz y traducciones
+  admin/                      panel: arranque, segunda verificación, importar JSON, traducciones
+admin/index.html, editor/index.html   panel de edición (Decap CMS)
+admin/herramientas.html       página de las herramientas del panel
+scripts/admin-config.mjs      configuración del panel, generada desde los datos
+scripts/traducciones*.mjs     revisión del inglés (terminal, compilación y panel)
 public/brand/                 logos SVG
 ```
 

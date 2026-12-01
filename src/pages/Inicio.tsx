@@ -936,11 +936,11 @@ export default function Inicio() {
           <div data-aparecer="hijos" className="mt-10 grid grid-cols-2 gap-px sm:mt-14 overflow-hidden rounded-2xl border border-mrc-blue/10 bg-mrc-blue/10 sm:grid-cols-3 lg:grid-cols-5">
             {ALIADOS.map((aliado) => (
               <div
-                key={aliado.archivo}
+                key={aliado.logo}
                 className="group flex h-24 items-center justify-center bg-white px-4 sm:h-28 sm:px-6"
                 title={aliado.nombre}
               >
-                <LogoAliado src={recurso(`brand/aliados/${aliado.archivo}.png`)} nombre={aliado.nombre} />
+                <LogoAliado src={recurso(aliado.logo)} nombre={aliado.nombre} />
               </div>
             ))}
           </div>

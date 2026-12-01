@@ -1,158 +1,427 @@
 {
-  "_instrucciones": "English versions of the texts that live in the data files (profesores.json, categorias-al-mercado.json, comites-editoriales.json, al-mercado.csv). Titles of papers, journals, outlets and events are not translated. 'frases' is keyed by the Spanish text itself. Run npm run traducciones to see what is missing or out of date.",
-  "profesores": {
-    "felipe-reinoso-carvalho": {
+  "_instrucciones": "English versions of the texts that live in the data files (profesores.json, categorias-al-mercado.json, comites-editoriales.json, al-mercado.json, sessions.json). Lists, so they can be edited in the /admin panel: 'profesores' by slug, 'categorias' by id, 'frases' as pairs { es, en } where 'es' is the Spanish text exactly as it appears in the data. Titles of papers, journals, outlets and events are not translated. Run npm run traducciones (or open Traducciones in the panel) to see what is missing or out of date.",
+  "profesores": [
+    {
+      "slug": "felipe-reinoso-carvalho",
       "cargo": "Associate Professor",
       "frase": "Studies how sight, sound, smell, taste, and touch shape what we perceive and how we behave as consumers."
     },
-    "fabian-ruiz-lombana": {
+    {
+      "slug": "fabian-ruiz-lombana",
       "cargo": "Distinguished Professional · Director, Marketing Portfolio",
       "frase": "Brings customer experience and personal branding into the conversation with companies and professionals."
     },
-    "oscar-naranjo-del-giudice": {
+    {
+      "slug": "oscar-naranjo-del-giudice",
       "cargo": "Assistant Professor",
       "frase": "Researches services that transform well-being and spaces that fall outside the norm."
     },
-    "aniket-sengupta": {
+    {
+      "slug": "aniket-sengupta",
       "cargo": "Assistant Professor",
       "frase": "Analyzes how consumers adopt technology and how brands reach them."
     },
-    "camilo-rojas-contreras": {
+    {
+      "slug": "camilo-rojas-contreras",
       "cargo": "Assistant Professor",
       "frase": "Studies how artificial intelligence is changing consumer behavior and brand management."
     },
-    "andres-barrios-fajardo": {
+    {
+      "slug": "andres-barrios-fajardo",
       "cargo": "Associate Professor · Chair, Marketing Department",
       "frase": "Researches marketing strategies for problems where business, poverty, and social conflict intersect."
     }
-  },
-  "categorias": {
-    "columna": {
+  ],
+  "categorias": [
+    {
+      "id": "columna",
       "etiqueta": "Columns",
       "singular": "Column",
       "descripcion": "Op-eds and articles written by the faculty member"
     },
-    "prensa": {
+    {
+      "id": "prensa",
       "etiqueta": "In the press",
       "singular": "In the press",
       "descripcion": "Stories where the faculty member is quoted as an expert or mentioned"
     },
-    "al-aire": {
+    {
+      "id": "al-aire",
       "etiqueta": "On air",
       "singular": "On air",
       "descripcion": "Podcasts, radio, TV, interviews, and TEDx talks"
     },
-    "escenarios": {
+    {
+      "id": "escenarios",
       "etiqueta": "Stages",
       "singular": "Stage",
       "descripcion": "Industry conferences and events"
     },
-    "comunidad": {
+    {
+      "id": "comunidad",
       "etiqueta": "Community",
       "singular": "Community",
       "descripcion": "Documentaries, exhibitions, and community projects"
     },
-    "uniandes": {
+    {
+      "id": "uniandes",
       "etiqueta": "From Los Andes",
       "singular": "From Los Andes",
       "descripcion": "Outreach on the University's and the School's channels"
     },
-    "canal-propio": {
+    {
+      "id": "canal-propio",
       "etiqueta": "Own channels",
       "singular": "Own channel",
       "descripcion": "The faculty member's own websites, channels, and series"
     },
-    "reconocimiento": {
+    {
+      "id": "reconocimiento",
       "etiqueta": "Recognition",
       "singular": "Recognition",
       "descripcion": "Awards and editorial roles"
     }
-  },
-  "frases": {
-    "Comité editorial": "Editorial board",
-    "Comité editorial de revisión": "Editorial review board",
-    "Editor asociado": "Associate editor",
-    "Editor asociado y comité de política editorial": "Associate editor and editorial policy board",
-    "Editor del tema de investigación": "Research topic editor",
-    "Editor invitado": "Guest editor",
-    "Edición ago.–sep. 2026": "Aug.–Sept. 2026 issue",
-    "Abril de 2026, transmisión en vivo": "April 2026, livestream",
-    "Charla de 2025, video publicado en mayo de 2026": "2025 talk, video posted in May 2026",
-    "Estreno el 15 de octubre de 2026": "Premiered October 15, 2026",
-    "Sitio vigente": "Live site",
-    "2025, Día del Administrador": "2025, Management Professionals' Day",
-    "Lunes": "Mondays",
-    "15:30 - 17:00": "3:30–5:00 PM",
-    "Bogotá · presencial y virtual": "Bogotá · in person and online",
-    "Marketing QS 2026": "QS Marketing 2026",
-    "Colombia": "Colombia",
-    "Latinoamérica": "Latin America",
-    "Mundo": "World",
-    "Fase 1": "Phase 1",
-    "Fase 2": "Phase 2",
-    "Fase 3": "Phase 3",
-    "Fase 4": "Phase 4",
-    "Fundamentos y Sentidos": "Foundations and the Senses",
-    "Datos y Mercado": "Data and the Market",
-    "Profundización": "Going Deeper",
-    "Integración Final": "Final Integration",
-    "Equipo del Club": "Club team",
-    "Profesores del Área": "Marketing Department faculty",
-    "Felipe Reinoso-Carvalho": "Felipe Reinoso-Carvalho",
-    "Oscar Naranjo del Giudice": "Oscar Naranjo del Giudice",
-    "Camilo Rojas Contreras": "Camilo Rojas Contreras",
-    "Consultora en Investigación de Mercados": "Market research firm",
-    "Miembros del Club": "Club members",
-    "Aniket Sengupta": "Aniket Sengupta",
-    "Andrés Barrios": "Andrés Barrios",
-    "Miembros del Club + Jurado": "Club members + judges",
-    "Lanzamiento y Speed Research Dating": "Kickoff and Speed Research Dating",
-    "Lunes 26 de enero": "Monday, January 26",
-    "Bienvenida al semillero, presentación de objetivos y actividad de networking para conocer a los miembros y formar equipos de investigación.": "Welcome to the research group, an overview of its goals, and a networking activity to meet the members and form research teams.",
-    "Método Científico en Marketing": "The Scientific Method in Marketing",
-    "Lunes 02 de febrero": "Monday, February 2",
-    "Fundamentos del método científico aplicado a la investigación de mercados. Formulación de preguntas, hipótesis y diseño de estudios.": "Foundations of the scientific method applied to market research. Framing questions, developing hypotheses, and designing studies.",
-    "Experimento de Sentidos": "A Sensory Experiment",
-    "Lunes 09 de febrero": "Monday, February 9",
-    "Exploración de la mercadotecnia sensorial y cómo los sentidos influyen en el comportamiento del consumidor. Experiencia práctica incluida.": "An exploration of sensory marketing and how the senses shape consumer behavior. Includes a hands-on experience.",
-    "Club de Lectura y Gaps": "Reading Club and Research Gaps",
-    "Lunes 16 de febrero": "Monday, February 16",
-    "Análisis de artículos científicos relevantes e identificación de gaps de investigación para desarrollar proyectos originales.": "Discussion of relevant scientific articles and identification of research gaps to develop original projects.",
-    "Enfoque Social en Marketing": "A Social Lens on Marketing",
-    "Lunes 23 de febrero": "Monday, February 23",
-    "Perspectivas sobre marketing social, impacto en comunidades y responsabilidad corporativa en la investigación de mercados.": "Perspectives on social marketing, community impact, and corporate responsibility in market research.",
-    "Taller de Análisis Cuantitativo": "Quantitative Analysis Workshop",
-    "Lunes 02 de marzo": "Monday, March 2",
-    "Taller práctico de herramientas estadísticas para el análisis de datos de mercado. SPSS, R y técnicas de modelado.": "A hands-on workshop on statistical tools for analyzing market data. SPSS, R, and modeling techniques.",
-    "Consumer Insights": "Consumer Insights",
-    "Lunes 09 de marzo": "Monday, March 9",
-    "Descubrimiento de insights profundos del consumidor mediante técnicas avanzadas de investigación aplicada.": "Uncovering deep consumer insights through advanced applied research techniques.",
-    "Pitch de Ideas de Investigación": "Research Idea Pitches",
-    "Lunes 16 de marzo": "Monday, March 16",
-    "Presentación de propuestas de investigación por parte de los equipos. Feedback constructivo y selección de proyectos.": "Teams present their research proposals. Constructive feedback and project selection.",
-    "Marketing de Lujo y Exclusividad": "Luxury and Exclusivity Marketing",
-    "Lunes 23 de marzo": "Monday, March 23",
-    "Estrategias de marketing para marcas de lujo, gestión de exclusividad y comportamiento del consumidor de alta gama.": "Marketing strategies for luxury brands, managing exclusivity, and high-end consumer behavior.",
-    "Métodos Cualitativos y Mixtos en Marketing": "Qualitative and Mixed Methods in Marketing",
-    "Lunes 30 de marzo": "Monday, March 30",
-    "Diseño e implementación de estudios cualitativos y métodos mixtos para investigación de mercados profunda.": "Designing and conducting qualitative and mixed-methods studies for in-depth market research.",
-    "Avances de Proyectos": "Project Progress Reports",
-    "Lunes 06 de abril": "Monday, April 6",
-    "Sesión de seguimiento donde cada equipo presenta los avances de su proyecto de investigación y recibe retroalimentación.": "A check-in session where each team presents its research progress and receives feedback.",
-    "IA en Investigación": "AI in Research",
-    "Lunes 13 de abril": "Monday, April 13",
-    "Aplicaciones de inteligencia artificial en la investigación de mercados: automatización, análisis predictivo y generación de insights.": "Applications of artificial intelligence in market research: automation, predictive analytics, and insight generation.",
-    "Conferencia Tendencias Globales en Investigaciones de Mercado": "Talk: Global Trends in Market Research",
-    "Lunes 20 de abril": "Monday, April 20",
-    "Panorama global de las tendencias emergentes en investigación de mercados y su aplicación en contextos latinoamericanos.": "A global overview of emerging trends in market research and how they apply in Latin American settings.",
-    "Comunicación Científica y Diseño": "Science Communication and Design",
-    "Lunes 27 de abril": "Monday, April 27",
-    "Técnicas de comunicación científica efectiva, diseño de presentaciones y preparación de artículos académicos.": "Techniques for effective science communication, presentation design, and preparing academic articles.",
-    "Trabajos Generales": "Team Work Session",
-    "Lunes 04 de mayo": "Monday, May 4",
-    "Sesión de trabajo colaborativo para finalizar los proyectos de investigación y preparar las presentaciones finales.": "A collaborative work session to finish the research projects and prepare the final presentations.",
-    "DEMO DAY": "DEMO DAY",
-    "Lunes 11 de mayo": "Monday, May 11",
-    "Evento final donde los equipos presentan sus proyectos completos ante un jurado de expertos. Premiación a los mejores trabajos.": "The closing event, where teams present their completed projects to a panel of expert judges. Awards for the best work."
-  }
+  ],
+  "frases": [
+    {
+      "es": "Comité editorial",
+      "en": "Editorial board"
+    },
+    {
+      "es": "Comité editorial de revisión",
+      "en": "Editorial review board"
+    },
+    {
+      "es": "Editor asociado",
+      "en": "Associate editor"
+    },
+    {
+      "es": "Editor asociado y comité de política editorial",
+      "en": "Associate editor and editorial policy board"
+    },
+    {
+      "es": "Editor del tema de investigación",
+      "en": "Research topic editor"
+    },
+    {
+      "es": "Editor invitado",
+      "en": "Guest editor"
+    },
+    {
+      "es": "Edición ago.–sep. 2026",
+      "en": "Aug.–Sept. 2026 issue"
+    },
+    {
+      "es": "Abril de 2026, transmisión en vivo",
+      "en": "April 2026, livestream"
+    },
+    {
+      "es": "Charla de 2025, video publicado en mayo de 2026",
+      "en": "2025 talk, video posted in May 2026"
+    },
+    {
+      "es": "Estreno el 15 de octubre de 2026",
+      "en": "Premiered October 15, 2026"
+    },
+    {
+      "es": "Sitio vigente",
+      "en": "Live site"
+    },
+    {
+      "es": "2025, Día del Administrador",
+      "en": "2025, Management Professionals' Day"
+    },
+    {
+      "es": "Lunes",
+      "en": "Mondays"
+    },
+    {
+      "es": "15:30 - 17:00",
+      "en": "3:30–5:00 PM"
+    },
+    {
+      "es": "Bogotá · presencial y virtual",
+      "en": "Bogotá · in person and online"
+    },
+    {
+      "es": "Marketing QS 2026",
+      "en": "QS Marketing 2026"
+    },
+    {
+      "es": "Colombia",
+      "en": "Colombia"
+    },
+    {
+      "es": "Latinoamérica",
+      "en": "Latin America"
+    },
+    {
+      "es": "Mundo",
+      "en": "World"
+    },
+    {
+      "es": "Fase 1",
+      "en": "Phase 1"
+    },
+    {
+      "es": "Fase 2",
+      "en": "Phase 2"
+    },
+    {
+      "es": "Fase 3",
+      "en": "Phase 3"
+    },
+    {
+      "es": "Fase 4",
+      "en": "Phase 4"
+    },
+    {
+      "es": "Fundamentos y Sentidos",
+      "en": "Foundations and the Senses"
+    },
+    {
+      "es": "Datos y Mercado",
+      "en": "Data and the Market"
+    },
+    {
+      "es": "Profundización",
+      "en": "Going Deeper"
+    },
+    {
+      "es": "Integración Final",
+      "en": "Final Integration"
+    },
+    {
+      "es": "Equipo del Club",
+      "en": "Club team"
+    },
+    {
+      "es": "Profesores del Área",
+      "en": "Marketing Department faculty"
+    },
+    {
+      "es": "Felipe Reinoso-Carvalho",
+      "en": "Felipe Reinoso-Carvalho"
+    },
+    {
+      "es": "Oscar Naranjo del Giudice",
+      "en": "Oscar Naranjo del Giudice"
+    },
+    {
+      "es": "Camilo Rojas Contreras",
+      "en": "Camilo Rojas Contreras"
+    },
+    {
+      "es": "Consultora en Investigación de Mercados",
+      "en": "Market research firm"
+    },
+    {
+      "es": "Miembros del Club",
+      "en": "Club members"
+    },
+    {
+      "es": "Aniket Sengupta",
+      "en": "Aniket Sengupta"
+    },
+    {
+      "es": "Andrés Barrios",
+      "en": "Andrés Barrios"
+    },
+    {
+      "es": "Miembros del Club + Jurado",
+      "en": "Club members + judges"
+    },
+    {
+      "es": "Lanzamiento y Speed Research Dating",
+      "en": "Kickoff and Speed Research Dating"
+    },
+    {
+      "es": "Lunes 26 de enero",
+      "en": "Monday, January 26"
+    },
+    {
+      "es": "Bienvenida al semillero, presentación de objetivos y actividad de networking para conocer a los miembros y formar equipos de investigación.",
+      "en": "Welcome to the research group, an overview of its goals, and a networking activity to meet the members and form research teams."
+    },
+    {
+      "es": "Método Científico en Marketing",
+      "en": "The Scientific Method in Marketing"
+    },
+    {
+      "es": "Lunes 02 de febrero",
+      "en": "Monday, February 2"
+    },
+    {
+      "es": "Fundamentos del método científico aplicado a la investigación de mercados. Formulación de preguntas, hipótesis y diseño de estudios.",
+      "en": "Foundations of the scientific method applied to market research. Framing questions, developing hypotheses, and designing studies."
+    },
+    {
+      "es": "Experimento de Sentidos",
+      "en": "A Sensory Experiment"
+    },
+    {
+      "es": "Lunes 09 de febrero",
+      "en": "Monday, February 9"
+    },
+    {
+      "es": "Exploración de la mercadotecnia sensorial y cómo los sentidos influyen en el comportamiento del consumidor. Experiencia práctica incluida.",
+      "en": "An exploration of sensory marketing and how the senses shape consumer behavior. Includes a hands-on experience."
+    },
+    {
+      "es": "Club de Lectura y Gaps",
+      "en": "Reading Club and Research Gaps"
+    },
+    {
+      "es": "Lunes 16 de febrero",
+      "en": "Monday, February 16"
+    },
+    {
+      "es": "Análisis de artículos científicos relevantes e identificación de gaps de investigación para desarrollar proyectos originales.",
+      "en": "Discussion of relevant scientific articles and identification of research gaps to develop original projects."
+    },
+    {
+      "es": "Enfoque Social en Marketing",
+      "en": "A Social Lens on Marketing"
+    },
+    {
+      "es": "Lunes 23 de febrero",
+      "en": "Monday, February 23"
+    },
+    {
+      "es": "Perspectivas sobre marketing social, impacto en comunidades y responsabilidad corporativa en la investigación de mercados.",
+      "en": "Perspectives on social marketing, community impact, and corporate responsibility in market research."
+    },
+    {
+      "es": "Taller de Análisis Cuantitativo",
+      "en": "Quantitative Analysis Workshop"
+    },
+    {
+      "es": "Lunes 02 de marzo",
+      "en": "Monday, March 2"
+    },
+    {
+      "es": "Taller práctico de herramientas estadísticas para el análisis de datos de mercado. SPSS, R y técnicas de modelado.",
+      "en": "A hands-on workshop on statistical tools for analyzing market data. SPSS, R, and modeling techniques."
+    },
+    {
+      "es": "Consumer Insights",
+      "en": "Consumer Insights"
+    },
+    {
+      "es": "Lunes 09 de marzo",
+      "en": "Monday, March 9"
+    },
+    {
+      "es": "Descubrimiento de insights profundos del consumidor mediante técnicas avanzadas de investigación aplicada.",
+      "en": "Uncovering deep consumer insights through advanced applied research techniques."
+    },
+    {
+      "es": "Pitch de Ideas de Investigación",
+      "en": "Research Idea Pitches"
+    },
+    {
+      "es": "Lunes 16 de marzo",
+      "en": "Monday, March 16"
+    },
+    {
+      "es": "Presentación de propuestas de investigación por parte de los equipos. Feedback constructivo y selección de proyectos.",
+      "en": "Teams present their research proposals. Constructive feedback and project selection."
+    },
+    {
+      "es": "Marketing de Lujo y Exclusividad",
+      "en": "Luxury and Exclusivity Marketing"
+    },
+    {
+      "es": "Lunes 23 de marzo",
+      "en": "Monday, March 23"
+    },
+    {
+      "es": "Estrategias de marketing para marcas de lujo, gestión de exclusividad y comportamiento del consumidor de alta gama.",
+      "en": "Marketing strategies for luxury brands, managing exclusivity, and high-end consumer behavior."
+    },
+    {
+      "es": "Métodos Cualitativos y Mixtos en Marketing",
+      "en": "Qualitative and Mixed Methods in Marketing"
+    },
+    {
+      "es": "Lunes 30 de marzo",
+      "en": "Monday, March 30"
+    },
+    {
+      "es": "Diseño e implementación de estudios cualitativos y métodos mixtos para investigación de mercados profunda.",
+      "en": "Designing and conducting qualitative and mixed-methods studies for in-depth market research."
+    },
+    {
+      "es": "Avances de Proyectos",
+      "en": "Project Progress Reports"
+    },
+    {
+      "es": "Lunes 06 de abril",
+      "en": "Monday, April 6"
+    },
+    {
+      "es": "Sesión de seguimiento donde cada equipo presenta los avances de su proyecto de investigación y recibe retroalimentación.",
+      "en": "A check-in session where each team presents its research progress and receives feedback."
+    },
+    {
+      "es": "IA en Investigación",
+      "en": "AI in Research"
+    },
+    {
+      "es": "Lunes 13 de abril",
+      "en": "Monday, April 13"
+    },
+    {
+      "es": "Aplicaciones de inteligencia artificial en la investigación de mercados: automatización, análisis predictivo y generación de insights.",
+      "en": "Applications of artificial intelligence in market research: automation, predictive analytics, and insight generation."
+    },
+    {
+      "es": "Conferencia Tendencias Globales en Investigaciones de Mercado",
+      "en": "Talk: Global Trends in Market Research"
+    },
+    {
+      "es": "Lunes 20 de abril",
+      "en": "Monday, April 20"
+    },
+    {
+      "es": "Panorama global de las tendencias emergentes en investigación de mercados y su aplicación en contextos latinoamericanos.",
+      "en": "A global overview of emerging trends in market research and how they apply in Latin American settings."
+    },
+    {
+      "es": "Comunicación Científica y Diseño",
+      "en": "Science Communication and Design"
+    },
+    {
+      "es": "Lunes 27 de abril",
+      "en": "Monday, April 27"
+    },
+    {
+      "es": "Técnicas de comunicación científica efectiva, diseño de presentaciones y preparación de artículos académicos.",
+      "en": "Techniques for effective science communication, presentation design, and preparing academic articles."
+    },
+    {
+      "es": "Trabajos Generales",
+      "en": "Team Work Session"
+    },
+    {
+      "es": "Lunes 04 de mayo",
+      "en": "Monday, May 4"
+    },
+    {
+      "es": "Sesión de trabajo colaborativo para finalizar los proyectos de investigación y preparar las presentaciones finales.",
+      "en": "A collaborative work session to finish the research projects and prepare the final presentations."
+    },
+    {
+      "es": "DEMO DAY",
+      "en": "DEMO DAY"
+    },
+    {
+      "es": "Lunes 11 de mayo",
+      "en": "Monday, May 11"
+    },
+    {
+      "es": "Evento final donde los equipos presentan sus proyectos completos ante un jurado de expertos. Premiación a los mejores trabajos.",
+      "en": "The closing event, where teams present their completed projects to a panel of expert judges. Awards for the best work."
+    }
+  ]
 }

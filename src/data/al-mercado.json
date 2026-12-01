@@ -1,0 +1,1713 @@
+{
+  "_instrucciones": "Cada aparición de un profesor fuera de las revistas académicas (columnas, prensa, radio, escenarios…). Se edita desde el panel /admin o aquí. 'publicar': true la muestra en el sitio. 'fecha': AAAA, AAAA-MM o AAAA-MM-DD; 'fechaTexto' la reemplaza en pantalla si se llena ('Sitio vigente'). 'categoria' y cada id de 'temas' deben existir en categorias-al-mercado.json y en el catálogo de temas de profesores.json. 'verificacion' es una nota interna: no se publica.",
+  "apariciones": [
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2026-10-27",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "Instagram, Facebook y LinkedIn",
+      "formato": "video divulgación",
+      "titulo": "¿Es posible que tu perfume huela diferente según la música que escuchas?",
+      "tema": "crossmodalidad sonido-olfato (experimento con O Boticário)",
+      "temas": [
+        "sentidos"
+      ],
+      "url": "https://www.instagram.com/p/DfAdqvznFLf/",
+      "publicar": true,
+      "verificacion": "verificado (Instagram)"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2026-10-24",
+      "fechaTexto": "",
+      "categoria": "columna",
+      "medio": "Portafolio",
+      "seccion": "El Monedero",
+      "formato": "columna firmada",
+      "titulo": "El monedero: ¿Cómo las plataformas digitales usan sus datos para recomendar el consumo?",
+      "tema": "recomendación algorítmica",
+      "temas": [],
+      "url": "https://www.portafolio.co/opinion/analisis/el-monedero-como-las-plataformas-digitales-usan-sus-datos-para-recomendar-el-consumo-505058",
+      "publicar": true,
+      "verificacion": "verificado (byline)"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2026-08-30",
+      "fechaTexto": "",
+      "categoria": "columna",
+      "medio": "Portafolio",
+      "seccion": "El Monedero",
+      "formato": "columna firmada",
+      "titulo": "El Monedero: ¿Por qué es tan fácil entrar y tan difícil salir de las compras por suscripción?",
+      "tema": "suscripciones",
+      "temas": [],
+      "url": "https://www.portafolio.co/mis-finanzas/ahorro/el-monedero-por-que-es-tan-facil-entrar-y-tan-dificil-salir-de-las-compras-por-suscripcion-501464",
+      "publicar": true,
+      "verificacion": "verificado (byline)"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2026-08-27",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "Noticias",
+      "formato": "nota de divulgación",
+      "titulo": "¿Quiere disfrutar más su café? Estos factores pueden estar afectando su experiencia, según la ciencia",
+      "tema": "experiencia sensorial del café",
+      "temas": [
+        "sentidos"
+      ],
+      "url": "https://administracion.uniandes.edu.co/noticias/quiere-disfrutar-mas-su-cafe-estos-factores-pueden-estar-afectando-su-experiencia-segun-la-ciencia/",
+      "publicar": true,
+      "verificacion": "verificado (API del sitio)"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2026-08-24",
+      "fechaTexto": "",
+      "categoria": "prensa",
+      "medio": "El Tiempo",
+      "seccion": "",
+      "formato": "nota de prensa (fuente)",
+      "titulo": "La taza de café perfecta no depende solo del grano",
+      "tema": "experiencia sensorial café",
+      "temas": [
+        "sentidos"
+      ],
+      "url": "https://www.eltiempo.com/vida/ciencia/la-taza-de-cafe-perfecta-no-depende-solo-del-grano-estudio-revela-que-factores-influyen-en-la-experiencia-3580525",
+      "publicar": true,
+      "verificacion": "perfil Facultad"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2026-07-31",
+      "fechaTexto": "",
+      "categoria": "prensa",
+      "medio": "Portafolio",
+      "seccion": "El Monedero",
+      "formato": "fuente experta en nota (periodista: Brayan Silva)",
+      "titulo": "El monedero: precios terminados en .99 siguen influyendo en compras",
+      "tema": "precios psicológicos",
+      "temas": [],
+      "url": "https://www.portafolio.co/mis-finanzas/ahorro/el-monedero-precios-terminados-en-99-siguen-influyendo-en-compras-pese-a-que-los-consumidores-conocen-el-truco-499446",
+      "publicar": true,
+      "verificacion": "verificado (byline)"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2026-07-27",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "YouTube",
+      "formato": "video institucional",
+      "titulo": "Research Project - Prof. Felipe Reinoso-Carvalho",
+      "tema": "proyecto de investigación (sin descripción)",
+      "temas": [],
+      "url": "https://www.youtube.com/watch?v=xIC8wk6hxR4",
+      "publicar": true,
+      "verificacion": "verificado (YouTube)"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2026-07-02",
+      "fechaTexto": "",
+      "categoria": "prensa",
+      "medio": "Portafolio",
+      "seccion": "El Monedero",
+      "formato": "fuente experta en nota (periodista: Juan Martín Murillo)",
+      "titulo": "El Monedero: así organizan los supermercados sus productos clave para maximizar sus ventas",
+      "tema": "merchandising, góndolas",
+      "temas": [],
+      "url": "https://www.portafolio.co/negocios/comercio/el-monedero-asi-organizan-los-supermercados-sus-productos-clave-para-maximizar-sus-ventas-497405",
+      "publicar": true,
+      "verificacion": "verificado (byline)"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2026-07-02",
+      "fechaTexto": "",
+      "categoria": "al-aire",
+      "medio": "RockCast Podcast",
+      "seccion": "Con Pablo Rabelo",
+      "formato": "podcast",
+      "titulo": "PhD en marketing multisensorial enseña a influenciar con los 5 sentidos / Así te 'hackean' el cerebro las marcas sin que lo notes",
+      "tema": "marketing multisensorial y decisión de compra",
+      "temas": [
+        "sentidos"
+      ],
+      "url": "https://rock-cast.com/phd-en-marketing-multisensorial-ensena-a-influenciar-con-los-5-sentidos-felipe-reinoso-phd/",
+      "publicar": true,
+      "verificacion": "Google"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2026-06-27",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "Instagram",
+      "formato": "post divulgación (Día Nacional del Café)",
+      "titulo": "¿Creías que el café siempre sabe igual?",
+      "tema": "experiencia sensorial del café",
+      "temas": [
+        "sentidos"
+      ],
+      "url": "https://www.instagram.com/p/DaFxdi1lmMT/",
+      "publicar": true,
+      "verificacion": "verificado (Instagram)"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2026-06-22",
+      "fechaTexto": "",
+      "categoria": "prensa",
+      "medio": "La República",
+      "seccion": "Consumo",
+      "formato": "fuente experta en nota",
+      "titulo": "Así está el interés de consumo ante las marcas que celebran el mes del orgullo Lgbti",
+      "tema": "campañas del Mes del Orgullo, coherencia marca-causa",
+      "temas": [],
+      "url": "https://www.larepublica.co/consumo/como-es-el-consumo-durante-el-mes-del-orgullo-y-como-hacer-una-campana-exitosa-4417715",
+      "publicar": true,
+      "verificacion": "verificado (texto)"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2026-05-23",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "Instagram",
+      "formato": "video/post divulgación (sobre su nota en La República)",
+      "titulo": "Tras la pandemia… queremos coleccionar momentos",
+      "tema": "economía de la experiencia",
+      "temas": [
+        "experiencia"
+      ],
+      "url": "https://www.instagram.com/p/DYrqAfWjGxC/",
+      "publicar": true,
+      "verificacion": "verificado (Instagram)"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2026-04",
+      "fechaTexto": "Abril de 2026, transmisión en vivo",
+      "categoria": "uniandes",
+      "medio": "Marketing Xpress Session",
+      "seccion": "Posgrados en Mercadeo Uniandes",
+      "formato": "webinar abierto (invitado)",
+      "titulo": "¿Cómo la música puede realzar la experiencia olfativa de los cosméticos?",
+      "tema": "música y percepción de aromas/cosméticos",
+      "temas": [
+        "sentidos"
+      ],
+      "url": "https://www.youtube.com/watch?v=-yHQuSRhi6Q",
+      "publicar": true,
+      "verificacion": "verificado (YouTube + LinkedIn)"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2026-03-18",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "Instagram",
+      "formato": "post/video divulgación",
+      "titulo": "Nuestros sentidos influyen más de lo que creemos en lo que consumimos",
+      "tema": "marketing sensorial, experiencias multisensoriales",
+      "temas": [
+        "sentidos",
+        "experiencia"
+      ],
+      "url": "https://www.instagram.com/p/DWCCa6rD-Ip/",
+      "publicar": true,
+      "verificacion": "verificado (Instagram)"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2026-03-04",
+      "fechaTexto": "",
+      "categoria": "columna",
+      "medio": "La República",
+      "seccion": "Análisis",
+      "formato": "columna",
+      "titulo": "El boom de la economía de la experiencia en Colombia",
+      "tema": "economía de la experiencia",
+      "temas": [
+        "experiencia"
+      ],
+      "url": "https://www.larepublica.co/analisis/felipe-reinoso-4340636/el-boom-de-la-economia-de-la-experiencia-en-colombia-4340632",
+      "publicar": true,
+      "verificacion": "perfil Facultad"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2026-03",
+      "fechaTexto": "",
+      "categoria": "escenarios",
+      "medio": "Universidad del Pacífico",
+      "seccion": "UP Marketing Research 2026, Lima",
+      "formato": "conferencia en evento abierto con líderes del sector",
+      "titulo": "¿Cómo generar valor económico y social a través de la evidencia científica?",
+      "tema": "evidencia científica aplicada al marketing",
+      "temas": [],
+      "url": "https://www.facebook.com/upacifico/",
+      "publicar": true,
+      "verificacion": "LinkedIn propio + Google"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2025-09-26",
+      "fechaTexto": "",
+      "categoria": "reconocimiento",
+      "medio": "Facultad de Administración",
+      "seccion": "Instagram",
+      "formato": "video perfil ('conoce al profesor')",
+      "titulo": "¿Listos para conocer al profesor detrás de las clases?",
+      "tema": "perfil personal (no temático)",
+      "temas": [],
+      "url": "https://www.instagram.com/reel/DPESYd_jWrn/",
+      "publicar": false,
+      "verificacion": "verificado (Instagram)"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2025-08-23",
+      "fechaTexto": "",
+      "categoria": "prensa",
+      "medio": "IrishCentral",
+      "seccion": "EE. UU. e Irlanda",
+      "formato": "fuente citada en nota (en inglés)",
+      "titulo": "These Irish songs will make your Guinness taste better",
+      "tema": "música y percepción del sabor de la cerveza",
+      "temas": [
+        "sentidos",
+        "sonido-sabor"
+      ],
+      "url": "https://www.irishcentral.com/culture/entertainment/irish-songs-guinness-taste-better",
+      "publicar": true,
+      "verificacion": "verificado (texto)"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2024-12-15",
+      "fechaTexto": "",
+      "categoria": "columna",
+      "medio": "Rolling Stone",
+      "seccion": "Culture Council",
+      "formato": "artículo de opinión",
+      "titulo": "Leveraging Scientific Advisors for Business Success",
+      "tema": "asesores científicos en empresas",
+      "temas": [],
+      "url": "https://www.rollingstone.com/culture-council/articles/leveraging-scientific-advisors-business-success-1234837472/",
+      "publicar": true,
+      "verificacion": "perfil Facultad"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2024-10-25",
+      "fechaTexto": "",
+      "categoria": "al-aire",
+      "medio": "MBSense",
+      "seccion": "Podcast",
+      "formato": "podcast",
+      "titulo": "Capítulo 61. Felipe Reinoso nos comparte su experiencia como investigador sensorial de sonido",
+      "tema": "investigación sensorial de sonido, marketing de alimentos y diseño de experiencias",
+      "temas": [
+        "sentidos"
+      ],
+      "url": "https://www.youtube.com/watch?v=GDE6TjyAFIA",
+      "publicar": true,
+      "verificacion": "verificado (YouTube)"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2024-05-20",
+      "fechaTexto": "",
+      "categoria": "prensa",
+      "medio": "O Tempo",
+      "seccion": "Brasil",
+      "formato": "fuente en nota de prensa",
+      "titulo": "Doce ou azedo? Depende do som! Veja como a música pode afetar a percepção que temos do sabor da comida",
+      "tema": "sonido y percepción del sabor",
+      "temas": [
+        "sentidos",
+        "sonido-sabor"
+      ],
+      "url": "https://www.otempo.com.br/entretenimento/2024/5/20/esqueca-a-musica-ambiente-do-restaurante--sons-podem-afetar-a-pe",
+      "publicar": true,
+      "verificacion": "perfil Facultad (URL truncada en la fuente)"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2024-04-16",
+      "fechaTexto": "",
+      "categoria": "al-aire",
+      "medio": "TEDx Universidad de los Andes",
+      "seccion": "",
+      "formato": "charla TEDx",
+      "titulo": "Eres lo que sientes",
+      "tema": "sentidos, percepción y calidad de vida",
+      "temas": [
+        "sentidos",
+        "experiencia"
+      ],
+      "url": "https://www.youtube.com/watch?v=JDcsMBT6rGY",
+      "publicar": true,
+      "verificacion": "verificado (YouTube; fecha de publicación del video)"
+    },
+    {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2024-02-26",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Universidad de los Andes",
+      "seccion": "Noticias",
+      "formato": "nota de divulgación",
+      "titulo": "Sazón sonora: música y alimentos en el mismo plato",
+      "tema": "sonic seasoning, música que resalta sabores",
+      "temas": [
+        "sentidos",
+        "sonido-sabor"
+      ],
+      "url": "https://www.uniandes.edu.co/es/noticias/economia-y-negocios/sazon-sonora-musica-y-alimentos-en-el-mismo-plato",
+      "publicar": true,
+      "verificacion": "Google News"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2026",
+      "fechaTexto": "",
+      "categoria": "canal-propio",
+      "medio": "Charlas Motivacionales Colombia",
+      "seccion": "",
+      "formato": "agencia de conferencistas (perfil)",
+      "titulo": "Fabián Ruiz es conferencista de marca personal, liderazgo...",
+      "tema": "marca personal, liderazgo, CX",
+      "temas": [
+        "marca-personal"
+      ],
+      "url": "https://charlasmotivacionales.com.co/candidate/fabian-ruiz/",
+      "publicar": false,
+      "verificacion": "Google"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2026-11-18",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "YouTube · Marketing Xpress Session",
+      "formato": "webinar abierto (conductor; invitado Santiago Reyes)",
+      "titulo": "No necesitas más seguidores, necesitas más influencia",
+      "tema": "influencia, marca personal",
+      "temas": [
+        "marca-personal"
+      ],
+      "url": "https://www.youtube.com/watch?v=IaD5weNYi8s",
+      "publicar": true,
+      "verificacion": "verificado (YouTube)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2026-11-23",
+      "fechaTexto": "",
+      "categoria": "prensa",
+      "medio": "Revista Semana",
+      "seccion": "Especiales multimedia",
+      "formato": "fuente en nota",
+      "titulo": "La reputación corporativa gana espacio en la estrategia de las empresas colombianas",
+      "tema": "reputación corporativa (ranking Merco Empresas 2026), brand equity",
+      "temas": [
+        "marca"
+      ],
+      "url": "https://www.semana.com/especiales-multimedia/articulo/la-reputacion-corporativa-gana-espacio-en-la-estrategia-de-las-empresas-colombianas/2026",
+      "publicar": true,
+      "verificacion": "verificado (Google News + LinkedIn propio)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2026-10-26",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "Instagram",
+      "formato": "video divulgación",
+      "titulo": "¿Sientes que tu perfil/marca personal es igual al de todo el mundo?",
+      "tema": "marca personal en redes",
+      "temas": [
+        "marca-personal"
+      ],
+      "url": "https://www.instagram.com/p/De94kEhGqwc/",
+      "publicar": true,
+      "verificacion": "verificado (Instagram)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2026-10-23",
+      "fechaTexto": "",
+      "categoria": "al-aire",
+      "medio": "Revista P&M",
+      "seccion": "",
+      "formato": "conversación/entrevista (conductor)",
+      "titulo": "¿Qué ocurre en el cerebro antes de una compra?",
+      "tema": "neurociencia y decisión de compra (conversa con Daniel ...)",
+      "temas": [],
+      "url": "https://www.revistapym.com.co/articulos/mercadeo/102653/que-ocurre-en-el-cerebro-antes-de-una-compra",
+      "publicar": true,
+      "verificacion": "Google"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2026-10-21",
+      "fechaTexto": "",
+      "categoria": "al-aire",
+      "medio": "MC LATAM 2026",
+      "seccion": "Video de Revista P&M",
+      "formato": "entrevista en video (cobertura de evento)",
+      "titulo": "¿Hacia dónde se están moviendo las marcas del futuro?",
+      "tema": "marcas del futuro",
+      "temas": [
+        "marca"
+      ],
+      "url": "https://www.facebook.com/revistapym/videos/",
+      "publicar": true,
+      "verificacion": "Google (video de P&M en Facebook e Instagram)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2026-10-17",
+      "fechaTexto": "",
+      "categoria": "canal-propio",
+      "medio": "Fabián Ruiz Autor",
+      "seccion": "Canal de YouTube",
+      "formato": "serie de video propia",
+      "titulo": "Episodio 1: Vendiendo con Ciencia",
+      "tema": "ventas y neurociencia",
+      "temas": [],
+      "url": "https://www.youtube.com/watch?v=i8DRtpgtT1A",
+      "publicar": true,
+      "verificacion": "verificado (YouTube)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2026-10-14",
+      "fechaTexto": "",
+      "categoria": "prensa",
+      "medio": "Revista P&M",
+      "seccion": "",
+      "formato": "nota sobre su conferencia en MC LATAM 2026",
+      "titulo": "Experiencias que marcan tu diferencia",
+      "tema": "experiencia del cliente, embajadores de marca (libro)",
+      "temas": [
+        "experiencia",
+        "marca"
+      ],
+      "url": "https://www.revistapym.com.co/articulos/mercadeo/102334/experiencias-que-marcan-tu-diferencia",
+      "publicar": true,
+      "verificacion": "Google"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2026-10",
+      "fechaTexto": "",
+      "categoria": "escenarios",
+      "medio": "MC LATAM 2026",
+      "seccion": "Marketing Conference de Revista P&M",
+      "formato": "conferencia en evento de industria",
+      "titulo": "Experiencias que marcan tu diferencia",
+      "tema": "embajadores de marca, experiencia del empleado → experiencia del cliente",
+      "temas": [
+        "experiencia",
+        "marca"
+      ],
+      "url": "https://www.revistapym.com.co/articulos/mercadeo/102334/experiencias-que-marcan-tu-diferencia",
+      "publicar": true,
+      "verificacion": "verificado (LinkedIn propio + nota P&M)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2026-09-17",
+      "fechaTexto": "",
+      "categoria": "escenarios",
+      "medio": "Brand Love Index 2026",
+      "seccion": "Cluster Research",
+      "formato": "evento de industria: apertura, presentación de libro y moderación de panel",
+      "titulo": "Presentación del Brand Love Index 2026",
+      "tema": "vínculos emocionales marca-consumidor; libro 'Experiencias que marcan tu diferencia'",
+      "temas": [
+        "marca"
+      ],
+      "url": "https://administracion.uniandes.edu.co/noticias/la-facultad-de-administracion-de-uniandes-participo-en-la-presentacion-del-brand-love-index-2026/",
+      "publicar": true,
+      "verificacion": "verificado (nota de la Facultad + agenda de Cluster Research)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2026-09-14",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "Noticias y Facebook",
+      "formato": "nota de divulgación",
+      "titulo": "Marca personal en redes sociales: claves para diferenciarse y atraer oportunidades laborales y de negocio",
+      "tema": "marca personal en redes",
+      "temas": [
+        "marca-personal"
+      ],
+      "url": "https://administracion.uniandes.edu.co/noticias/marca-personal-en-redes-sociales-claves-para-diferenciarse-y-atraer-oportunidades-laborales-y-de-negocio/",
+      "publicar": true,
+      "verificacion": "verificado (API del sitio)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2026-08",
+      "fechaTexto": "Edición ago.–sep. 2026",
+      "categoria": "reconocimiento",
+      "medio": "Revista P&M",
+      "seccion": "Consejo Editorial 2026",
+      "formato": "consejo editorial de la revista",
+      "titulo": "Miembro del Consejo Editorial 2026 de P&M",
+      "tema": "rol editorial en la principal revista de mercadeo y publicidad de Colombia",
+      "temas": [],
+      "url": "https://drive.google.com/file/d/1sDHBPPT-fW9VFcf8_SEDU2cCFdhoxh1J/view",
+      "publicar": true,
+      "verificacion": "verificado (PDF de la edición 505, directorio)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2026-07-28",
+      "fechaTexto": "",
+      "categoria": "escenarios",
+      "medio": "Colombiamoda 2026",
+      "seccion": "Set de Conocimiento Inexmoda",
+      "formato": "conferencia en evento de industria",
+      "titulo": "Experiencias que marcan tu diferencia",
+      "tema": "experiencia del cliente",
+      "temas": [
+        "experiencia"
+      ],
+      "url": "https://www.instagram.com/p/DbEaOXqmIbs/",
+      "publicar": true,
+      "verificacion": "snippet Google; texto completo del post no legible sin sesión"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2026-05",
+      "fechaTexto": "",
+      "categoria": "escenarios",
+      "medio": "ISI Markets",
+      "seccion": "",
+      "formato": "participación en encuentro de industria",
+      "titulo": "(por confirmar)",
+      "tema": "",
+      "temas": [],
+      "url": "",
+      "publicar": false,
+      "verificacion": "LinkedIn propio"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2026-03-10",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "Instagram, Facebook y YouTube",
+      "formato": "video divulgación",
+      "titulo": "¿Te ha pasado que hablas con un chatbot y terminas frustrado? (IA prosocial)",
+      "tema": "IA prosocial y experiencia del cliente",
+      "temas": [
+        "experiencia"
+      ],
+      "url": "https://www.instagram.com/reel/DVti2L6D2o1/",
+      "publicar": true,
+      "verificacion": "verificado (Instagram)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2026-02-26",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "YouTube · Marketing Xpress Session",
+      "formato": "webinar abierto (anfitrión de la serie)",
+      "titulo": "Maximizando las inversiones en Influencer Marketing a través de los datos",
+      "tema": "influencer marketing, datos",
+      "temas": [],
+      "url": "https://www.youtube.com/watch?v=6WfI019xirk",
+      "publicar": true,
+      "verificacion": "verificado (YouTube); rol de Fabián inferido de la serie"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2026-01",
+      "fechaTexto": "",
+      "categoria": "al-aire",
+      "medio": "La Nota Económica",
+      "seccion": "",
+      "formato": "entrevista",
+      "titulo": "Más allá del engagement o awareness, mercadeo debe aportar al ROI",
+      "tema": "ROI del mercadeo",
+      "temas": [],
+      "url": "",
+      "publicar": false,
+      "verificacion": "LinkedIn propio"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Marketing Xpress Session",
+      "seccion": "",
+      "formato": "anfitrión de webinars abiertos",
+      "titulo": "Sesiones con invitados (p. ej. Paola Ortega, Santiago Restrepo, neurociencia aplicada, precios, música y aromas)",
+      "tema": "varios",
+      "temas": [],
+      "url": "https://www.youtube.com/@AdministracionUniandes",
+      "publicar": false,
+      "verificacion": "LinkedIn propio"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025-12-15",
+      "fechaTexto": "",
+      "categoria": "columna",
+      "medio": "Revista P&M",
+      "seccion": "Columna de opinión",
+      "formato": "columna",
+      "titulo": "Pequeños hábitos generan mejores experiencias",
+      "tema": "experiencia del cliente (CX)",
+      "temas": [
+        "experiencia"
+      ],
+      "url": "https://www.revistapym.com.co/articulos/opinion/66384/fabian-ruiz/92859/pequenos-habitos-generan-mejores-experiencias",
+      "publicar": true,
+      "verificacion": "verificado (página de autor P&M)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025-11-06",
+      "fechaTexto": "",
+      "categoria": "columna",
+      "medio": "Revista P&M",
+      "seccion": "Columna de opinión",
+      "formato": "columna",
+      "titulo": "Silencios que engañan",
+      "tema": "experiencia del cliente (CX)",
+      "temas": [
+        "experiencia"
+      ],
+      "url": "https://www.revistapym.com.co/articulos/opinion/66384/fabian-ruiz/91491/silencios-que-enganan",
+      "publicar": true,
+      "verificacion": "verificado (página de autor P&M)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025-10",
+      "fechaTexto": "",
+      "categoria": "escenarios",
+      "medio": "Genios del Marketing 2025",
+      "seccion": "La Nota Económica",
+      "formato": "conferencista",
+      "titulo": "Genios del Marketing 2025",
+      "tema": "mercadeo y ROI; marca personal (temas por confirmar)",
+      "temas": [
+        "marca-personal"
+      ],
+      "url": "https://lanotaeconomica.com.co/genios-del-marketing/",
+      "publicar": true,
+      "verificacion": "verificado (LinkedIn propio + página del evento)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025-09-28",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "Instagram",
+      "formato": "video divulgación (Día del Vendedor)",
+      "titulo": "Escuchar antes de vender",
+      "tema": "ventas consultivas, servicio al cliente",
+      "temas": [
+        "experiencia"
+      ],
+      "url": "https://www.instagram.com/reel/DPJ2c9GDTs3/",
+      "publicar": true,
+      "verificacion": "verificado (Instagram)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025-09-10",
+      "fechaTexto": "",
+      "categoria": "columna",
+      "medio": "Revista P&M",
+      "seccion": "Columna de opinión",
+      "formato": "columna",
+      "titulo": "Tecnología sí, pero con propósito",
+      "tema": "experiencia del cliente (CX)",
+      "temas": [
+        "experiencia"
+      ],
+      "url": "https://www.revistapym.com.co/articulos/opinion/66384/fabian-ruiz/89813/tecnologia-si-pero-con-proposito",
+      "publicar": true,
+      "verificacion": "verificado (página de autor P&M)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025-07-01",
+      "fechaTexto": "",
+      "categoria": "columna",
+      "medio": "Revista P&M",
+      "seccion": "Columna de opinión",
+      "formato": "columna",
+      "titulo": "La experiencia del cliente ya no es un lujo, es un derecho",
+      "tema": "experiencia del cliente (CX)",
+      "temas": [
+        "experiencia"
+      ],
+      "url": "https://www.revistapym.com.co/articulos/opinion/66384/fabian-ruiz/87535/la-experiencia-del-cliente-ya-no-es-un-lujo-es-un-derecho",
+      "publicar": true,
+      "verificacion": "verificado (página de autor P&M)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025-06-24",
+      "fechaTexto": "",
+      "categoria": "columna",
+      "medio": "Portafolio",
+      "seccion": "Blog Negocios e inspiración",
+      "formato": "bloguero invitado",
+      "titulo": "Estos son factores clave en el sello de un líder",
+      "tema": "marca personal del líder y su efecto en la marca corporativa",
+      "temas": [
+        "marca-personal",
+        "marca"
+      ],
+      "url": "https://blogs.portafolio.co/negocios-e-inspiracion/estos-son-los-factores-clave-en-el-sello-de-un-lider/",
+      "publicar": true,
+      "verificacion": "verificado (texto)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025-05-21",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Revista Puntos",
+      "seccion": "Divulgación Uniandes",
+      "formato": "fuente experta en artículo",
+      "titulo": "¿Cómo proteger una marca en el extranjero?",
+      "tema": "protección y gestión de marca internacional",
+      "temas": [
+        "marca"
+      ],
+      "url": "https://revistapuntos.uniandes.edu.co/como-proteger-una-marca-en-el-extranjero/",
+      "publicar": true,
+      "verificacion": "verificado (API del sitio)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025-05-06",
+      "fechaTexto": "",
+      "categoria": "columna",
+      "medio": "Revista P&M",
+      "seccion": "Columna de opinión",
+      "formato": "columna",
+      "titulo": "En la experiencia del cliente, la magia no existe",
+      "tema": "experiencia del cliente (CX)",
+      "temas": [
+        "experiencia"
+      ],
+      "url": "https://www.revistapym.com.co/articulos/opinion/66384/fabian-ruiz/85768/en-la-experiencia-del-cliente-la-magia-no-existe",
+      "publicar": true,
+      "verificacion": "verificado (página de autor P&M)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025-04-30",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "YouTube",
+      "formato": "video institucional",
+      "titulo": "¡Crea tu marca personal con estos 3 consejos clave!",
+      "tema": "marca personal",
+      "temas": [
+        "marca-personal"
+      ],
+      "url": "",
+      "publicar": false,
+      "verificacion": "perfil Facultad"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025-03-11",
+      "fechaTexto": "",
+      "categoria": "columna",
+      "medio": "Revista P&M",
+      "seccion": "Columna de opinión",
+      "formato": "columna",
+      "titulo": "Pagar duele",
+      "tema": "experiencia del cliente (CX)",
+      "temas": [
+        "experiencia"
+      ],
+      "url": "https://www.revistapym.com.co/articulos/opinion/66384/fabian-ruiz/84340/pagar-duele",
+      "publicar": true,
+      "verificacion": "verificado (página de autor P&M)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025-03-01",
+      "fechaTexto": "",
+      "categoria": "prensa",
+      "medio": "Revista P&M",
+      "seccion": "Gente",
+      "formato": "nota (nombramiento)",
+      "titulo": "Fabián Ruiz, nuevo director de los programas en mercadeo de la Escuela de Posgrados",
+      "tema": "nombramiento",
+      "temas": [],
+      "url": "https://www.revistapym.com.co/articulos/gente/83772/fabian-ruiz-nuevo-director-de-los-programas-en-mercadeo-de-la-escuela-de-posgrados-de-la-facultad-de-administracion-de-la-universidad-de-los-andes",
+      "publicar": true,
+      "verificacion": "Google (URL completa por confirmar)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025-02-04",
+      "fechaTexto": "",
+      "categoria": "canal-propio",
+      "medio": "Fabián Ruiz Autor",
+      "seccion": "Canal de YouTube",
+      "formato": "entrevista conducida por él (invitada: Catalina Gómez, Caracol)",
+      "titulo": "Tu marca personal en acción: entrevista a Catalina Gómez",
+      "tema": "marca personal y propósito",
+      "temas": [
+        "marca-personal"
+      ],
+      "url": "https://www.youtube.com/watch?v=Glf2E3Zhrro",
+      "publicar": true,
+      "verificacion": "verificado (YouTube)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025-01-22",
+      "fechaTexto": "",
+      "categoria": "columna",
+      "medio": "Revista P&M",
+      "seccion": "Columna de opinión",
+      "formato": "columna",
+      "titulo": "De eso tan bueno no dan tanto",
+      "tema": "experiencia del cliente (CX)",
+      "temas": [
+        "experiencia"
+      ],
+      "url": "https://www.revistapym.com.co/articulos/opinion/66384/fabian-ruiz/82751/de-eso-tan-bueno-no-dan-tanto",
+      "publicar": true,
+      "verificacion": "verificado (página de autor P&M)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025-01-20",
+      "fechaTexto": "",
+      "categoria": "canal-propio",
+      "medio": "Caracol Radio",
+      "seccion": "Video en canal propio",
+      "formato": "entrevista en radio",
+      "titulo": "Fabián Ruiz presenta su segundo libro 'Experiencias que marcan tu diferencia'",
+      "tema": "embajadores de marca, comunicación coordinada de colaboradores",
+      "temas": [
+        "marca"
+      ],
+      "url": "https://www.youtube.com/watch?v=FgsGL1S00-8",
+      "publicar": true,
+      "verificacion": "verificado (YouTube)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025-01-20",
+      "fechaTexto": "",
+      "categoria": "al-aire",
+      "medio": "La Puerta",
+      "seccion": "Con Hernán de Arco",
+      "formato": "entrevista (radio/TV)",
+      "titulo": "Entrevista sobre marca personal",
+      "tema": "marca personal: visibilidad, credibilidad, confianza",
+      "temas": [
+        "marca-personal"
+      ],
+      "url": "https://www.youtube.com/watch?v=q4MvzpxEOkc",
+      "publicar": true,
+      "verificacion": "verificado (YouTube; fecha = subida al canal, emisión original puede ser anterior)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025-01-20",
+      "fechaTexto": "",
+      "categoria": "al-aire",
+      "medio": "Radio Nacional de Colombia",
+      "seccion": "Contacto Directo",
+      "formato": "entrevista en radio",
+      "titulo": "Entrevista sobre Marca Personal",
+      "tema": "propuesta de valor profesional",
+      "temas": [
+        "marca-personal"
+      ],
+      "url": "https://www.youtube.com/watch?v=Hy05CmBBPNo",
+      "publicar": true,
+      "verificacion": "verificado (YouTube; fecha = subida al canal, emisión original puede ser anterior)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025-01-20",
+      "fechaTexto": "",
+      "categoria": "al-aire",
+      "medio": "Sin Estrés",
+      "seccion": "Con Hernán de Arco, Estados Unidos",
+      "formato": "entrevista",
+      "titulo": "Entrevista sobre marca personal",
+      "tema": "marca personal en el trabajo vs. marca corporativa",
+      "temas": [
+        "marca-personal"
+      ],
+      "url": "https://www.youtube.com/watch?v=mfIyVfiBDIg",
+      "publicar": true,
+      "verificacion": "verificado (YouTube; fecha = subida al canal, emisión original puede ser anterior)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2025",
+      "fechaTexto": "",
+      "categoria": "prensa",
+      "medio": "Revista Gerente",
+      "seccion": "",
+      "formato": "mención/aporte en revista",
+      "titulo": "Programas de embajadores de marca",
+      "tema": "embajadores de marca",
+      "temas": [
+        "marca"
+      ],
+      "url": "",
+      "publicar": false,
+      "verificacion": "LinkedIn propio"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2024-11-14",
+      "fechaTexto": "",
+      "categoria": "reconocimiento",
+      "medio": "MACC",
+      "seccion": "",
+      "formato": "charla con grupo estudiantil",
+      "titulo": "Espacio con Fabián Ruiz: historia y consejos",
+      "tema": "marca personal, experiencia del cliente",
+      "temas": [],
+      "url": "https://www.instagram.com/p/DCX_CXbpDe-/",
+      "publicar": false,
+      "verificacion": "verificado (Instagram)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2024-11-13",
+      "fechaTexto": "",
+      "categoria": "columna",
+      "medio": "Revista P&M",
+      "seccion": "Columna de opinión",
+      "formato": "columna",
+      "titulo": "ROX, retorno de la experiencia: un gran viaje empieza con un solo paso",
+      "tema": "experiencia del cliente (CX)",
+      "temas": [
+        "experiencia"
+      ],
+      "url": "https://www.revistapym.com.co/articulos/opinion/66384/fabian-ruiz/80751/rox-retorno-de-la-experiencia-un-gran-viaje-empieza-con-un-solo-paso",
+      "publicar": true,
+      "verificacion": "verificado (página de autor P&M)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2024-09-20",
+      "fechaTexto": "",
+      "categoria": "columna",
+      "medio": "Revista P&M",
+      "seccion": "Columna de opinión",
+      "formato": "columna",
+      "titulo": "Nadie sabe lo que tiene hasta que se lo cambian",
+      "tema": "experiencia del cliente (CX)",
+      "temas": [
+        "experiencia"
+      ],
+      "url": "https://www.revistapym.com.co/articulos/opinion/66384/fabian-ruiz/79251/nadie-sabe-lo-que-tiene-hasta-que-se-lo-cambian",
+      "publicar": true,
+      "verificacion": "verificado (página de autor P&M)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2024-07-03",
+      "fechaTexto": "",
+      "categoria": "columna",
+      "medio": "Revista P&M",
+      "seccion": "Columna de opinión",
+      "formato": "columna",
+      "titulo": "Comerse el pastel tecnológico, pero a pedacitos",
+      "tema": "experiencia del cliente (CX)",
+      "temas": [
+        "experiencia"
+      ],
+      "url": "https://www.revistapym.com.co/articulos/opinion/66384/fabian-ruiz/77019/comerse-el-pastel-tecnologico-pero-a-pedacitos",
+      "publicar": true,
+      "verificacion": "verificado (página de autor P&M)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2024-05-06",
+      "fechaTexto": "",
+      "categoria": "columna",
+      "medio": "Revista P&M",
+      "seccion": "Columna de opinión",
+      "formato": "columna",
+      "titulo": "El clamor por las experiencias sostenibles",
+      "tema": "experiencia del cliente (CX)",
+      "temas": [
+        "experiencia"
+      ],
+      "url": "https://www.revistapym.com.co/articulos/opinion/66384/fabian-ruiz/75029/el-clamor-por-las-experiencias-sostenibles",
+      "publicar": true,
+      "verificacion": "verificado (página de autor P&M)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2024-03-19",
+      "fechaTexto": "",
+      "categoria": "columna",
+      "medio": "Revista P&M",
+      "seccion": "Columna de opinión",
+      "formato": "columna",
+      "titulo": "El desaprovechado poder de los datos",
+      "tema": "experiencia del cliente (CX)",
+      "temas": [
+        "experiencia"
+      ],
+      "url": "https://www.revistapym.com.co/articulos/opinion/66384/fabian-ruiz/73641/el-desaprovechado-poder-de-los-datos",
+      "publicar": true,
+      "verificacion": "verificado (página de autor P&M)"
+    },
+    {
+      "profesor": "oscar-naranjo-del-giudice",
+      "fecha": "2026-10-15",
+      "fechaTexto": "Estreno el 15 de octubre de 2026",
+      "categoria": "comunidad",
+      "medio": "Cacaodisidente",
+      "seccion": "Documental La última grieta",
+      "formato": "documental (proyecto de investigación propio)",
+      "titulo": "La última grieta",
+      "tema": "derivado del proyecto \"Socially Unacceptable Services as Heterotopias\"; memoria del Carnaval",
+      "temas": [
+        "servicios",
+        "practicas-bienestar"
+      ],
+      "url": "https://www.youtube.com/watch?v=JgX4qJgwzP8",
+      "publicar": true,
+      "verificacion": "verificado (YouTube, canal El Desacato)"
+    },
+    {
+      "profesor": "oscar-naranjo-del-giudice",
+      "fecha": "2026-09",
+      "fechaTexto": "",
+      "categoria": "comunidad",
+      "medio": "El Malpensante",
+      "seccion": "",
+      "formato": "exposición cultural (proyecto invitado: El Desacato)",
+      "titulo": "Pasando bien, hablando mal",
+      "tema": "investigación comunitaria con colectivo de Carnaval de Barranquilla; industrias culturales",
+      "temas": [
+        "practicas-bienestar"
+      ],
+      "url": "",
+      "publicar": false,
+      "verificacion": "LinkedIn propio"
+    },
+    {
+      "profesor": "oscar-naranjo-del-giudice",
+      "fecha": "2026-05-08",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "",
+      "formato": "video divulgación",
+      "titulo": "Mercadeo Sostenible y Transformativo (greenwashing)",
+      "tema": "marketing ético, coherencia entre discurso y operación",
+      "temas": [],
+      "url": "",
+      "publicar": false,
+      "verificacion": "perfil Facultad + LinkedIn (sin enlace directo al video)"
+    },
+    {
+      "profesor": "oscar-naranjo-del-giudice",
+      "fecha": "2026-03-13",
+      "fechaTexto": "",
+      "categoria": "escenarios",
+      "medio": "Facultad de Administración",
+      "seccion": "Evento abierto",
+      "formato": "conferencia abierta",
+      "titulo": "Mercadeo sostenible y transformador: estrategia, valor e impacto sin caer en el greenwashing",
+      "tema": "mercadeo sostenible, greenwashing",
+      "temas": [],
+      "url": "https://administracion.uniandes.edu.co/eventos/mercadeo-sostenible-y-transformador-estrategia-valor-e-impacto-sin-caer-en-el-greenwashing/",
+      "publicar": true,
+      "verificacion": "verificado (API del sitio)"
+    },
+    {
+      "profesor": "oscar-naranjo-del-giudice",
+      "fecha": "2026",
+      "fechaTexto": "Sitio vigente",
+      "categoria": "canal-propio",
+      "medio": "Marketing Heterotopias",
+      "seccion": "marketingheterotopias.com",
+      "formato": "sitio web propio de divulgación",
+      "titulo": "Marketing Heterotopias",
+      "tema": "heterotopías y marketing de servicios",
+      "temas": [
+        "servicios"
+      ],
+      "url": "https://marketingheterotopias.com/en/oscar-naranjo-del-giudice/",
+      "publicar": true,
+      "verificacion": "Google"
+    },
+    {
+      "profesor": "oscar-naranjo-del-giudice",
+      "fecha": "2025",
+      "fechaTexto": "Charla de 2025, video publicado en mayo de 2026",
+      "categoria": "al-aire",
+      "medio": "TEDx Universidad de los Andes",
+      "seccion": "",
+      "formato": "charla TEDx",
+      "titulo": "Being different is not a mistake / Ser distinto no es un error",
+      "tema": "heterotopías y experiencias 'fuera de la norma' como motor de innovación social y cultural, bienestar",
+      "temas": [
+        "servicios",
+        "practicas-bienestar"
+      ],
+      "url": "https://www.youtube.com/watch?v=E_iXDWOqe9Q",
+      "publicar": true,
+      "verificacion": "verificado (YouTube)"
+    },
+    {
+      "profesor": "oscar-naranjo-del-giudice",
+      "fecha": "2025",
+      "fechaTexto": "",
+      "categoria": "escenarios",
+      "medio": "Emprende Fenicia 2025",
+      "seccion": "",
+      "formato": "docente invitado en programa para emprendedores",
+      "titulo": "Emprende Fenicia 2025",
+      "tema": "emprendimiento (tema específico por confirmar)",
+      "temas": [],
+      "url": "",
+      "publicar": false,
+      "verificacion": "LinkedIn propio"
+    },
+    {
+      "profesor": "oscar-naranjo-del-giudice",
+      "fecha": "2025",
+      "fechaTexto": "",
+      "categoria": "comunidad",
+      "medio": "El Malpensante",
+      "seccion": "",
+      "formato": "evento cultural",
+      "titulo": "¿Alguna vez ha asistido a una cata de aromas...?",
+      "tema": "experiencia sensorial, carnaval, gestión cultural",
+      "temas": [
+        "practicas-bienestar"
+      ],
+      "url": "https://www.instagram.com/p/DP4wihMjtSQ/",
+      "publicar": false,
+      "verificacion": "Google (por verificar)"
+    },
+    {
+      "profesor": "oscar-naranjo-del-giudice",
+      "fecha": "2024-12-11",
+      "fechaTexto": "",
+      "categoria": "comunidad",
+      "medio": "El Desacato",
+      "seccion": "",
+      "formato": "evento cultural / conversatorio",
+      "titulo": "El carnaval ... (por confirmar)",
+      "tema": "carnaval, gestión cultural",
+      "temas": [
+        "practicas-bienestar"
+      ],
+      "url": "https://www.instagram.com/p/DDiA7CFywWb/",
+      "publicar": false,
+      "verificacion": "Google (por verificar)"
+    },
+    {
+      "profesor": "oscar-naranjo-del-giudice",
+      "fecha": "2024-12-03",
+      "fechaTexto": "",
+      "categoria": "comunidad",
+      "medio": "El Desacato",
+      "seccion": "Serie Grietas en la realidad",
+      "formato": "serie de video divulgativa",
+      "titulo": "HETEROTOPÍAS - GRIETAS EN LA REALIDAD (y capítulos La encarnación, El disfraz, La fiesta, La raíz)",
+      "tema": "heterotopías: organizaciones y colectivos que reimaginan estructuras; carnaval",
+      "temas": [
+        "servicios",
+        "practicas-bienestar"
+      ],
+      "url": "https://www.youtube.com/watch?v=nZ3XUkaJ4W8",
+      "publicar": true,
+      "verificacion": "verificado (YouTube)"
+    },
+    {
+      "profesor": "oscar-naranjo-del-giudice",
+      "fecha": "2024-11-15",
+      "fechaTexto": "",
+      "categoria": "al-aire",
+      "medio": "Revista P&M",
+      "seccion": "Podcast de P&M, ep. 97",
+      "formato": "podcast",
+      "titulo": "Podcast: La creatividad como elemento de mayor valor y rentabilidad",
+      "tema": "sistemas de servicio en industrias creativas y culturales; creatividad frente a IA; hiperpersonalización; bienestar en comunidades latinoamericanas",
+      "temas": [
+        "servicios"
+      ],
+      "url": "https://www.revistapym.com.co/articulos/digital/80809/podcast-la-creatividad-como-elemento-de-mayor-valor-y-rentabilidad-ep-97",
+      "publicar": true,
+      "verificacion": "verificado"
+    },
+    {
+      "profesor": "aniket-sengupta",
+      "fecha": "2026-11-06",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Universidad de los Andes",
+      "seccion": "Uniandes en medios",
+      "formato": "réplica institucional de nota de prensa",
+      "titulo": "Así va la competencia en asistentes con IA para el hogar",
+      "tema": "IA en el hogar",
+      "temas": [
+        "ia"
+      ],
+      "url": "https://www.uniandes.edu.co/es/noticias/innovacion/asi-va-la-competencia-en-asistentes-con-ia-para-el-hogar",
+      "publicar": true,
+      "verificacion": "Google News (réplica de La República)"
+    },
+    {
+      "profesor": "aniket-sengupta",
+      "fecha": "2026-10-17",
+      "fechaTexto": "",
+      "categoria": "prensa",
+      "medio": "La República",
+      "seccion": "Internet Economy",
+      "formato": "fuente experta en nota",
+      "titulo": "Así va la competencia en asistentes con inteligencia artificial para el hogar",
+      "tema": "IA en el hogar (HomeView de Apple), adopción de tecnología",
+      "temas": [
+        "ia"
+      ],
+      "url": "https://www.larepublica.co/internet-economy/asi-va-la-competencia-en-asistentes-con-inteligencia-artificial-para-el-hogar-4504880",
+      "publicar": true,
+      "verificacion": "verificado (texto)"
+    },
+    {
+      "profesor": "aniket-sengupta",
+      "fecha": "2026-10",
+      "fechaTexto": "",
+      "categoria": "escenarios",
+      "medio": "GIBS Business School",
+      "seccion": "",
+      "formato": "conferencia invitada (por verificar)",
+      "titulo": "Resilience: rebuilding life with courage and purpose",
+      "tema": "resiliencia (no es tema de mercadeo; afiliación citada: EM Normandie)",
+      "temas": [],
+      "url": "https://www.facebook.com/gibsbschool/",
+      "publicar": false,
+      "verificacion": "Google (por verificar)"
+    },
+    {
+      "profesor": "aniket-sengupta",
+      "fecha": "2026-09-26",
+      "fechaTexto": "",
+      "categoria": "prensa",
+      "medio": "La República",
+      "seccion": "Internet Economy",
+      "formato": "fuente experta en nota",
+      "titulo": "Apple traerá un plegable de más de $9 millones y sería el más costoso del país",
+      "tema": "lanzamiento de producto premium, precio y posicionamiento",
+      "temas": [],
+      "url": "https://www.larepublica.co/internet-economy/apple-traera-un-plegable-de-mas-de-9-millones-y-seria-el-mas-costoso-del-pais-4490844",
+      "publicar": true,
+      "verificacion": "verificado (fecha); cita por confirmar"
+    },
+    {
+      "profesor": "aniket-sengupta",
+      "fecha": "2026-03-09",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "Instagram",
+      "formato": "video divulgación (en inglés)",
+      "titulo": "Humanimal Tourism (DDB Colombia para ProColombia)",
+      "tema": "publicidad basada en datos, turismo de naturaleza",
+      "temas": [],
+      "url": "https://www.instagram.com/reel/DVrFSnlgA1q/",
+      "publicar": true,
+      "verificacion": "verificado (Instagram)"
+    },
+    {
+      "profesor": "aniket-sengupta",
+      "fecha": "2025-11",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "Instagram",
+      "formato": "video divulgación (Día del Influencer)",
+      "titulo": "¿Sabes realmente qué hace un influenciador y por qué...?",
+      "tema": "influenciadores como puente entre marcas y audiencias",
+      "temas": [],
+      "url": "https://www.instagram.com/reel/DRr09EvjQeS/",
+      "publicar": true,
+      "verificacion": "Google"
+    },
+    {
+      "profesor": "aniket-sengupta",
+      "fecha": "2024-04-30",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Marketing Uniandes",
+      "seccion": "YouTube",
+      "formato": "video institucional",
+      "titulo": "¿Qué es Marketing para ti? Aniket Sengupta, PhD",
+      "tema": "definición de marketing",
+      "temas": [],
+      "url": "https://www.youtube.com/@MarketingUniandes",
+      "publicar": true,
+      "verificacion": "Google"
+    },
+    {
+      "profesor": "camilo-rojas-contreras",
+      "fecha": "2026-09-11",
+      "fechaTexto": "",
+      "categoria": "escenarios",
+      "medio": "La Nota Económica",
+      "seccion": "Genios del Marketing 2026",
+      "formato": "taller/workshop en evento de industria",
+      "titulo": "Genios del Marketing 2026: decisiones que construyen grandes marcas",
+      "tema": "métricas de IA generativa en estrategias de marketing",
+      "temas": [
+        "ia"
+      ],
+      "url": "https://www.lanotaeconomica.com.co/movidas-empresarial/genios-del-marketing-2026-decisiones-que-construyen-grandes-marcas/",
+      "publicar": true,
+      "verificacion": "WebSearch (nota La Nota Económica)"
+    },
+    {
+      "profesor": "camilo-rojas-contreras",
+      "fecha": "2026-08",
+      "fechaTexto": "Edición ago.–sep. 2026",
+      "categoria": "columna",
+      "medio": "Revista P&M",
+      "seccion": "P&M Science · Edición impresa #505",
+      "formato": "columna firmada (P&M Science, pp. 136–138)",
+      "titulo": "El mapa secreto de tu marca vive ahora en un espacio vectorial",
+      "tema": "mapas de percepción de marca construidos con texto no estructurado de consumidores (NLP, espacios vectoriales) frente a los estudios de mapas perceptuales tradicionales",
+      "temas": [
+        "ia",
+        "computacional"
+      ],
+      "url": "https://drive.google.com/file/d/1sDHBPPT-fW9VFcf8_SEDU2cCFdhoxh1J/view",
+      "publicar": true,
+      "verificacion": "verificado (PDF de la edición 505)"
+    },
+    {
+      "profesor": "camilo-rojas-contreras",
+      "fecha": "2026-07-01",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "#DeCaminoalaU",
+      "seccion": "Podcast de la Maestría en Mercadeo",
+      "formato": "podcast institucional",
+      "titulo": "¿Tu celular te está escuchando? (#DeCaminoalaU)",
+      "tema": "IA y decisiones de consumo; ansiedad frente a la IA",
+      "temas": [
+        "ia"
+      ],
+      "url": "https://www.instagram.com/reel/DaQEwz1BydX/",
+      "publicar": true,
+      "verificacion": "verificado (Instagram)"
+    },
+    {
+      "profesor": "camilo-rojas-contreras",
+      "fecha": "2026-06-02",
+      "fechaTexto": "",
+      "categoria": "prensa",
+      "medio": "Portafolio",
+      "seccion": "El Monedero",
+      "formato": "fuente experta en nota (periodista: Nazly Morales)",
+      "titulo": "El Monedero: Cómo leer titulares económicos sin alarmarse y cuidar su bolsillo antes de mover su plata",
+      "tema": "educación financiera, lectura de noticias",
+      "temas": [],
+      "url": "https://www.portafolio.co/economia/finanzas/como-leer-titulares-economicos-sin-alarmarse-y-cuidar-su-bolsillo-lo-que-debe-revisar-antes-de-mover-su-plata-495345",
+      "publicar": true,
+      "verificacion": "verificado (byline)"
+    },
+    {
+      "profesor": "camilo-rojas-contreras",
+      "fecha": "2026-05-22",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "Instagram",
+      "formato": "video divulgación",
+      "titulo": "¡Bienvenido a la era del Vibe Marketing! (contenido 'perfecto' vs. auténtico en 2026)",
+      "tema": "autenticidad del contenido, IA generativa en contenidos de marca",
+      "temas": [
+        "ia"
+      ],
+      "url": "https://www.instagram.com/reel/DYpFHD3RZG2/",
+      "publicar": true,
+      "verificacion": "verificado (Instagram)"
+    },
+    {
+      "profesor": "camilo-rojas-contreras",
+      "fecha": "2026-04-02",
+      "fechaTexto": "",
+      "categoria": "prensa",
+      "medio": "Portafolio",
+      "seccion": "El Monedero",
+      "formato": "fuente experta en nota (periodista: Nazly Morales)",
+      "titulo": "El Monedero: ¿qué dicen los datos sobre el costo de vida en Colombia hoy?",
+      "tema": "costo de vida, datos",
+      "temas": [],
+      "url": "https://www.portafolio.co/economia/el-monedero-que-dicen-los-datos-sobre-el-costo-de-vida-en-colombia-hoy-491259",
+      "publicar": true,
+      "verificacion": "verificado (byline y cita)"
+    },
+    {
+      "profesor": "camilo-rojas-contreras",
+      "fecha": "2026-03-13",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "Instagram y YouTube",
+      "formato": "video institucional",
+      "titulo": "¡Ojo aquí! Si tu marca no usa datos estructurados, no existe para la IA",
+      "tema": "visibilidad de marca en IA / datos estructurados",
+      "temas": [
+        "ia"
+      ],
+      "url": "https://www.instagram.com/reel/DV01syZlJSu/",
+      "publicar": true,
+      "verificacion": "verificado (Instagram: \"El Profe Camilo Rojas\")"
+    },
+    {
+      "profesor": "camilo-rojas-contreras",
+      "fecha": "2026-02-27",
+      "fechaTexto": "",
+      "categoria": "prensa",
+      "medio": "Portafolio",
+      "seccion": "El Monedero",
+      "formato": "fuente experta en nota (periodista: Valentina Delgadillo)",
+      "titulo": "El Monedero: promedios vs. la realidad, por qué las cifras oficiales no se parecen a su vida",
+      "tema": "lectura de cifras económicas / costo de vida",
+      "temas": [],
+      "url": "https://www.portafolio.co/economia/finanzas/el-monedero-promedios-vs-la-realidad-por-que-las-cifras-oficiales-no-se-parecen-a-su-vida-489136",
+      "publicar": true,
+      "verificacion": "verificado (byline)"
+    },
+    {
+      "profesor": "camilo-rojas-contreras",
+      "fecha": "2026-01",
+      "fechaTexto": "",
+      "categoria": "reconocimiento",
+      "medio": "Facultad de Administración",
+      "seccion": "",
+      "formato": "taller interno (no público)",
+      "titulo": "Workshop de prompting e IA para generación de contenido",
+      "tema": "IA generativa para contenido de marketing",
+      "temas": [],
+      "url": "https://www.linkedin.com/in/camilocontrerasphd/recent-activity/all/",
+      "publicar": false,
+      "verificacion": "LinkedIn propio (incluido como referencia; no es espacio público)"
+    },
+    {
+      "profesor": "camilo-rojas-contreras",
+      "fecha": "2025-06-25",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Revista Puntos",
+      "seccion": "Facebook, TikTok y X",
+      "formato": "video divulgación",
+      "titulo": "¿La IA está afectando cómo socializamos? ¿Es un riesgo usarla? ¿Podría reemplazar a un terapeuta?",
+      "tema": "IA y socialización",
+      "temas": [
+        "ia"
+      ],
+      "url": "https://www.facebook.com/somosrevistapuntos/",
+      "publicar": true,
+      "verificacion": "Google (TikTok >8.7 K vistas)"
+    },
+    {
+      "profesor": "camilo-rojas-contreras",
+      "fecha": "2025-06-09",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Revista Puntos",
+      "seccion": "Divulgación Uniandes",
+      "formato": "fuente experta en artículo",
+      "titulo": "¿Puede reemplazar la inteligencia artificial a un amigo o terapeuta?",
+      "tema": "IA y relaciones sociales, riesgos de uso",
+      "temas": [
+        "ia"
+      ],
+      "url": "https://revistapuntos.uniandes.edu.co/puede-reemplazar-la-inteligencia-artificial-a-un-amigo-o-terapeuta/",
+      "publicar": true,
+      "verificacion": "verificado (API del sitio)"
+    },
+    {
+      "profesor": "camilo-rojas-contreras",
+      "fecha": "2025",
+      "fechaTexto": "",
+      "categoria": "al-aire",
+      "medio": "10 Minutos de Marketing",
+      "seccion": "Podcast de Sofía Durán",
+      "formato": "podcast",
+      "titulo": "¿Estamos dejando nuestras relaciones sociales en manos de la Inteligencia Artificial?",
+      "tema": "IA y relaciones sociales; marketing",
+      "temas": [
+        "ia"
+      ],
+      "url": "https://www.linkedin.com/in/camilocontrerasphd/recent-activity/all/",
+      "publicar": true,
+      "verificacion": "LinkedIn propio"
+    },
+    {
+      "profesor": "camilo-rojas-contreras",
+      "fecha": "2025",
+      "fechaTexto": "2025, Día del Administrador",
+      "categoria": "reconocimiento",
+      "medio": "Ascolfa y CPAE",
+      "seccion": "Día del Administrador",
+      "formato": "reconocimiento gremial",
+      "titulo": "Dos distinciones en el Día del Administrador (postulado por la Escuela de Administración de la UPTC)",
+      "tema": "trayectoria académica y de gestión",
+      "temas": [],
+      "url": "https://www.linkedin.com/in/camilocontrerasphd/recent-activity/all/",
+      "publicar": true,
+      "verificacion": "LinkedIn propio"
+    },
+    {
+      "profesor": "camilo-rojas-contreras",
+      "fecha": "",
+      "fechaTexto": "",
+      "categoria": "escenarios",
+      "medio": "UPTC",
+      "seccion": "",
+      "formato": "conferencia invitada en otra universidad",
+      "titulo": "IA en las actividades de marketing",
+      "tema": "inteligencia artificial en marketing",
+      "temas": [
+        "ia"
+      ],
+      "url": "https://www.facebook.com/UPTCoficial/",
+      "publicar": false,
+      "verificacion": "Google (fecha por confirmar)"
+    },
+    {
+      "profesor": "andres-barrios-fajardo",
+      "fecha": "2026-11-18",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "YouTube",
+      "formato": "video institucional del Área",
+      "titulo": "Detrás del logro | Mercadeo Uniandes Top Mundial",
+      "tema": "El Área de Mercadeo en el top 50 mundial del ranking QS por materia: investigación, docencia y conexiones internacionales",
+      "temas": [],
+      "url": "https://www.youtube.com/watch?v=qfkPf1k9JNM",
+      "publicar": true,
+      "verificacion": "verificado (YouTube; listado en su perfil de la Facultad)"
+    },
+    {
+      "profesor": "andres-barrios-fajardo",
+      "fecha": "2025-08-01",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "YouTube",
+      "formato": "presentación de libro (autor)",
+      "titulo": "Presentación del libro Programa de emprendimiento comunitario: nuevas oportunidades para el campo",
+      "tema": "Emprendimiento comunitario rural",
+      "temas": [
+        "emprendimiento"
+      ],
+      "url": "https://www.youtube.com/watch?v=kV56tXnt43I",
+      "publicar": true,
+      "verificacion": "verificado (YouTube; listado en su perfil)"
+    },
+    {
+      "profesor": "andres-barrios-fajardo",
+      "fecha": "2024-09-19",
+      "fechaTexto": "",
+      "categoria": "reconocimiento",
+      "medio": "Ediciones Uniandes",
+      "seccion": "Libro institucional (coeditor)",
+      "formato": "libro institucional",
+      "titulo": "Facultad de Administración de la Universidad de los Andes: medio siglo formando líderes",
+      "tema": "Historia institucional de la Facultad",
+      "temas": [],
+      "url": "https://ediciones.uniandes.edu.co/gpd-facultad-de-administracion-de-la-universidad-de-los-andes-medio-siglo-formando-lideres-9789587987027-680d2b3f0e16f.html",
+      "publicar": false,
+      "verificacion": "Google (ficha del libro)"
+    },
+    {
+      "profesor": "andres-barrios-fajardo",
+      "fecha": "2024-09-19",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Facultad de Administración",
+      "seccion": "YouTube",
+      "formato": "video perfil (director de programa)",
+      "titulo": "Andrés Barrios | Director Doctorado en Administración",
+      "tema": "Perfil como director del Doctorado",
+      "temas": [],
+      "url": "https://www.youtube.com/watch?v=vi2goEHQvjQ",
+      "publicar": false,
+      "verificacion": "verificado (YouTube)"
+    },
+    {
+      "profesor": "andres-barrios-fajardo",
+      "fecha": "2024-07-25",
+      "fechaTexto": "",
+      "categoria": "prensa",
+      "medio": "UMass Lowell",
+      "seccion": "News, EE. UU.",
+      "formato": "mención en nota de prensa",
+      "titulo": "Marketing Professor Explores Inequities in Colombian Coffee Market",
+      "tema": "Inequidad en la cadena de valor del café de especialidad; coinvestigador del Fulbright de Spencer Ross",
+      "temas": [],
+      "url": "https://www.uml.edu/news/stories/2024/spencer-ross-colombia-fulbright.aspx",
+      "publicar": true,
+      "verificacion": "verificado (texto)"
+    },
+    {
+      "profesor": "andres-barrios-fajardo",
+      "fecha": "2024-04-29",
+      "fechaTexto": "",
+      "categoria": "uniandes",
+      "medio": "Marketing Uniandes",
+      "seccion": "YouTube",
+      "formato": "video de divulgación",
+      "titulo": "¿Qué es Marketing para ti? Andrés Barrios, PhD",
+      "tema": "Conceptos y alcances del marketing contemporáneo",
+      "temas": [],
+      "url": "https://www.youtube.com/watch?v=mQsNjao8fPs",
+      "publicar": true,
+      "verificacion": "verificado (YouTube)"
+    }
+  ]
+}

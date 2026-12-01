@@ -1,5 +1,6 @@
 import { Award, BookOpen, Sparkles, Target, type LucideIcon } from 'lucide-react';
 import datos from './sessions.json';
+import datosAliados from './aliados.json';
 import { SITIO } from '@/config/sitio';
 
 /**
@@ -119,33 +120,11 @@ export const MACC = {
 
 /**
  * Aliados del semillero: firmas de investigación de mercados y el gremio.
- *
- * Para sumar o quitar uno, deja el logo en `public/brand/aliados/` recortado
- * sobre fondo blanco y agrega o borra una línea aquí. La retícula se reacomoda
- * sola; el tamaño lo iguala el CSS, no el archivo.
+ * Se editan en src/data/aliados.json (o desde el panel /admin): nombre, logo
+ * (ruta dentro de public/, recortado sobre fondo blanco) y visible. La
+ * retícula se reacomoda sola; el tamaño lo iguala el CSS, no el archivo.
  */
-export const ALIADOS: { nombre: string; archivo: string }[] = [
-  { nombre: 'ACEI', archivo: 'acei' },
-  { nombre: 'Brandstrat', archivo: 'brandstrat' },
-  { nombre: 'B&Optimos', archivo: 'boptimos' },
-  { nombre: 'Centro Nacional de Consultoría', archivo: 'cnc' },
-  { nombre: 'Cifras & Conceptos', archivo: 'cifras-y-conceptos' },
-  { nombre: 'Consenso Investigaciones', archivo: 'consenso' },
-  { nombre: 'Netquest', archivo: 'netquest' },
-  { nombre: 'Metis', archivo: 'metis' },
-  { nombre: 'Provokers', archivo: 'provokers' },
-  { nombre: 'Inspira Research', archivo: 'inspira' },
-  { nombre: 'Invamer', archivo: 'invamer' },
-  { nombre: 'Ipsos', archivo: 'ipsos' },
-  { nombre: 'Marketteam', archivo: 'marketteam' },
-  { nombre: 'Target Insights', archivo: 'target-insights' },
-  { nombre: 'NIQ', archivo: 'niq' },
-  { nombre: 'Offerwise', archivo: 'offerwise' },
-  { nombre: 'Gloria Gallego Sigmados', archivo: 'sigmados' },
-  { nombre: 'Sinnetic', archivo: 'sinnetic' },
-  { nombre: 'Insights & Archetypes', archivo: 'insights-archetypes' },
-  { nombre: 'Yanhaas', archivo: 'yanhaas' },
-];
+export const ALIADOS: { nombre: string; logo: string }[] = datosAliados.aliados.filter((a) => a.visible !== false);
 
 export const phases: Phase[] = datos.fases.map((fase, indiceFase) => ({
   name: fase.nombre,

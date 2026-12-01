@@ -18,4 +18,16 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  // Dos páginas: el sitio y las herramientas del panel de edición
+  // (/admin/herramientas.html). El panel mismo (Decap) vive en public/admin.
+  build: {
+    rollupOptions: {
+      input: {
+        sitio: path.resolve(__dirname, "index.html"),
+        panel: path.resolve(__dirname, "admin/index.html"),
+        editores: path.resolve(__dirname, "editor/index.html"),
+        herramientas: path.resolve(__dirname, "admin/herramientas.html"),
+      },
+    },
+  },
 })

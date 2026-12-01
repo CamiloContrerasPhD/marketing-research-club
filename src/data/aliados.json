@@ -1,0 +1,105 @@
+{
+  "_instrucciones": "Firmas de investigación de mercados e instituciones del gremio que aparecen en el inicio. 'logo' es la ruta del archivo dentro de public/ (fondo blanco, recortado). 'visible': false lo oculta sin borrarlo. El orden de la lista es el orden en el sitio.",
+  "aliados": [
+    {
+      "nombre": "ACEI",
+      "logo": "brand/aliados/acei.png",
+      "visible": true
+    },
+    {
+      "nombre": "Brandstrat",
+      "logo": "brand/aliados/brandstrat.png",
+      "visible": true
+    },
+    {
+      "nombre": "B&Optimos",
+      "logo": "brand/aliados/boptimos.png",
+      "visible": true
+    },
+    {
+      "nombre": "Centro Nacional de Consultoría",
+      "logo": "brand/aliados/cnc.png",
+      "visible": true
+    },
+    {
+      "nombre": "Cifras & Conceptos",
+      "logo": "brand/aliados/cifras-y-conceptos.png",
+      "visible": true
+    },
+    {
+      "nombre": "Consenso Investigaciones",
+      "logo": "brand/aliados/consenso.png",
+      "visible": true
+    },
+    {
+      "nombre": "Netquest",
+      "logo": "brand/aliados/netquest.png",
+      "visible": true
+    },
+    {
+      "nombre": "Metis",
+      "logo": "brand/aliados/metis.png",
+      "visible": true
+    },
+    {
+      "nombre": "Provokers",
+      "logo": "brand/aliados/provokers.png",
+      "visible": true
+    },
+    {
+      "nombre": "Inspira Research",
+      "logo": "brand/aliados/inspira.png",
+      "visible": true
+    },
+    {
+      "nombre": "Invamer",
+      "logo": "brand/aliados/invamer.png",
+      "visible": true
+    },
+    {
+      "nombre": "Ipsos",
+      "logo": "brand/aliados/ipsos.png",
+      "visible": true
+    },
+    {
+      "nombre": "Marketteam",
+      "logo": "brand/aliados/marketteam.png",
+      "visible": true
+    },
+    {
+      "nombre": "Target Insights",
+      "logo": "brand/aliados/target-insights.png",
+      "visible": true
+    },
+    {
+      "nombre": "NIQ",
+      "logo": "brand/aliados/niq.png",
+      "visible": true
+    },
+    {
+      "nombre": "Offerwise",
+      "logo": "brand/aliados/offerwise.png",
+      "visible": true
+    },
+    {
+      "nombre": "Gloria Gallego Sigmados",
+      "logo": "brand/aliados/sigmados.png",
+      "visible": true
+    },
+    {
+      "nombre": "Sinnetic",
+      "logo": "brand/aliados/sinnetic.png",
+      "visible": true
+    },
+    {
+      "nombre": "Insights & Archetypes",
+      "logo": "brand/aliados/insights-archetypes.png",
+      "visible": true
+    },
+    {
+      "nombre": "Yanhaas",
+      "logo": "brand/aliados/yanhaas.png",
+      "visible": true
+    }
+  ]
+}

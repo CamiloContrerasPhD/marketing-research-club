@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Panel de editores · Marketing Research Club</title>
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
+    <style>
+      .mrc-herramientas {
+        position: fixed; right: 16px; bottom: 16px; z-index: 9999;
+        display: inline-flex; gap: 8px; align-items: center;
+        padding: 10px 14px; border-radius: 12px; background: #fdb600; color: #192e64;
+        font: 700 13px/1 system-ui, sans-serif; text-decoration: none;
+        box-shadow: 0 10px 30px -12px rgba(25, 46, 100, 0.55);
+      }
+      .mrc-herramientas:hover { background: #e6a800; }
+      .mrc-aviso {
+        max-width: 640px; margin: 12vh auto; padding: 28px; border-radius: 16px;
+        font: 16px/1.55 system-ui, sans-serif; color: #192e64; background: #f4f6fb;
+      }
+      .mrc-aviso h1 { margin: 0 0 12px; font-size: 22px; }
+      .mrc-aviso code { background: #fff; padding: 1px 6px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <!--
+      Panel de edición (Panel de editores). La configuración la genera el sitio desde
+      los datos (scripts/admin-config.mjs → config.json): no se edita a mano.
+      Arranque y segunda verificación: src/admin/panel.ts.
+      Cómo funciona y cómo se configura: docs/panel-admin.md.
+    -->
+    <script>
+      window.CMS_MANUAL_INIT = true;
+    </script>
+    <script src="../admin/decap/decap-cms.js"></script>
+    <script type="module" src="/src/admin/panel.ts"></script>
+    <a class="mrc-herramientas" href="../admin/herramientas.html">⇪ Importar JSON · Traducciones</a>
+  </body>
+</html>

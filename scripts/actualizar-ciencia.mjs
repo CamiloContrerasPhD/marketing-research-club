@@ -239,7 +239,16 @@ if (!clave && !carpetaCsv) {
 }
 
 const { profesores } = JSON.parse(readFileSync(RUTA_PROFESORES, 'utf8'));
-const manual = existsSync(RUTA_MANUAL) ? JSON.parse(readFileSync(RUTA_MANUAL, 'utf8')) : { profesores: {} };
+// ciencia-manual.json guarda una lista por profesor y "corregir" como lista de { obra, … }.
+const manualArchivo = existsSync(RUTA_MANUAL) ? JSON.parse(readFileSync(RUTA_MANUAL, 'utf8')) : { profesores: [] };
+const manual = {
+  profesores: Object.fromEntries(
+    (manualArchivo.profesores ?? []).map(({ slug, corregir, ...resto }) => [
+      slug,
+      { ...resto, corregir: Object.fromEntries((corregir ?? []).map(({ obra, ...c }) => [obra, c])) },
+    ]),
+  ),
+};
 const previo = existsSync(RUTA_SALIDA) ? JSON.parse(readFileSync(RUTA_SALIDA, 'utf8')) : { profesores: {} };
 const salida = {
   _instrucciones:

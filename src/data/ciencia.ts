@@ -56,7 +56,21 @@ interface Manual {
 }
 
 const generadas = datos.profesores as unknown as Record<string, { openalex: string[]; publicaciones: Publicacion[] }>;
-const correcciones = (manual.profesores ?? {}) as unknown as Record<string, Manual>;
+/**
+ * ciencia-manual.json guarda una lista (editable en el panel /admin): una
+ * entrada por profesor y "corregir" como lista de { obra, …campos }. Aquí se
+ * indexa por slug y por obra.
+ */
+type ManualArchivo = Omit<Manual, 'corregir'> & {
+  slug: string;
+  corregir?: ({ obra: string } & Partial<Publicacion>)[];
+};
+const correcciones: Record<string, Manual> = Object.fromEntries(
+  ((manual.profesores ?? []) as unknown as ManualArchivo[]).map(({ slug, corregir, ...resto }) => [
+    slug,
+    { ...resto, corregir: Object.fromEntries((corregir ?? []).map(({ obra, ...c }) => [obra, c])) },
+  ]),
+);
 
 const normalizar = (s: string) =>
   s
