@@ -71,6 +71,10 @@ medición mejorada está activa en la propiedad, sus propios eventos (`scroll` a
 
 ## Configuración en GA4 (una sola vez)
 
+Estado: hecha el 1 de diciembre de 2026 en la propiedad Marketing Research
+Club (las 7 dimensiones, la métrica y los 2 eventos clave de abajo). Esta
+sección queda para rehacerla en otra propiedad o revisar qué se creó.
+
 GA4 recibe los parámetros desde el primer día, pero no los muestra en los
 informes hasta que se registran como definiciones personalizadas. Hace falta el
 rol Editor o Administrador en la propiedad. Los datos aparecen en los informes
@@ -109,8 +113,10 @@ personalizada**:
 
 En **Administrar → Visualización de datos → Eventos**, marcar con la estrella
 `clic_inscripcion` e `inscripcion_sesion` (si todavía no aparecen, se crean con
-**+ Crear evento** y el interruptor **Marcar como evento clave**). Así GA4 los
-cuenta como resultados del sitio.
+**+ Crear evento**: nombre del evento, interruptor **Marcar como evento clave**,
+**No asignar ningún valor predeterminado**, recuento **Una vez por evento** y,
+abajo, **Crear con código**; la opción "sin código" crea otra regla distinta).
+Así GA4 los cuenta como resultados del sitio.
 
 ## Cómo leer los datos
 
