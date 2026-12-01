@@ -380,6 +380,24 @@
       "verificacion": "Google News"
     },
     {
+      "profesor": "felipe-reinoso-carvalho",
+      "fecha": "2023-02-19",
+      "fechaTexto": "",
+      "categoria": "al-aire",
+      "medio": "Customer Experience (CX) Management",
+      "seccion": "Podcast, ep. 34",
+      "formato": "podcast",
+      "titulo": "E34 - Managing sound and noise in customer experiences",
+      "tema": "sonido y ruido en la experiencia del cliente",
+      "temas": [
+        "sentidos",
+        "experiencia"
+      ],
+      "url": "https://podcasts.apple.com/co/podcast/e34-managing-sound-and-noise-in-customer-experiences/id1590652552?i=1000600439519",
+      "publicar": true,
+      "verificacion": "verificado (Apple Podcasts: 19 feb. 2023, 58 min; también en Acast)"
+    },
+    {
       "profesor": "fabian-ruiz-lombana",
       "fecha": "2026",
       "fechaTexto": "",
@@ -1096,6 +1114,57 @@
       "verificacion": "verificado (página de autor P&M)"
     },
     {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2023-12-08",
+      "fechaTexto": "",
+      "categoria": "al-aire",
+      "medio": "BIQ",
+      "seccion": "Podcast BIQ",
+      "formato": "podcast",
+      "titulo": "Hablemos de Marca personal",
+      "tema": "construcción y mantenimiento de la marca personal",
+      "temas": [
+        "marca-personal"
+      ],
+      "url": "https://www.youtube.com/watch?v=liIjd0V-M_o",
+      "publicar": true,
+      "verificacion": "verificado (YouTube, canal BIQ: 8 dic. 2023; la descripción lo presenta como profesor de la Universidad de los Andes)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2022-02-21",
+      "fechaTexto": "",
+      "categoria": "al-aire",
+      "medio": "Vender Diferente Podcast",
+      "seccion": "Más Ventas B2B, ep. 93",
+      "formato": "podcast",
+      "titulo": "Ep. 93 - Como construir tu MARCA PERSONAL B2B con Fabián Ruiz",
+      "tema": "marca personal en ventas B2B",
+      "temas": [
+        "marca-personal"
+      ],
+      "url": "https://www.youtube.com/watch?v=menMxzVMFPE",
+      "publicar": true,
+      "verificacion": "verificado (YouTube, canal Más Ventas B2B: 21 feb. 2022)"
+    },
+    {
+      "profesor": "fabian-ruiz-lombana",
+      "fecha": "2020-05-10",
+      "fechaTexto": "",
+      "categoria": "al-aire",
+      "medio": "Poder Emprender",
+      "seccion": "Podcast, serie Marca Personal (ep. 5 de 5)",
+      "formato": "podcast",
+      "titulo": "#05/5 ¿Qué es Marca Personal? Episodio 5/5",
+      "tema": "marca personal para emprendedores",
+      "temas": [
+        "marca-personal"
+      ],
+      "url": "https://open.spotify.com/episode/6VrXK30wHwZ6Gk1Y3MnO0L",
+      "publicar": true,
+      "verificacion": "verificado (Spotify: 10 may. 2020, 54 min; lo presenta como autor de Tu Marca Personal en Acción)"
+    },
+    {
       "profesor": "oscar-naranjo-del-giudice",
       "fecha": "2026-10-15",
       "fechaTexto": "Estreno el 15 de octubre de 2026",
@@ -1246,21 +1315,21 @@
     },
     {
       "profesor": "oscar-naranjo-del-giudice",
-      "fecha": "2024-12-03",
+      "fecha": "2024-12-02",
       "fechaTexto": "",
-      "categoria": "comunidad",
-      "medio": "El Desacato",
-      "seccion": "Serie Grietas en la realidad",
-      "formato": "serie de video divulgativa",
-      "titulo": "HETEROTOPÍAS - GRIETAS EN LA REALIDAD (y capítulos La encarnación, El disfraz, La fiesta, La raíz)",
+      "categoria": "al-aire",
+      "medio": "Grietas en la Realidad",
+      "seccion": "pódcast propio · 2 temporadas, 6 episodios (dic. 2024 – may. 2025)",
+      "formato": "podcast (programa propio)",
+      "titulo": "Grietas en la Realidad",
       "tema": "heterotopías: organizaciones y colectivos que reimaginan estructuras; carnaval",
       "temas": [
         "servicios",
         "practicas-bienestar"
       ],
-      "url": "https://www.youtube.com/watch?v=nZ3XUkaJ4W8",
+      "url": "https://open.spotify.com/show/04i5iLQzAK7WBQKtw5DtEm",
       "publicar": true,
-      "verificacion": "verificado (YouTube)"
+      "verificacion": "verificado (Spotify, página del programa: dirigido por Oscar Naranjo Del Giudice; capítulos 0-4 de dic. 2024 a feb. 2025 con El Desacato y temporada 2 de may. 2025; también en YouTube: https://www.youtube.com/watch?v=nZ3XUkaJ4W8)"
     },
     {
       "profesor": "oscar-naranjo-del-giudice",
