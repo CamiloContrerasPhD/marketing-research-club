@@ -66,7 +66,7 @@ export const SITIO = {
   admin: {
     repo: 'CamiloContrerasPhD/marketing-research-club',
     rama: 'main',
-    autenticacion: '',
+    autenticacion: 'https://sveltia-cms-auth.knroconu.workers.dev',
   },
 
   enlaces: {

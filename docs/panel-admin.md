@@ -93,25 +93,51 @@ muestra la cruz roja con el motivo.
 
 ### 1. Servicio de inicio de sesión
 
-1. Crear una cuenta gratuita en Cloudflare y desplegar el autenticador
-   [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) (botón
-   "Deploy to Cloudflare Workers" de su página). Funciona también con Decap.
-   La dirección queda como `https://sveltia-cms-auth.<subdominio>.workers.dev`.
-2. En GitHub → Settings → Developer settings → OAuth Apps → **New OAuth App**:
-   - *Homepage URL*: `https://marketingresearchclub.uniandes.edu.co`
-   - *Authorization callback URL*: `<dirección del Worker>/callback`
-   - Crear un *client secret* y copiar el *Client ID* y el *Client Secret*.
-3. En Cloudflare, en el Worker → Settings → Variables:
-   - `GITHUB_CLIENT_ID`: el *Client ID*.
-   - `GITHUB_CLIENT_SECRET`: el *Client Secret* (con **Encrypt**).
-   - `ALLOWED_DOMAINS`: `marketingresearchclub.uniandes.edu.co`
-4. En `src/config/sitio.ts`, `admin.autenticacion`: la dirección del Worker
-   (sin `/callback`). Hacer *push*.
+Estado: configurado el 1 de diciembre de 2026. Falta solo la clave secreta
+(paso 3, último punto).
 
-Mientras `admin.autenticacion` esté vacía, `/admin` muestra un aviso con
-estos pasos y no deja entrar.
+El panel entra a GitHub a través de un servicio pequeño en Cloudflare
+(gratuito), el autenticador [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth).
+Ese servicio pide permiso a GitHub en nombre de quien edita y le devuelve al
+panel un acceso válido solo para este repositorio. Funciona con Decap porque
+usa el mismo intercambio de mensajes.
+
+1. **Worker en Cloudflare** (cuenta de Camilo): `sveltia-cms-auth`, en
+   `https://sveltia-cms-auth.knroconu.workers.dev`. Se creó con "Start with
+   Hello World" y se reemplazó el código por `src/index.js` del repositorio
+   del autenticador (el botón "Deploy to Cloudflare" exige que Cloudflare
+   tenga conectada la cuenta de GitHub). Para actualizarlo: Workers & Pages →
+   sveltia-cms-auth → Edit code, pegar la versión nueva de `src/index.js` y
+   Deploy.
+2. **GitHub App** `Panel MRC Uniandes` (Settings → Developer settings →
+   GitHub Apps), con:
+   - *Callback URL*: `https://sveltia-cms-auth.knroconu.workers.dev/callback`,
+     sin coincidencia comodín.
+   - *Expire user authorization tokens*: activado. El acceso de quien edita
+     vence a las 8 horas y Decap no lo renueva solo: si el panel queda abierto
+     más tiempo, hay que volver a iniciar sesión.
+   - Permisos: *Contents* lectura y escritura, *Pull requests* lectura y
+     escritura, *Metadata* lectura. Sin webhook.
+   - Instalada solo en `CamiloContrerasPhD/marketing-research-club`.
+   - *Client ID*: `Iv23liDMZeDGsNfYchyJ` (no es secreto).
+3. **Variables del Worker** (Workers & Pages → sveltia-cms-auth → Settings →
+   Variables and secrets):
+   - `GITHUB_CLIENT_ID`: el *Client ID*.
+   - `ALLOWED_DOMAINS`: `marketingresearchclub.uniandes.edu.co`. Solo el sitio
+     publicado puede recibir accesos.
+   - `GITHUB_CLIENT_SECRET`: se genera en la GitHub App (General → *Client
+     secrets* → **Generate a new client secret**), se copia en ese momento
+     (GitHub no lo vuelve a mostrar) y se agrega como variable con la casilla
+     **Secret** marcada.
+4. En `src/config/sitio.ts`, `admin.autenticacion` tiene la dirección del
+   Worker. Mientras esté vacía, `/admin` muestra un aviso y no deja entrar.
 
 ### 2. Protección de la rama principal
+
+Estado: ruleset "Proteger main (panel)" activo desde el 1 de diciembre de 2026,
+con todo lo de abajo salvo la revisión automática obligatoria, que se agrega
+cuando exista la primera propuesta. También bloquea borrar la rama y los
+*force push*.
 
 En GitHub → el repositorio → Settings → Rules → Rulesets → **New branch ruleset**:
 
@@ -119,10 +145,14 @@ En GitHub → el repositorio → Settings → Rules → Rulesets → **New branc
 - Activar **Require a pull request before merging**, con 1 aprobación.
 - Activar **Require status checks to pass** y elegir `revisar` (aparece
   después de la primera propuesta; ver el punto 3).
-- *Bypass list*: **Repository admin**. Así el administrador publica desde el
-  panel y hace *push* directo cuando lo necesita.
+- *Bypass list*: **Repository admin**, con *Always allow*. Así el
+  administrador publica desde el panel y hace *push* directo cuando lo
+  necesita. Quien entra como editor no puede aprobar su propia propuesta, así
+  que sus cambios esperan a un administrador.
 
 ### 3. Revisión automática de propuestas
+
+Estado: el archivo ya está en el repositorio local; se activa con el *push*.
 
 Crear el archivo `.github/workflows/revisar-cambios.yml` con este contenido.
 Corre la misma revisión que la publicación en cada propuesta:
